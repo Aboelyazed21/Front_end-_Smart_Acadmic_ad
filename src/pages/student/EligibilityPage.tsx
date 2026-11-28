@@ -10,7 +10,7 @@ import { Alert, EmptyState, ErrorState, LoadingBlock } from '../../components/ui
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/Card';
-import { DecisionCard, DecisionLegend } from '../../components/ui/Decision';
+import { DecisionCard } from '../../components/ui/Decision';
 import { Input, Select } from '../../components/ui/Input';
 import { PageHeader, StatCard } from '../../components/ui/Page';
 import { TermSelect } from '../../components/ui/PaginationBar';
@@ -123,10 +123,6 @@ export function EligibilityPage() {
             </Button>
           </div>
         </CardContent>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-b-2xl border-t border-ink-50 bg-ink-50/60 px-5 py-3 sm:px-6 dark:border-white/[0.06] dark:bg-white/[0.03]">
-          <span className="text-xs font-semibold text-ink-600">{t('دلالة الحالات')}</span>
-          <DecisionLegend />
-        </div>
       </Card>
 
       {query.isLoading ? (
