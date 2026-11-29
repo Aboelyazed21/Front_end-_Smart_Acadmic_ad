@@ -79,7 +79,7 @@ export function AuthLayout({
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
-          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(199,220,248,0.86)_0%,rgba(233,243,254,0.87)_45%,rgba(248,251,255,0.95)_100%)] dark:bg-[linear-gradient(180deg,rgba(10,27,51,0.92)_0%,rgba(12,23,37,0.92)_45%,rgba(9,9,11,0.96)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(180deg,rgba(199,220,248,0.42)_0%,rgba(233,243,254,0.46)_45%,rgba(248,251,255,0.58)_100%)] dark:bg-[linear-gradient(180deg,rgba(10,27,51,0.55)_0%,rgba(12,23,37,0.58)_45%,rgba(9,9,11,0.70)_100%)]"
           aria-hidden
         />
 
@@ -119,7 +119,7 @@ export function AuthLayout({
                 <div className="absolute left-1/2 top-0 z-10 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-[#2f7ad0] to-[#124a8f] text-white shadow-lg shadow-[#0b2e5c]/30 ring-4 ring-[#f7faff] dark:ring-[#141b26]">
                   <GraduationCap className="h-7 w-7" />
                 </div>
-                <div className="rounded-[26px] border border-white/80 bg-[#f7faff]/95 px-5 pb-5 pt-12 shadow-[0_30px_80px_-30px_rgba(0,58,117,0.55)] backdrop-blur-md dark:border-white/10 dark:bg-[#141b26]/95 sm:px-7 sm:pb-6">
+                <div className="glass-strong rounded-[26px] border-white/60 px-5 pb-5 pt-12 shadow-[0_30px_80px_-30px_rgba(0,58,117,0.55)] dark:border-white/10 sm:px-7 sm:pb-6">
                   <h2 className="text-center font-display text-[26px] font-extrabold text-[#0b2e5c] dark:text-white">{title}</h2>
                   <p className="mx-auto mt-2 max-w-sm text-center text-[13px] leading-6 text-[#52739a] dark:text-ink-500">
                     {subtitle}
