@@ -107,6 +107,7 @@ export const NAV_GROUPS = {
     { to: '/student/gpa', label: 'محاكاة المعدل', icon: 'Calculator' },
     { to: '/student/what-if', label: 'تغيير التخصص', icon: 'GitCompareArrows' },
     { to: '/student/courses', label: 'سجلي الأكاديمي', icon: 'Library' },
+    { to: '/student/registration', label: 'تسجيل المقررات', icon: 'ClipboardCheck' },
     { to: '/student/advisor', label: 'مرشدي والساعات', icon: 'Contact' },
     { to: '/student/notifications', label: 'الإشعارات', icon: 'BellRing' },
   ],
@@ -117,6 +118,7 @@ export const NAV_GROUPS = {
     { to: '/advisor/plans', label: 'مراجعة الخطط', icon: 'ClipboardCheck' },
     { to: '/advisor/office-hours', label: 'الساعات المكتبية', icon: 'CalendarClock' },
     { to: '/advisor/escalations', label: 'الحالات المحوّلة', icon: 'Inbox' },
+    { to: '/advisor/registration', label: 'طلبات التسجيل', icon: 'ClipboardCheck' },
   ],
   admin: [
     { to: '/admin', label: 'نظرة عامة', icon: 'PanelsTopLeft' },
@@ -127,6 +129,7 @@ export const NAV_GROUPS = {
     { to: '/admin/notifications', label: 'الإعلانات', icon: 'Megaphone' },
     { to: '/admin/departments', label: 'الأقسام', icon: 'Building2' },
     { to: '/admin/courses', label: 'المقررات', icon: 'Library' },
+    { to: '/admin/registration', label: 'طلبات التسجيل', icon: 'ClipboardList' },
     { to: '/admin/anomalies', label: 'تعارضات البيانات', icon: 'FileWarning' },
     { to: '/admin/rules', label: 'قواعد اللائحة', icon: 'Scale' },
     { to: '/admin/escalations', label: 'الحالات المحوّلة', icon: 'Inbox' },
