@@ -62,6 +62,9 @@ import { AdminDoctorsPage } from './pages/admin/AdminDoctorsPage';
 import { StudentQuizzesPage } from './pages/student/StudentQuizzesPage';
 import { StudentQuizTakePage } from './pages/student/StudentQuizTakePage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { RegistrationPage } from './pages/student/RegistrationPage';
+import { AdminRegistrationPage } from './pages/admin/AdminRegistrationPage';
+import { AdvisorRegistrationPage } from './pages/advisor/AdvisorRegistrationPage';
 
 function HomeRedirect() {
   const { status, user } = useAuth();
@@ -109,6 +112,7 @@ export default function App() {
             <Route path="/student/gpa" element={<GpaSimulatorPage />} />
             <Route path="/student/what-if" element={<WhatIfPage />} />
             <Route path="/student/courses" element={<CoursesPage />} />
+            <Route path="/student/registration" element={<RegistrationPage />} />
             <Route path="/student/advisor" element={<StudentAdvisorPage />} />
             <Route path="/student/chat" element={<ChatPage />} />
             <Route path="/student/notifications" element={<NotificationsPage />} />
@@ -122,6 +126,7 @@ export default function App() {
             <Route path="/advisor/plans" element={<AdvisorPlansPage />} />
             <Route path="/advisor/office-hours" element={<AdvisorOfficeHoursPage />} />
             <Route path="/advisor/escalations" element={<AdvisorEscalationsPage />} />
+            <Route path="/advisor/registration" element={<AdvisorRegistrationPage />} />
           </Route>
 
                     <Route element={<RequireRole roles={['doctor']} />}>
@@ -143,6 +148,7 @@ export default function App() {
             <Route path="/admin/notifications" element={<AdminNotificationsPage />} />
             <Route path="/admin/departments" element={<AdminDepartmentsPage />} />
             <Route path="/admin/courses" element={<AdminCoursesPage />} />
+            <Route path="/admin/registration" element={<AdminRegistrationPage />} />
             <Route path="/admin/courses/:id" element={<AdminCourseDetailPage />} />
             <Route path="/admin/anomalies" element={<AdminAnomaliesPage />} />
             <Route path="/admin/anomalies/:id" element={<AdminAnomalyDetailPage />} />
