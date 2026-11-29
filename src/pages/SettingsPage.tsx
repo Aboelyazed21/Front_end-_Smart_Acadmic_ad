@@ -112,13 +112,7 @@ export function SettingsPage() {
 
   return (
     <div>
-      <PageHeader
-        eyebrow={t('إعدادات الحساب')}
-        title={t('الأمان والملف الشخصي')}
-        description={t(
-          'بياناتك تُدار مركزيًا من إدارة الكلية. يمكنك هنا تغيير كلمة المرور ومراجعة الجلسات النشطة وإنهائها.',
-        )}
-      />
+      <PageHeader title={t('الأمان والملف الشخصي')} />
 
       <div className="grid gap-4 lg:grid-cols-3">
         <Card>
