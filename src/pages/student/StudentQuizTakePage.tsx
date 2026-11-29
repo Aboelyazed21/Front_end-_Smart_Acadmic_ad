@@ -44,8 +44,14 @@ export function StudentQuizTakePage() {
 
   const submit = useMutation({
     mutationFn: () => {
+      const qs = attempt?.questions ?? [];
       const body = {
-        answers: Object.entries(answers).map(([questionId, selectedOptionId]) => ({ questionId, selectedOptionId })),
+        answers: qs
+          .map((q) =>
+            q.question_type === 'short_answer'
+              ? { questionId: q.id, answerText: answers[q.id] ?? '' }
+              : { questionId: q.id, selectedOptionId: answers[q.id] ?? null },
+          ),
       };
       return api<{ data: Result }>(`/quizzes/student/attempts/${attempt!.attemptId}/submit`, { method: 'POST', body });
     },
@@ -88,17 +94,27 @@ export function StudentQuizTakePage() {
             {index + 1}. {q.body} <span className="text-xs text-ink-500">({q.marks} {t('درجة')})</span>
           </p>
           <div className="mt-3 space-y-2">
-            {q.options.map((o) => (
-              <label key={o.id} className="flex items-center gap-2 rounded-xl border border-ink-100 px-3 py-2 text-sm">
-                <input
-                  type="radio"
-                  name={q.id}
-                  checked={answers[q.id] === o.id}
-                  onChange={() => setAnswers((prev) => ({ ...prev, [q.id]: o.id }))}
-                />
-                {o.body}
-              </label>
-            ))}
+            {q.question_type === 'short_answer' ? (
+              <textarea
+                className="w-full rounded-xl border border-ink-200 bg-surface px-3 py-2 text-sm"
+                rows={3}
+                placeholder={t('اكتب إجابتك بالكلمات المفتاحية…')}
+                value={answers[q.id] ?? ''}
+                onChange={(e) => setAnswers((prev) => ({ ...prev, [q.id]: e.target.value }))}
+              />
+            ) : (
+              q.options.map((o) => (
+                <label key={o.id} className="flex items-center gap-2 rounded-xl border border-ink-100 px-3 py-2 text-sm">
+                  <input
+                    type="radio"
+                    name={q.id}
+                    checked={answers[q.id] === o.id}
+                    onChange={() => setAnswers((prev) => ({ ...prev, [q.id]: o.id }))}
+                  />
+                  {o.body}
+                </label>
+              ))
+            )}
           </div>
         </div>
       ))}

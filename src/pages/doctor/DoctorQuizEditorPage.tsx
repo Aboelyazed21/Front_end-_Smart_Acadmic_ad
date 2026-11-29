@@ -8,13 +8,22 @@ import { Alert } from '../../components/ui/Feedback';
 
 type Course = { id: string; code: string; name_ar: string };
 type Option = { body: string; isCorrect: boolean };
-type Question = { type: 'mcq' | 'true_false'; body: string; marks: number; explanation?: string; options?: Option[]; correctAnswer?: boolean };
+type Question = {
+  type: 'mcq' | 'true_false' | 'short_answer';
+  body: string;
+  marks: number;
+  explanation?: string;
+  options?: Option[];
+  correctAnswer?: boolean;
+  acceptedAnswers?: string[];
+  keywordMode?: 'any' | 'all';
+};
 
 type QuizFull = {
   course_id: string; title: string; description: string | null; duration_minutes: number;
   starts_at: string; ends_at: string; attempts_allowed: number; passing_score: string;
   randomize_questions: boolean; result_visibility: string;
-  questions: Array<{ id: string; question_type: string; body: string; marks: string; explanation: string | null; options: Array<{ body: string; is_correct: boolean }> }>;
+  questions: Array<{ id: string; question_type: string; body: string; marks: string; explanation: string | null; options: Array<{ body: string; is_correct: boolean }>; accepted_answers?: string[] | null; keyword_mode?: string | null }>;
 };
 
 const emptyQuestion: Question = { type: 'mcq', body: '', marks: 1, options: [{ body: '', isCorrect: false }, { body: '', isCorrect: true }] };
@@ -64,9 +73,15 @@ export function DoctorQuizEditorPage() {
     setPassing(Number(q.passing_score));
     setRandomize(q.randomize_questions);
     setResultVisibility(q.result_visibility);
-    setQuestions(q.questions.map((x) => (x.question_type === 'true_false'
-      ? { type: 'true_false', body: x.body, marks: Number(x.marks), explanation: x.explanation ?? '', correctAnswer: x.options.find((o) => o.is_correct)?.body === 'True' }
-      : { type: 'mcq', body: x.body, marks: Number(x.marks), explanation: x.explanation ?? '', options: x.options.map((o) => ({ body: o.body, isCorrect: o.is_correct })) })));
+    setQuestions(q.questions.map((x) => {
+      if (x.question_type === 'true_false') {
+        return { type: 'true_false', body: x.body, marks: Number(x.marks), explanation: x.explanation ?? '', correctAnswer: x.options.find((o) => o.is_correct)?.body === 'True' };
+      }
+      if (x.question_type === 'short_answer') {
+        return { type: 'short_answer', body: x.body, marks: Number(x.marks), explanation: x.explanation ?? '', acceptedAnswers: x.accepted_answers ?? [], keywordMode: (x.keyword_mode === 'all' ? 'all' : 'any') };
+      }
+      return { type: 'mcq', body: x.body, marks: Number(x.marks), explanation: x.explanation ?? '', options: x.options.map((o) => ({ body: o.body, isCorrect: o.is_correct })) };
+    }));
   }, [existing.data]);
 
   const save = useMutation({
@@ -117,8 +132,17 @@ export function DoctorQuizEditorPage() {
         <div key={i} className="space-y-2 rounded-2xl border border-ink-100 bg-surface p-4 shadow-card">
           <div className="flex items-center justify-between gap-2">
             <span className="text-sm font-semibold">{t('سؤال')} {i + 1}</span>
-            <select className={input + ' max-w-[160px]'} value={q.type} onChange={(e) => updateQuestion(i, { type: e.target.value as Question['type'], options: e.target.value === 'mcq' ? [{ body: '', isCorrect: false }, { body: '', isCorrect: true }] : undefined })}>
-              <option value="mcq">MCQ</option><option value="true_false">{t('صح/خطأ')}</option>
+            <select className={input + ' max-w-[160px]'} value={q.type} onChange={(e) => {
+              const next = e.target.value as Question['type'];
+              updateQuestion(i, {
+                type: next,
+                options: next === 'mcq' ? [{ body: '', isCorrect: false }, { body: '', isCorrect: true }] : undefined,
+                correctAnswer: next === 'true_false' ? true : undefined,
+                acceptedAnswers: next === 'short_answer' ? (q.acceptedAnswers ?? ['']) : undefined,
+                keywordMode: next === 'short_answer' ? (q.keywordMode ?? 'any') : undefined,
+              });
+            }}>
+              <option value="mcq">MCQ</option><option value="true_false">{t('صح/خطأ')}</option><option value="short_answer">{t('سؤال مقالي/كلمات مفتاحية')}</option>
             </select>
             <input type="number" className={input + ' max-w-[90px]'} value={q.marks} onChange={(e) => updateQuestion(i, { marks: Number(e.target.value) })} />
             <Button size="sm" variant="danger" onClick={() => setQuestions((p) => p.filter((_, j) => j !== i))}>×</Button>
@@ -135,11 +159,29 @@ export function DoctorQuizEditorPage() {
               ))}
               <Button size="sm" variant="outline" onClick={() => updateQuestion(i, { options: [...(q.options ?? []), { body: '', isCorrect: false }] })}>{t('إضافة خيار')}</Button>
             </div>
-          ) : (
+          ) : q.type === 'true_false' ? (
             <div className="flex items-center gap-2 text-sm">
               {t('الإجابة الصحيحة')}:
               <label><input type="radio" checked={q.correctAnswer === true} onChange={() => updateQuestion(i, { correctAnswer: true })} /> {t('صحيح')}</label>
               <label><input type="radio" checked={q.correctAnswer === false} onChange={() => updateQuestion(i, { correctAnswer: false })} /> {t('خطأ')}</label>
+            </div>
+          ) : (
+            <div className="space-y-1">
+              <textarea
+                className={input}
+                rows={3}
+                placeholder={t('كلمات مفتاحية / إجابات مقبولة — كل كلمة في سطر. تُحسب الإجابة صحيحة لو ظهرت الكلمات (بغض النظر عن التشكيل والحركات وترتيب الكلمات).')}
+                value={(q.acceptedAnswers ?? []).join('\n')}
+                onChange={(e) => updateQuestion(i, { acceptedAnswers: e.target.value.split('\n') })}
+              />
+              <div className="flex items-center gap-2 text-sm">
+                {t('طريقة المطابقة')}:
+                <select className={input + ' max-w-[200px]'} value={q.keywordMode ?? 'any'} onChange={(e) => updateQuestion(i, { keywordMode: e.target.value as 'any' | 'all' })}>
+                  <option value="any">{t('أي كلمة واحدة تكفي')}</option>
+                  <option value="all">{t('كل الكلمات مطلوبة')}</option>
+                </select>
+              </div>
+              <p className="text-[11px] text-ink-500">{t('التصحيح تلقائي بالكلمات؛ لا يُطلب من الطالب صياغة الإجابة كما هي.')}</p>
             </div>
           )}
           <input className={input} placeholder={t('شرح (اختياري)')} value={q.explanation ?? ''} onChange={(e) => updateQuestion(i, { explanation: e.target.value })} />
