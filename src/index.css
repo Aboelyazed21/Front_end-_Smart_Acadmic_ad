@@ -262,6 +262,29 @@
 }
 
 @layer components {
+  /* Glassmorphism: more transparent surface + backdrop blur + saturation,
+     with a hairline light edge. Use on header, cards, menus, popovers. */
+  .glass {
+    background-color: rgb(var(--surface) / 0.55);
+    border: 1px solid rgb(255 255 255 / 0.45);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+  }
+  .dark .glass {
+    background-color: rgb(var(--surface) / 0.45);
+    border-color: rgb(255 255 255 / 0.08);
+  }
+  .glass-strong {
+    background-color: rgb(var(--surface) / 0.72);
+    border: 1px solid rgb(255 255 255 / 0.45);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+  }
+  .dark .glass-strong {
+    background-color: rgb(var(--surface) / 0.6);
+    border-color: rgb(255 255 255 / 0.1);
+  }
+
   .sr-only-focusable:focus:not(:focus-visible) {
     @apply sr-only;
   }

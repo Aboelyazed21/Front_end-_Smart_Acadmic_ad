@@ -247,7 +247,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       </aside>
 
       <div className="lg:ms-72">
-        <header className="sticky top-0 z-20 border-b border-ink-200/60 bg-surface/85 backdrop-blur-xl shadow-[0_1px_0_rgba(16,24,40,0.04),0_8px_24px_-20px_rgba(16,24,40,0.18)] dark:border-white/10 dark:bg-surface/70 dark:shadow-[0_1px_0_rgba(255,255,255,0.06)]">
+        <header className="sticky top-0 z-20 border-b border-ink-200/40 glass-strong shadow-[0_1px_0_rgba(16,24,40,0.04),0_8px_24px_-20px_rgba(16,24,40,0.18)] dark:border-white/10 dark:shadow-[0_1px_0_rgba(255,255,255,0.06)]">
           <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-6">
             <IconButton label={t('فتح القائمة')} className="lg:hidden" onClick={() => setMobileOpen(true)}>
               <Menu className="h-5 w-5" />
