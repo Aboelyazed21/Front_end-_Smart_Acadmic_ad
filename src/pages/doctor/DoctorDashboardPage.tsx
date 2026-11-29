@@ -24,7 +24,7 @@ export function DoctorDashboardPage() {
           </div>
         )}
         <div>
-          <h1 className="font-display text-2xl font-bold text-ink-900">{t('لوحة الطبيب')}</h1>
+          <h1 className="font-display text-2xl font-bold text-ink-900">{t('لوحة المحاضر')}</h1>
           <p className="text-sm text-ink-500">{me.data?.data.full_name}{me.data?.data.title ? ` · ${me.data.data.title}` : ''}</p>
         </div>
       </div>

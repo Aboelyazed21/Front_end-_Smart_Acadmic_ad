@@ -11,7 +11,7 @@ export const ROLE_LABELS: Record<Role, string> = {
   student: 'طالب',
   advisor: 'مرشد أكاديمي',
   admin: 'مسؤول النظام',
-  doctor: 'دكتور',
+  doctor: 'محاضر',
 };
 
 export const DECISION_LABELS: Record<
@@ -125,7 +125,7 @@ export const NAV_GROUPS = {
     { to: '/admin/users', label: 'المستخدمون', icon: 'UsersRound' },
     { to: '/admin/students', label: 'الطلاب', icon: 'GraduationCap' },
     { to: '/admin/advisors', label: 'المرشدون', icon: 'UserCog' },
-    { to: '/admin/doctors', label: 'الأطباء', icon: 'Stethoscope' },
+    { to: '/admin/doctors', label: 'المحاضرون', icon: 'Stethoscope' },
     { to: '/admin/notifications', label: 'الإعلانات', icon: 'Megaphone' },
     { to: '/admin/departments', label: 'الأقسام', icon: 'Building2' },
     { to: '/admin/courses', label: 'المقررات', icon: 'Library' },
@@ -138,7 +138,7 @@ export const NAV_GROUPS = {
     { to: '/admin/imports', label: 'استيراد البيانات', icon: 'FileUp' },
   ],
   doctor: [
-    { to: '/doctor', label: 'لوحة الطبيب', icon: 'PanelsTopLeft' },
+    { to: '/doctor', label: 'لوحة المحاضر', icon: 'PanelsTopLeft' },
     { to: '/doctor/quizzes', label: 'الكويزات', icon: 'ClipboardCheck' },
     { to: '/doctor/profile', label: 'ملفي', icon: 'UserCog' },
   ],
