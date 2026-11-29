@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /login
+# Authenticated app areas are not useful for indexing and may return login redirects.
+Disallow: /student
+Disallow: /advisor
+Disallow: /admin
+Disallow: /doctor
+Disallow: /settings
+Disallow: /api
+
+Sitemap: https://front-end-smart-acadmic-ad-j92r.vercel.app/sitemap.xml

@@ -48,7 +48,7 @@ export function AdminDoctorsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl font-bold">{t('الأطباء')}</h1>
+      <h1 className="font-display text-2xl font-bold">{t('المحاضرون')}</h1>
       {err && <Alert tone="danger">{errorMessage(err as Error)}</Alert>}
 
       <div className="rounded-2xl border border-ink-100 bg-surface p-4 shadow-card">
@@ -89,7 +89,7 @@ export function AdminDoctorsPage() {
               <div className="flex flex-wrap gap-2">
                 <Button size="sm" variant="outline" onClick={() => startEdit(d)}>{t('تعديل')}</Button>
                 <Button size="sm" variant="outline" onClick={() => setStatus.mutate({ id: d.id, status: d.status === 'active' ? 'inactive' : 'active' })}>{d.status === 'active' ? t('تعطيل') : t('تفعيل')}</Button>
-                <Button size="sm" variant="danger" onClick={() => { if (window.confirm(t('حذف الطبيب؟'))) remove.mutate(d.id); }}>{t('حذف')}</Button>
+                <Button size="sm" variant="danger" onClick={() => { if (window.confirm(t('حذف المحاضر؟'))) remove.mutate(d.id); }}>{t('حذف')}</Button>
               </div>
             </div>
             <details className="mt-2">
