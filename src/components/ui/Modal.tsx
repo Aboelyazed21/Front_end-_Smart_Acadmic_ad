@@ -25,12 +25,21 @@ export function Modal({
   const panel = useRef<HTMLDivElement>(null);
   const { t } = useTranslation();
 
+  // Pages pass an inline arrow function as onClose, so its identity changes on
+  // every parent render. Reading it through a ref keeps the setup effect keyed
+  // on `open` alone: otherwise every keystroke re-ran the effect and pulled
+  // focus out of the field back to the dialog panel.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!open) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
+      if (event.key === 'Escape') onCloseRef.current();
     };
     document.addEventListener('keydown', onKey);
     panel.current?.focus();
@@ -38,7 +47,7 @@ export function Modal({
       document.body.style.overflow = previous;
       document.removeEventListener('keydown', onKey);
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
 
