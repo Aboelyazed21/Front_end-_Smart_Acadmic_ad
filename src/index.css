@@ -390,3 +390,10 @@
     border-color: rgb(255 255 255 / 0.1);
   }
 }
+
+/* Chart tooltips follow the active theme. */
+.recharts-default-tooltip {
+  background-color: rgb(var(--surface)) !important;
+  border-color: rgb(var(--ink-200)) !important;
+  color: rgb(var(--ink-900)) !important;
+}
