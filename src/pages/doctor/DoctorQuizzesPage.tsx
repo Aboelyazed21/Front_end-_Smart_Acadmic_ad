@@ -26,7 +26,7 @@ export function DoctorQuizzesPage() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-bold">{t('الكويزات')}</h1>
+        <h1 className="font-display text-2xl font-semibold">{t('الكويزات')}</h1>
         <Link to="/doctor/quizzes/new"><Button>{t('كويز جديد')}</Button></Link>
       </div>
 
@@ -37,7 +37,7 @@ export function DoctorQuizzesPage() {
 
       <div className="grid gap-3">
         {(quizzes.data?.data ?? []).map((q) => (
-          <div key={q.id} className="rounded-2xl border border-ink-100 bg-surface p-4 shadow-card">
+          <div key={q.id} className="rounded-xl border border-ink-100 bg-surface p-4 shadow-card">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p className="font-semibold">{q.title}</p>

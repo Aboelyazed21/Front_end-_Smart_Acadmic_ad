@@ -10,7 +10,7 @@ export function Table({ className, ...props }: HTMLAttributes<HTMLTableElement>)
 }
 
 export function THead({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) {
-  return <thead className={cn('bg-ink-50/70 text-xs uppercase tracking-wide text-ink-500', className)} {...props} />;
+  return <thead className={cn('border-b border-ink-200 text-xs font-medium text-ink-500', className)} {...props} />;
 }
 
 export function TBody({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) {
@@ -18,13 +18,13 @@ export function TBody({ className, ...props }: HTMLAttributes<HTMLTableSectionEl
 }
 
 export function Tr({ className, ...props }: HTMLAttributes<HTMLTableRowElement>) {
-  return <tr className={cn('transition hover:bg-ink-50/60', className)} {...props} />;
+  return <tr className={cn('transition-colors hover:bg-ink-50/70', className)} {...props} />;
 }
 
 export function Th({ className, ...props }: ThHTMLAttributes<HTMLTableCellElement>) {
   return (
     <th
-      className={cn('whitespace-nowrap px-3 py-3 text-start font-semibold first:ps-5 last:pe-5', className)}
+      className={cn('whitespace-nowrap px-3 py-2.5 text-start font-medium first:ps-5 last:pe-5', className)}
       {...props}
     />
   );

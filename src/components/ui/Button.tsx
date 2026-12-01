@@ -7,20 +7,20 @@ type Size = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    'bg-primary text-on-primary hover:bg-brand-800 focus-visible:ring-brand-500 shadow-sm disabled:opacity-50',
+    'bg-primary text-on-primary hover:bg-brand-700 focus-visible:ring-brand-500 disabled:opacity-50',
   secondary:
-    'bg-ink-100 text-ink-800 hover:bg-ink-200 focus-visible:ring-ink-400 disabled:bg-ink-100/60',
+    'bg-ink-100 text-ink-800 hover:bg-ink-200 focus-visible:ring-ink-400 disabled:opacity-50',
   ghost: 'text-ink-700 hover:bg-ink-100 focus-visible:ring-ink-300 disabled:text-ink-400',
-  danger: 'bg-danger-solid text-white hover:bg-[#912018] focus-visible:ring-red-400 disabled:opacity-50',
-  gold: 'bg-gold-400 text-[#111b25] hover:bg-gold-300 focus-visible:ring-gold-300 disabled:opacity-50',
+  danger: 'bg-danger-solid text-white hover:bg-[#8f2018] focus-visible:ring-red-400 disabled:opacity-50',
+  gold: 'bg-gold-400 text-ink-950 hover:bg-gold-300 focus-visible:ring-gold-300 disabled:opacity-50',
   outline:
-    'border border-ink-200 bg-surface text-ink-800 hover:border-brand-400 hover:text-brand-800 focus-visible:ring-brand-300 disabled:text-ink-400',
+    'border border-ink-200 bg-surface text-ink-800 hover:bg-ink-50 hover:border-ink-300 focus-visible:ring-brand-300 disabled:text-ink-400',
 };
 
 const SIZES: Record<Size, string> = {
-  sm: 'h-8 px-3 text-xs gap-1.5 rounded-lg',
-  md: 'h-10 px-4 text-sm gap-2 rounded-xl',
-  lg: 'h-12 px-6 text-base gap-2 rounded-xl',
+  sm: 'h-8 px-3 text-xs gap-1.5 rounded-md',
+  md: 'h-10 px-4 text-sm gap-2 rounded-lg',
+  lg: 'h-11 px-6 text-sm gap-2 rounded-lg',
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -64,7 +64,7 @@ export function IconButton({
       aria-label={label}
       title={label}
       className={cn(
-        'inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink-600 transition hover:bg-ink-100 hover:text-ink-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400',
+        'inline-flex h-9 w-9 items-center justify-center rounded-md text-ink-600 transition hover:bg-ink-100 hover:text-ink-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400',
         className,
       )}
       {...props}

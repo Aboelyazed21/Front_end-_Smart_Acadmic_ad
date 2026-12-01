@@ -38,7 +38,7 @@ function applyTheme(resolved: ResolvedTheme): void {
   const root = document.documentElement;
   root.setAttribute('data-theme', resolved);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', resolved === 'dark' ? '#09090b' : '#f4f7fa');
+  if (meta) meta.setAttribute('content', resolved === 'dark' ? '#10100f' : '#f8f7f4');
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {

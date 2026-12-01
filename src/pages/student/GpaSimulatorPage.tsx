@@ -204,11 +204,11 @@ export function GpaSimulatorPage() {
                         className="grid gap-2 rounded-xl border border-ink-100 p-3 sm:grid-cols-[1.6fr_1fr_1fr_auto]"
                       >
                         <div className="flex min-w-0 flex-col justify-end">
-                          <p className="text-[11px] font-bold uppercase tracking-wide text-ink-400">
+                          <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-400">
                             {row.courseCode} · {t('{{n}} ساعة', { n: formatInt(row.credits) })}
                           </p>
                           <p
-                            className="truncate text-sm font-bold text-ink-900"
+                            className="truncate text-sm font-semibold text-ink-900"
                             title={i18n.language?.startsWith('ar') ? row.nameAr : row.nameEn}
                           >
                             {i18n.language?.startsWith('ar') ? row.nameAr : row.nameEn}
@@ -283,7 +283,7 @@ export function GpaSimulatorPage() {
               </Card>
               <Card>
                 <CardContent>
-                  <p className="text-sm font-bold text-ink-900">
+                  <p className="text-sm font-semibold text-ink-900">
                     {t('التصنيف: {{value}}', { value: classificationLabel })}
                   </p>
                   {result?.target_reachable !== null && result?.target_reachable !== undefined && (
@@ -343,7 +343,7 @@ export function GpaSimulatorPage() {
                   ) : (
                     projected.courses.map((course, index) => (
                       <Tr key={`${course.code}-${index}`}>
-                        <Td className="font-mono text-xs font-bold">{course.code}</Td>
+                        <Td className="font-mono text-xs font-semibold">{course.code}</Td>
                         <Td>{formatInt(course.credits)}</Td>
                         <Td>{course.percentage === null || course.percentage === undefined ? '—' : formatNumber(course.percentage, 1)}</Td>
                         <Td>{course.letter || '—'}</Td>

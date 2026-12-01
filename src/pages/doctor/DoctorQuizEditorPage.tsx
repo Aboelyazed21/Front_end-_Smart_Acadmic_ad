@@ -101,7 +101,7 @@ export function DoctorQuizEditorPage() {
 
   return (
     <div className="max-w-3xl space-y-5">
-      <h1 className="font-display text-2xl font-bold">{editing ? t('تعديل كويز') : t('كويز جديد')}</h1>
+      <h1 className="font-display text-2xl font-semibold">{editing ? t('تعديل كويز') : t('كويز جديد')}</h1>
 
       {save.isError && <Alert tone="danger">{errorMessage(save.error)}</Alert>}
 
@@ -129,7 +129,7 @@ export function DoctorQuizEditorPage() {
 
       <h2 className="text-lg font-semibold">{t('الأسئلة')}</h2>
       {questions.map((q, i) => (
-        <div key={i} className="space-y-2 rounded-2xl border border-ink-100 bg-surface p-4 shadow-card">
+        <div key={i} className="space-y-2 rounded-xl border border-ink-100 bg-surface p-4 shadow-card">
           <div className="flex items-center justify-between gap-2">
             <span className="text-sm font-semibold">{t('سؤال')} {i + 1}</span>
             <select className={input + ' max-w-[160px]'} value={q.type} onChange={(e) => {

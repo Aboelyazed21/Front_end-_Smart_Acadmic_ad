@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MessageSquarePlus, Bot, MessagesSquare, Send, ShieldAlert } from 'lucide-react';
+import { MessageSquarePlus, MessagesSquare, Send, ShieldAlert } from 'lucide-react';
 import { errorMessage } from '../../lib/api';
 import { formatDate, cn } from '../../lib/format';
 import { Alert, ErrorState, LoadingBlock, Spinner } from '../../components/ui/Feedback';
@@ -59,7 +59,7 @@ export function ChatPage() {
       <div className="grid gap-4 lg:grid-cols-[18rem_1fr]">
         <Card className="h-fit lg:sticky lg:top-20">
           <div className="border-b border-ink-50 px-4 py-3">
-            <p className="text-sm font-bold text-ink-900">{t('المحادثات')}</p>
+            <p className="text-sm font-semibold text-ink-900">{t('المحادثات')}</p>
             <p className="text-xs text-ink-500">
               {t('{{n}} محادثة', { n: sessions.data?.data.length ?? 0 })}
             </p>
@@ -82,7 +82,7 @@ export function ChatPage() {
                   item.id === activeId ? 'bg-brand-50 text-brand-900 ring-1 ring-brand-200' : 'hover:bg-ink-50',
                 )}
               >
-                <p className="truncate text-xs font-bold">{item.title}</p>
+                <p className="truncate text-xs font-semibold">{item.title}</p>
                 <p className="mt-0.5 text-[10px] text-ink-500">
                   {formatDate(item.updated_at, true)} ·{' '}
                   {t('{{n}} رسالة', { n: item.message_count ?? 0 })}
@@ -95,11 +95,8 @@ export function ChatPage() {
         <Card className="flex min-h-[70vh] flex-col overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-50 bg-ink-50/40 px-4 py-3">
             <div className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-on-primary">
-                <Bot className="h-5 w-5" />
-              </div>
               <div>
-                <p className="text-sm font-bold text-ink-900">{activeSession?.title ?? t('مساعد اللائحة')}</p>
+                <p className="text-sm font-semibold text-ink-900">{activeSession?.title ?? t('مساعد اللائحة')}</p>
                 <p className="text-[11px] text-ink-500">{t('مستخرج من BUA-AIDM.pdf · لا يخترع إجابات')}</p>
               </div>
             </div>
@@ -119,10 +116,7 @@ export function ChatPage() {
           <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5">
             {!activeId || (session.data?.data.messages.length ?? 0) === 0 ? (
               <div className="flex h-full flex-col items-center justify-center text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-50 text-brand-700">
-                  <Bot className="h-7 w-7" />
-                </div>
-                <h3 className="mt-3 font-display text-lg font-bold text-ink-900">{t('كيف أساعدك في اللائحة؟')}</h3>
+                <h3 className="font-display text-lg font-semibold text-ink-900">{t('كيف أساعدك في اللائحة؟')}</h3>
                 <p className="mt-1 max-w-md text-sm leading-6 text-ink-500">
                   {t(
                     'اسأل عن المواد والشروط والحدود. سأجيب من النص الرسمي فقط، وأحوّل السؤال لمرشد عند ضعف الثقة.',
@@ -155,7 +149,7 @@ export function ChatPage() {
             )}
             {lastResult?.escalation && (
               <Alert tone="warning" title={t('تم إنشاء حالة مراجعة')} icon={<ShieldAlert className="h-5 w-5" />}>
-                {t('رقم التذكرة:')} <span className="font-mono font-bold">{lastResult.escalation.ticketNo}</span> —{' '}
+                {t('رقم التذكرة:')} <span className="font-mono font-semibold">{lastResult.escalation.ticketNo}</span> —{' '}
                 {t('سيراجعها مرشدك الأكاديمي.')}
               </Alert>
             )}

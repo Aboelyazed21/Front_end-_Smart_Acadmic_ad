@@ -151,7 +151,7 @@ export function AdminAdvisorsPage() {
                     rows.map((advisor) => (
                       <Tr key={advisor.id}>
                         <Td>
-                          <p className="text-sm font-bold text-ink-900">{advisor.full_name}</p>
+                          <p className="text-sm font-semibold text-ink-900">{advisor.full_name}</p>
                           <p className="text-xs text-ink-500" dir="ltr">
                             {advisor.email}
                           </p>

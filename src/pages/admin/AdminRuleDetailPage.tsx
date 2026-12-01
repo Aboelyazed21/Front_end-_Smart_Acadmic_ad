@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, BookMarked } from 'lucide-react';
+import { BookMarked } from 'lucide-react';
 import { api, errorMessage } from '../../lib/api';
 import type { RegulationRuleDetail } from '../../lib/types';
 import { formatDate } from '../../lib/format';
@@ -35,15 +35,15 @@ export function AdminRuleDetailPage() {
     <div>
       <Link
         to="/admin/rules"
-        className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline"
+        className="mb-4 inline-flex items-center text-sm font-medium text-brand-700 underline-offset-4 hover:underline"
       >
-        <ArrowRight className="h-4 w-4" /> {t('فهرس القواعد')}
+        {t('فهرس القواعد')}
       </Link>
 
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="mb-1 font-mono text-xs font-bold uppercase tracking-widest text-brand-700">{rule.rule_code}</p>
-          <h1 className="font-display text-2xl font-extrabold leading-tight text-ink-950 sm:text-3xl">
+          <p className="mb-1 font-mono text-xs font-semibold uppercase tracking-wider text-brand-700">{rule.rule_code}</p>
+          <h1 className="font-display text-2xl font-semibold leading-tight text-ink-950 sm:text-3xl">
             {rule.title_ar}
           </h1>
           {rule.title_en && (
@@ -69,12 +69,12 @@ export function AdminRuleDetailPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <p className="text-xs font-bold text-ink-500">{t('بالعربية')}</p>
+              <p className="text-xs font-semibold text-ink-500">{t('بالعربية')}</p>
               <p className="mt-1 whitespace-pre-wrap text-sm leading-7 text-ink-800">{rule.summary_ar}</p>
             </div>
             {rule.summary_en && (
               <div>
-                <p className="text-xs font-bold text-ink-500">English</p>
+                <p className="text-xs font-semibold text-ink-500">English</p>
                 <p className="mt-1 whitespace-pre-wrap text-sm leading-7 text-ink-600" dir="ltr">
                   {rule.summary_en}
                 </p>

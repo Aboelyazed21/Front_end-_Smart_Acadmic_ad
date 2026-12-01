@@ -61,7 +61,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={item.id}
             role="status"
             className={cn(
-              'pointer-events-auto flex w-full items-start gap-3 rounded-xl border bg-surface p-4 shadow-float',
+              'pointer-events-auto flex w-full items-start gap-3 rounded-lg border bg-surface p-4 shadow-float',
               item.tone === 'error' && 'border-red-200',
               item.tone === 'success' && 'border-emerald-200',
               item.tone === 'warning' && 'border-amber-200',
@@ -70,7 +70,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           >
             <div className="mt-0.5 shrink-0">{ICONS[item.tone]}</div>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold text-ink-900">{item.title}</p>
+              <p className="text-sm font-semibold text-ink-900">{item.title}</p>
               {item.description && <p className="mt-0.5 text-xs leading-5 text-ink-600">{item.description}</p>}
             </div>
             <button

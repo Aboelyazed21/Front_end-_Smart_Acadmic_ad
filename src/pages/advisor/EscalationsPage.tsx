@@ -107,14 +107,14 @@ export function AdvisorEscalationsPage() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-brand-700">
+                      <span className="inline-flex items-center gap-1 font-mono text-xs font-semibold text-brand-700">
                         <Ticket className="h-3.5 w-3.5" /> {row.ticket_no}
                       </span>
                       <Badge tone={(statusMeta?.tone as never) ?? 'neutral'}>{t(statusMeta?.ar ?? row.status)}</Badge>
                       <Badge tone={(priorityMeta?.tone as never) ?? 'neutral'}>{t(priorityMeta?.ar ?? row.priority)}</Badge>
                       <Badge tone="neutral">{t(ESCALATION_TYPE_LABELS[row.type] ?? row.type)}</Badge>
                     </div>
-                    <p className="mt-2 text-sm font-bold text-ink-900">{row.subject}</p>
+                    <p className="mt-2 text-sm font-semibold text-ink-900">{row.subject}</p>
                     <p className="mt-1 line-clamp-2 text-xs leading-5 text-ink-600">{row.description}</p>
                     <p className="mt-1 text-[11px] text-ink-400">
                       {row.student_name ?? ''} {row.student_code ? `· ${row.student_code}` : ''} ·{' '}
@@ -141,7 +141,7 @@ export function AdvisorEscalationsPage() {
                 </div>
                 {row.resolution && (
                   <div className="mt-3 rounded-lg bg-ink-50 p-2.5 text-xs leading-5 text-ink-700">
-                    <span className="font-bold">{t('الحل')}: </span>
+                    <span className="font-semibold">{t('الحل')}: </span>
                     {row.resolution}
                   </div>
                 )}

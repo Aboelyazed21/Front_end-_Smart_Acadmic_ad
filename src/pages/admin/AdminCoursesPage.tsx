@@ -259,7 +259,7 @@ export function AdminCoursesPage() {
                 <TBody>
                   {rows.map((course) => (
                     <Tr key={course.id}>
-                      <Td className="font-mono text-xs font-bold text-brand-700">{course.code}</Td>
+                      <Td className="font-mono text-xs font-semibold text-brand-700">{course.code}</Td>
                       <Td>
                         <p className="text-sm font-semibold text-ink-900">{course.name_ar}</p>
                         <p className="text-xs text-ink-500">{course.name_en}</p>
@@ -413,7 +413,7 @@ export function AdminCoursesPage() {
           </div>
 
           <div className="rounded-xl border border-ink-100 p-4">
-            <p className="mb-3 text-sm font-bold text-ink-900">{t('المتطلبات السابقة (اختياري)')}</p>
+            <p className="mb-3 text-sm font-semibold text-ink-900">{t('المتطلبات السابقة (اختياري)')}</p>
             <div className="grid gap-3 sm:grid-cols-2">
               <Input
                 label={t('أكواد المتطلبات')}
@@ -513,7 +513,7 @@ export function AdminCoursesPage() {
               onChange={(event) => setEditActive(event.target.checked)}
             />
           </div>
-          <Link to={`/admin/courses/${editing?.id}`} className="text-xs font-bold text-brand-700 hover:underline">
+          <Link to={`/admin/courses/${editing?.id}`} className="text-xs font-semibold text-brand-700 hover:underline">
             {t('فتح صفحة المتطلبات والعروض')}
           </Link>
         </div>

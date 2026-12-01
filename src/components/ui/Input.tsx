@@ -2,7 +2,7 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Selec
 import { cn } from '../../lib/format';
 
 const CONTROL =
-  'w-full rounded-xl border border-ink-200 bg-surface px-3.5 text-sm text-ink-900 placeholder:text-ink-400 shadow-sm transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10 disabled:bg-ink-50 disabled:text-ink-500';
+  'w-full rounded-lg border border-ink-200 bg-surface px-3.5 text-sm text-ink-900 placeholder:text-ink-400 transition focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-500/20 disabled:bg-ink-50 disabled:text-ink-500';
 
 export function Field({
   label,
@@ -24,7 +24,7 @@ export function Field({
   return (
     <div className={cn('space-y-1.5', className)}>
       {label && (
-        <label htmlFor={htmlFor} className="block text-sm font-semibold text-ink-800">
+        <label htmlFor={htmlFor} className="block text-sm font-medium text-ink-800">
           {label}
           {required && <span className="text-danger"> *</span>}
         </label>

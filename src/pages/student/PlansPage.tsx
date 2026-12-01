@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { CalendarDays, ListChecks, Plus } from 'lucide-react';
+import { ListChecks, Plus } from 'lucide-react';
 import { api, errorMessage } from '../../lib/api';
 import type { GeneratedPlan, StudyPlanListRow } from '../../lib/types';
 import { PLAN_STATUS_LABELS } from '../../lib/constants';
@@ -119,11 +119,8 @@ export function PlansPage() {
                 <Card className="h-full p-5 transition hover:border-brand-300 hover:shadow-float">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-                        <CalendarDays className="h-5 w-5" />
-                      </div>
                       <div>
-                        <p className="font-display text-sm font-bold text-ink-900">{formatTerm(plan.term)}</p>
+                        <p className="font-display text-sm font-semibold text-ink-900">{formatTerm(plan.term)}</p>
                         <p className="text-xs text-ink-500">{t('{{n}} ساعة', { n: formatInt(plan.total_credits) })}</p>
                       </div>
                     </div>
