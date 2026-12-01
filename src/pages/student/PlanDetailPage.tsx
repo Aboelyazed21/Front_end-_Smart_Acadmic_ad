@@ -124,6 +124,54 @@ export function PlanDetailPage() {
       status?: string;
     }>) ?? [];
 
+  const renderReasons = (item: (typeof items)[number]) => (
+    <>
+      <p className="text-xs leading-5 text-ink-600">
+        {whyByCode.has(item.course_code)
+          ? pick(whyByCode.get(item.course_code)?.engine_reason_ar, whyByCode.get(item.course_code)?.engine_reason_en)
+          : item.reason_ar}
+      </p>
+      {whyByCode.has(item.course_code) && (
+        <button
+          type="button"
+          onClick={() => setOpen(open === item.course_code ? null : item.course_code)}
+          aria-expanded={open === item.course_code}
+          className="mt-1.5 inline-flex min-h-8 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-brand-700 hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
+        >
+          <HelpCircle className="h-3.5 w-3.5" />
+          {t('لماذا؟')}
+          <ChevronDown
+            className={`h-3.5 w-3.5 transition-transform ${open === item.course_code ? 'rotate-180' : ''}`}
+          />
+        </button>
+      )}
+      {open === item.course_code && whyByCode.get(item.course_code) && (
+        <div className="mt-2 space-y-1.5 rounded-xl bg-brand-50/60 p-3">
+          <p className="text-xs font-semibold text-ink-900">{t('لماذا اختير هذا المقرر؟')}</p>
+          <p className="text-xs leading-5 text-ink-700">
+            {pick(whyByCode.get(item.course_code)?.why_ar, whyByCode.get(item.course_code)?.why_en)}
+          </p>
+          {whyByCode.get(item.course_code)?.rule?.code && (
+            <RuleCitation
+              ruleCode={whyByCode.get(item.course_code)?.rule?.code ?? ''}
+              article={whyByCode.get(item.course_code)?.rule?.article ?? ''}
+              page={whyByCode.get(item.course_code)?.rule?.page ?? ''}
+            />
+          )}
+        </div>
+      )}
+      {item.anomaly_ids.length > 0 && (
+        <div className="mt-1 flex flex-wrap gap-1">
+          {item.anomaly_ids.map((anomaly) => (
+            <Badge key={anomaly} tone="warning" className="font-mono text-[10px]">
+              {anomaly}
+            </Badge>
+          ))}
+        </div>
+      )}
+    </>
+  );
+
   return (
     <div>
       <Link
@@ -228,93 +276,77 @@ export function PlanDetailPage() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <TableWrap>
-            <Table>
-              <THead>
-                <Tr>
-                  <Th>#</Th>
-                  <Th>{t('المقرر')}</Th>
-                  <Th>{t('الساعات')}</Th>
-                  <Th>{t('الحالة')}</Th>
-                  <Th>{t('المرجع')}</Th>
-                  <Th>{t('الأسباب')}</Th>
-                </Tr>
-              </THead>
-              <TBody>
-                {items.length === 0 ? (
-                  <TableEmpty colSpan={6} message={t('لم يتضمن المحرك أي مقرر مؤهل لهذه الخطة.')} />
-                ) : (
-                  items.map((item) => (
-                    <Fragment key={item.id}>
-                      <Tr>
-                        <Td className="text-xs text-ink-400">{item.position + 1}</Td>
-                        <Td>
-                          <p className="font-mono text-xs font-semibold text-brand-700">{item.course_code}</p>
-                          <p className="text-sm font-semibold text-ink-900">{item.name_ar}</p>
-                          <p className="text-xs text-ink-500">{item.name_en}</p>
-                        </Td>
-                        <Td className="tabular-nums">{formatInt(item.credits)}</Td>
-                        <Td>
-                          <Badge tone="success">{item.eligibility_status}</Badge>
-                        </Td>
-                        <Td>
-                          <RuleCitation ruleCode={item.rule_code} article={item.article} page={item.page} />
-                        </Td>
-                        <Td className="max-w-xs">
-                          <p className="text-xs leading-5 text-ink-600">
-                            {whyByCode.has(item.course_code)
-                              ? pick(
-                                  whyByCode.get(item.course_code)?.engine_reason_ar,
-                                  whyByCode.get(item.course_code)?.engine_reason_en,
-                                )
-                              : item.reason_ar}
-                          </p>
-                          {whyByCode.has(item.course_code) && (
-                            <button
-                              type="button"
-                              onClick={() => setOpen(open === item.course_code ? null : item.course_code)}
-                              aria-expanded={open === item.course_code}
-                              className="mt-1.5 inline-flex min-h-8 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-brand-700 hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
-                            >
-                              <HelpCircle className="h-3.5 w-3.5" />
-                              {t('لماذا؟')}
-                              <ChevronDown
-                                className={`h-3.5 w-3.5 transition-transform ${open === item.course_code ? 'rotate-180' : ''}`}
-                              />
-                            </button>
-                          )}
-                          {open === item.course_code && whyByCode.get(item.course_code) && (
-                            <div className="mt-2 space-y-1.5 rounded-xl bg-brand-50/60 p-3">
-                              <p className="text-xs font-semibold text-ink-900">{t('لماذا اختير هذا المقرر؟')}</p>
-                              <p className="text-xs leading-5 text-ink-700">
-                                {pick(whyByCode.get(item.course_code)?.why_ar, whyByCode.get(item.course_code)?.why_en)}
-                              </p>
-                              {whyByCode.get(item.course_code)?.rule?.code && (
-                                <RuleCitation
-                                  ruleCode={whyByCode.get(item.course_code)?.rule?.code ?? ''}
-                                  article={whyByCode.get(item.course_code)?.rule?.article ?? ''}
-                                  page={whyByCode.get(item.course_code)?.rule?.page ?? ''}
-                                />
-                              )}
-                            </div>
-                          )}
-                          {item.anomaly_ids.length > 0 && (
-                            <div className="mt-1 flex flex-wrap gap-1">
-                              {item.anomaly_ids.map((anomaly) => (
-                                <Badge key={anomaly} tone="warning" className="font-mono text-[10px]">
-                                  {anomaly}
-                                </Badge>
-                              ))}
-                            </div>
-                          )}
-                        </Td>
-                      </Tr>
-                    </Fragment>
-                  ))
-                )}
-              </TBody>
-            </Table>
-          </TableWrap>
+          <div className="space-y-3 sm:hidden">
+            {items.length === 0 ? (
+              <p className="py-6 text-center text-sm text-ink-500">{t('لم يتضمن المحرك أي مقرر مؤهل لهذه الخطة.')}</p>
+            ) : (
+              items.map((item) => (
+                <div key={item.id} className="rounded-xl border border-ink-100 p-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="font-mono text-xs font-semibold text-brand-700">{item.course_code}</p>
+                      <p className="text-sm font-semibold text-ink-900">
+                        {isEn ? item.name_en || item.name_ar : item.name_ar}
+                      </p>
+                      <p className="text-xs text-ink-500">{isEn ? item.name_ar : item.name_en}</p>
+                    </div>
+                    <div className="flex shrink-0 flex-col items-end gap-1">
+                      <Badge tone="success">{item.eligibility_status}</Badge>
+                      <span className="text-xs tabular-nums text-ink-500">
+                        {t('{{n}} ساعة', { n: formatInt(item.credits) })}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="mt-2">
+                    <RuleCitation ruleCode={item.rule_code} article={item.article} page={item.page} />
+                  </div>
+                  <div className="mt-2">{renderReasons(item)}</div>
+                </div>
+              ))
+            )}
+          </div>
+          <div className="hidden sm:block">
+            <TableWrap>
+              <Table>
+                <THead>
+                  <Tr>
+                    <Th>#</Th>
+                    <Th>{t('المقرر')}</Th>
+                    <Th>{t('الساعات')}</Th>
+                    <Th>{t('الحالة')}</Th>
+                    <Th>{t('المرجع')}</Th>
+                    <Th>{t('الأسباب')}</Th>
+                  </Tr>
+                </THead>
+                <TBody>
+                  {items.length === 0 ? (
+                    <TableEmpty colSpan={6} message={t('لم يتضمن المحرك أي مقرر مؤهل لهذه الخطة.')} />
+                  ) : (
+                    items.map((item) => (
+                      <Fragment key={item.id}>
+                        <Tr>
+                          <Td className="text-xs text-ink-400">{item.position + 1}</Td>
+                          <Td>
+                            <p className="font-mono text-xs font-semibold text-brand-700">{item.course_code}</p>
+                            <p className="text-sm font-semibold text-ink-900">{item.name_ar}</p>
+                            <p className="text-xs text-ink-500">{item.name_en}</p>
+                          </Td>
+                          <Td className="tabular-nums">{formatInt(item.credits)}</Td>
+                          <Td>
+                            <Badge tone="success">{item.eligibility_status}</Badge>
+                          </Td>
+                          <Td>
+                            <RuleCitation ruleCode={item.rule_code} article={item.article} page={item.page} />
+                          </Td>
+                          <Td className="max-w-xs">{renderReasons(item)}</Td>
+                        </Tr>
+                      </Fragment>
+                    ))
+                  )}
+                </TBody>
+              </Table>
+            </TableWrap>
+          </div>
         </CardContent>
       </Card>
 
