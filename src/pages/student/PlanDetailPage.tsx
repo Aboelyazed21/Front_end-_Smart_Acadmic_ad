@@ -1,7 +1,8 @@
+import { Fragment, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { Download, FileText, Send, ShieldCheck } from 'lucide-react';
+import { ChevronDown, Download, FileText, HelpCircle, Send, ShieldCheck } from 'lucide-react';
 import { api, apiBlob, errorMessage } from '../../lib/api';
 import type { StudyPlanDetail } from '../../lib/types';
 import { PLAN_STATUS_LABELS } from '../../lib/constants';
@@ -15,8 +16,41 @@ import { Table, TableEmpty, TableWrap, TBody, Td, Th, THead, Tr } from '../../co
 import { useToast } from '../../components/ui/Toast';
 import { RuleCitation } from '../../components/ui/Decision';
 
+interface RuleRef {
+  code?: string;
+  article?: string;
+  page?: string;
+}
+interface PlanExplanation {
+  plan_id: string;
+  load?: { why_ar: string; why_en: string; rule?: RuleRef };
+  included: Array<{
+    course_code: string;
+    name_ar?: string;
+    name_en?: string;
+    credits?: number;
+    why_ar: string;
+    why_en: string;
+    engine_reason_ar?: string;
+    engine_reason_en?: string;
+    rule?: RuleRef;
+  }>;
+  excluded: Array<{
+    course_code: string;
+    name_ar?: string;
+    name_en?: string;
+    why_ar: string;
+    why_en: string;
+    conflict?: boolean;
+    rule?: RuleRef;
+  }>;
+}
+
 export function PlanDetailPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isEn = i18n.language.startsWith('en');
+  const pick = (ar?: string, en?: string) => (isEn ? en || ar : ar || en) ?? '';
+  const [open, setOpen] = useState<string | null>(null);
   const { id = '' } = useParams();
   const toast = useToast();
   const queryClient = useQueryClient();
@@ -27,11 +61,22 @@ export function PlanDetailPage() {
     enabled: Boolean(id),
   });
 
+  const explanation = useQuery({
+    queryKey: ['student', 'plan', id, 'explanation'],
+    queryFn: () => api<{ data: PlanExplanation }>(`/student/plans/${id}/explanation`),
+    enabled: Boolean(id),
+    retry: false,
+  });
+  const why = explanation.data?.data;
+  const whyByCode = new Map((why?.included ?? []).map((entry) => [entry.course_code, entry]));
+
   const submit = useMutation({
     mutationFn: () => api(`/student/plans/${id}/submit`, { method: 'POST' }),
     onSuccess: async () => {
       toast.success(t('تم تقديم الخطة'), t('ستظهر للمرشد الأكاديمي لمراجعتها.'));
-      await queryClient.invalidateQueries({ queryKey: ['student', 'plan', id] });
+      await queryClient.invalidateQueries({
+        queryKey: ['student', 'plan', id],
+      });
       await queryClient.invalidateQueries({ queryKey: ['student', 'plans'] });
     },
     onError: (error) => toast.error(t('تعذر تقديم الخطة'), errorMessage(error)),
@@ -63,13 +108,28 @@ export function PlanDetailPage() {
   const status = PLAN_STATUS_LABELS[record.status];
   const total = items.reduce((sum, item) => sum + item.credits, 0);
   const loadDecision = record.engine_payload?.load_decision as
-    | { reason_ar: string; rule_code: string; article: string; page: string; status: string }
+    | {
+        reason_ar: string;
+        rule_code: string;
+        article: string;
+        page: string;
+        status: string;
+      }
     | undefined;
-  const excluded = (record.engine_payload?.excluded as Array<{ course_code?: string; reason_ar?: string; rule_code?: string; status?: string }>) ?? [];
+  const excluded =
+    (record.engine_payload?.excluded as Array<{
+      course_code?: string;
+      reason_ar?: string;
+      rule_code?: string;
+      status?: string;
+    }>) ?? [];
 
   return (
     <div>
-      <Link to="/student/plans" className="mb-4 inline-flex items-center text-sm font-medium text-brand-700 underline-offset-4 hover:underline">
+      <Link
+        to="/student/plans"
+        className="mb-4 inline-flex items-center text-sm font-medium text-brand-700 underline-offset-4 hover:underline"
+      >
         {t('كل الخطط')}
       </Link>
       <PageHeader
@@ -82,11 +142,7 @@ export function PlanDetailPage() {
               {t('تصدير PDF')}
             </Button>
             {record.status === 'DRAFT' && (
-              <Button
-                onClick={() => submit.mutate()}
-                loading={submit.isPending}
-                icon={<Send className="h-4 w-4" />}
-              >
+              <Button onClick={() => submit.mutate()} loading={submit.isPending} icon={<Send className="h-4 w-4" />}>
                 {t('تقديم للمرشد')}
               </Button>
             )}
@@ -97,7 +153,11 @@ export function PlanDetailPage() {
       <div className="mb-4 grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle action={<Badge tone={(status?.tone as never) ?? 'neutral'}>{status ? t(status.ar) : record.status}</Badge>}>
+            <CardTitle
+              action={
+                <Badge tone={(status?.tone as never) ?? 'neutral'}>{status ? t(status.ar) : record.status}</Badge>
+              }
+            >
               {t('بيانات الخطة')}
             </CardTitle>
           </CardHeader>
@@ -107,7 +167,10 @@ export function PlanDetailPage() {
               <KeyValue label={t('إجمالي الساعات')} value={t('{{n}} ساعة', { n: formatInt(total) })} />
               <KeyValue label={t('تاريخ الإنشاء')} value={formatDate(record.created_at, true)} />
               <KeyValue label={t('الخانة')} value={record.planning_slot ?? t('تلقائي')} />
-              <KeyValue label={t('إصدار المحرك')} value={<span className="font-mono text-xs">{record.engine_version}</span>} />
+              <KeyValue
+                label={t('إصدار المحرك')}
+                value={<span className="font-mono text-xs">{record.engine_version}</span>}
+              />
               <KeyValue
                 label={t('مراجعة المرشد')}
                 value={record.reviewed_at ? formatDate(record.reviewed_at, true) : t('لم تُراجع بعد')}
@@ -135,10 +198,16 @@ export function PlanDetailPage() {
             <CardTitle>{t('قرار العبء')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            {loadDecision ? (
+            {loadDecision || why?.load ? (
               <>
-                <p className="text-sm leading-6 text-ink-700">{loadDecision.reason_ar}</p>
-                <RuleCitation ruleCode={loadDecision.rule_code} article={loadDecision.article} page={loadDecision.page} />
+                <p className="text-sm leading-6 text-ink-700">
+                  {why?.load ? pick(why.load.why_ar, why.load.why_en) : loadDecision?.reason_ar}
+                </p>
+                <RuleCitation
+                  ruleCode={why?.load?.rule?.code ?? loadDecision?.rule_code}
+                  article={why?.load?.rule?.article ?? loadDecision?.article}
+                  page={why?.load?.rule?.page ?? loadDecision?.page}
+                />
               </>
             ) : (
               <p className="text-sm text-ink-500">{t('لا يوجد قرار عبء محفوظ لهذه الخطة.')}</p>
@@ -152,7 +221,9 @@ export function PlanDetailPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle action={<span className="text-xs text-ink-500">{t('{{n}} مقرر', { n: formatInt(items.length) })}</span>}>
+          <CardTitle
+            action={<span className="text-xs text-ink-500">{t('{{n}} مقرر', { n: formatInt(items.length) })}</span>}
+          >
             {t('مقررات الخطة')}
           </CardTitle>
         </CardHeader>
@@ -174,33 +245,71 @@ export function PlanDetailPage() {
                   <TableEmpty colSpan={6} message={t('لم يتضمن المحرك أي مقرر مؤهل لهذه الخطة.')} />
                 ) : (
                   items.map((item) => (
-                    <Tr key={item.id}>
-                      <Td className="text-xs text-ink-400">{item.position + 1}</Td>
-                      <Td>
-                        <p className="font-mono text-xs font-semibold text-brand-700">{item.course_code}</p>
-                        <p className="text-sm font-semibold text-ink-900">{item.name_ar}</p>
-                        <p className="text-xs text-ink-500">{item.name_en}</p>
-                      </Td>
-                      <Td className="tabular-nums">{formatInt(item.credits)}</Td>
-                      <Td>
-                        <Badge tone="success">{item.eligibility_status}</Badge>
-                      </Td>
-                      <Td>
-                        <RuleCitation ruleCode={item.rule_code} article={item.article} page={item.page} />
-                      </Td>
-                      <Td className="max-w-xs">
-                        <p className="text-xs leading-5 text-ink-600">{item.reason_ar}</p>
-                        {item.anomaly_ids.length > 0 && (
-                          <div className="mt-1 flex flex-wrap gap-1">
-                            {item.anomaly_ids.map((anomaly) => (
-                              <Badge key={anomaly} tone="warning" className="font-mono text-[10px]">
-                                {anomaly}
-                              </Badge>
-                            ))}
-                          </div>
-                        )}
-                      </Td>
-                    </Tr>
+                    <Fragment key={item.id}>
+                      <Tr>
+                        <Td className="text-xs text-ink-400">{item.position + 1}</Td>
+                        <Td>
+                          <p className="font-mono text-xs font-semibold text-brand-700">{item.course_code}</p>
+                          <p className="text-sm font-semibold text-ink-900">{item.name_ar}</p>
+                          <p className="text-xs text-ink-500">{item.name_en}</p>
+                        </Td>
+                        <Td className="tabular-nums">{formatInt(item.credits)}</Td>
+                        <Td>
+                          <Badge tone="success">{item.eligibility_status}</Badge>
+                        </Td>
+                        <Td>
+                          <RuleCitation ruleCode={item.rule_code} article={item.article} page={item.page} />
+                        </Td>
+                        <Td className="max-w-xs">
+                          <p className="text-xs leading-5 text-ink-600">
+                            {whyByCode.has(item.course_code)
+                              ? pick(
+                                  whyByCode.get(item.course_code)?.engine_reason_ar,
+                                  whyByCode.get(item.course_code)?.engine_reason_en,
+                                )
+                              : item.reason_ar}
+                          </p>
+                          {whyByCode.has(item.course_code) && (
+                            <button
+                              type="button"
+                              onClick={() => setOpen(open === item.course_code ? null : item.course_code)}
+                              aria-expanded={open === item.course_code}
+                              className="mt-1.5 inline-flex min-h-8 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-brand-700 hover:bg-brand-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-600"
+                            >
+                              <HelpCircle className="h-3.5 w-3.5" />
+                              {t('لماذا؟')}
+                              <ChevronDown
+                                className={`h-3.5 w-3.5 transition-transform ${open === item.course_code ? 'rotate-180' : ''}`}
+                              />
+                            </button>
+                          )}
+                          {open === item.course_code && whyByCode.get(item.course_code) && (
+                            <div className="mt-2 space-y-1.5 rounded-xl bg-brand-50/60 p-3">
+                              <p className="text-xs font-semibold text-ink-900">{t('لماذا اختير هذا المقرر؟')}</p>
+                              <p className="text-xs leading-5 text-ink-700">
+                                {pick(whyByCode.get(item.course_code)?.why_ar, whyByCode.get(item.course_code)?.why_en)}
+                              </p>
+                              {whyByCode.get(item.course_code)?.rule?.code && (
+                                <RuleCitation
+                                  ruleCode={whyByCode.get(item.course_code)?.rule?.code ?? ''}
+                                  article={whyByCode.get(item.course_code)?.rule?.article ?? ''}
+                                  page={whyByCode.get(item.course_code)?.rule?.page ?? ''}
+                                />
+                              )}
+                            </div>
+                          )}
+                          {item.anomaly_ids.length > 0 && (
+                            <div className="mt-1 flex flex-wrap gap-1">
+                              {item.anomaly_ids.map((anomaly) => (
+                                <Badge key={anomaly} tone="warning" className="font-mono text-[10px]">
+                                  {anomaly}
+                                </Badge>
+                              ))}
+                            </div>
+                          )}
+                        </Td>
+                      </Tr>
+                    </Fragment>
                   ))
                 )}
               </TBody>
@@ -209,23 +318,47 @@ export function PlanDetailPage() {
         </CardContent>
       </Card>
 
-      {excluded.length > 0 && (
+      {(why ? why.excluded.length > 0 : excluded.length > 0) && (
         <Card className="mt-4">
           <CardHeader>
             <CardTitle>{t('مقررات استُبعدت')}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="grid gap-2 sm:grid-cols-2">
-              {excluded.map((item, index) => (
-                <div key={`${item.course_code ?? index}`} className="rounded-xl border border-ink-100 p-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold text-ink-700">{item.course_code}</span>
-                    <Badge tone={item.status === 'NOT_ELIGIBLE' ? 'danger' : 'warning'}>{item.status}</Badge>
-                  </div>
-                  <p className="mt-1 text-xs leading-5 text-ink-600">{item.reason_ar}</p>
-                  {item.rule_code && <p className="mt-1 text-[11px] font-mono text-ink-400">{item.rule_code}</p>}
-                </div>
-              ))}
+              {why
+                ? why.excluded.map((item) => (
+                    <div key={item.course_code} className="rounded-xl border border-ink-100 p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-semibold text-ink-700">{item.course_code}</span>
+                        <Badge tone={item.conflict ? 'warning' : 'danger'}>
+                          {item.conflict ? t('تعارض') : t('غير مؤهل')}
+                        </Badge>
+                      </div>
+                      {(item.name_ar || item.name_en) && (
+                        <p className="mt-1 text-sm font-semibold text-ink-900">{pick(item.name_ar, item.name_en)}</p>
+                      )}
+                      <p className="mt-1 text-xs leading-5 text-ink-600">{pick(item.why_ar, item.why_en)}</p>
+                      {item.rule?.code && (
+                        <div className="mt-2">
+                          <RuleCitation
+                            ruleCode={item.rule.code}
+                            article={item.rule.article ?? ''}
+                            page={item.rule.page ?? ''}
+                          />
+                        </div>
+                      )}
+                    </div>
+                  ))
+                : excluded.map((item, index) => (
+                    <div key={`${item.course_code ?? index}`} className="rounded-xl border border-ink-100 p-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-semibold text-ink-700">{item.course_code}</span>
+                        <Badge tone={item.status === 'NOT_ELIGIBLE' ? 'danger' : 'warning'}>{item.status}</Badge>
+                      </div>
+                      <p className="mt-1 text-xs leading-5 text-ink-600">{item.reason_ar}</p>
+                      {item.rule_code && <p className="mt-1 text-[11px] font-mono text-ink-400">{item.rule_code}</p>}
+                    </div>
+                  ))}
             </div>
           </CardContent>
         </Card>

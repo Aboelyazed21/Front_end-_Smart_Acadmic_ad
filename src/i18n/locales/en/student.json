@@ -310,5 +310,9 @@
   "عرض {{shown}} من {{total}}": "Showing {{shown}} of {{total}}",
   "إلغاء الطلب": "Cancel request",
   "تم إلغاء الطلب": "Request cancelled",
-  "تعذر إلغاء الطلب": "Could not cancel the request"
+  "تعذر إلغاء الطلب": "Could not cancel the request",
+  "لماذا؟": "Why?",
+  "لماذا اختير هذا المقرر؟": "Why was this course chosen?",
+  "تعارض": "Conflict",
+  "غير مؤهل": "Not eligible"
 }
