@@ -11,7 +11,7 @@ export function DoctorProfilePage() {
   const d = me.data?.data;
 
   return (
-    <div className="max-w-2xl space-y-5">
+    <div className="max-w-4xl space-y-5">
       <h1 className="font-display text-2xl font-semibold">{t('ملفي')}</h1>
       <div className="flex items-center gap-4 rounded-xl border border-ink-100 bg-surface p-5 shadow-card">
         {d?.profile_picture_url ? <img src={d.profile_picture_url} alt="" className="h-16 w-16 rounded-full object-cover" /> : <div className="h-16 w-16 rounded-full bg-brand-100" />}

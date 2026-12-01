@@ -100,7 +100,7 @@ export function DoctorQuizEditorPage() {
     setQuestions((prev) => prev.map((q, i) => (i === index ? { ...q, ...patch } : q)));
 
   return (
-    <div className="max-w-3xl space-y-5">
+    <div className="max-w-5xl space-y-5">
       <h1 className="font-display text-2xl font-semibold">{editing ? t('تعديل كويز') : t('كويز جديد')}</h1>
 
       {save.isError && <Alert tone="danger">{errorMessage(save.error)}</Alert>}

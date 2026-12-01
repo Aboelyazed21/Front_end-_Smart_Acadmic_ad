@@ -231,7 +231,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
       <div className="min-w-0 lg:ms-64">
         <header className="sticky top-0 z-20 border-b border-ink-100 bg-canvas">
-          <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-2 px-3 sm:gap-3 sm:px-8">
+          <div className="mx-auto flex h-16 w-full max-w-[1800px] items-center gap-2 px-3 sm:gap-3 sm:px-8 lg:px-10">
             <IconButton label={t('فتح القائمة')} className="lg:hidden" onClick={() => setMobileOpen(true)}>
               <Menu className="h-5 w-5" />
             </IconButton>
@@ -423,9 +423,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           )}
         </header>
 
-        <main id="main-content" className="app-main mx-auto w-full min-w-0 max-w-6xl px-4 py-6 sm:px-8 sm:py-8 lg:py-10">{children}</main>
+        <main id="main-content" className="app-main mx-auto w-full min-w-0 max-w-[1800px] px-4 py-6 sm:px-8 lg:px-10 sm:py-8 lg:py-10">{children}</main>
 
-        <footer className="mx-auto mt-6 w-full max-w-6xl border-t border-ink-100 px-4 py-6 text-xs leading-5 text-ink-400 sm:px-8">
+        <footer className="mx-auto mt-6 w-full max-w-[1800px] border-t border-ink-100 px-4 py-6 text-xs leading-5 text-ink-400 sm:px-8 lg:px-10">
           <p>
             {t('كل الخطط والمخرجات استشارية (DRAFT) ولا تُعد تسجيلًا رسميًا. القرار النهائي للجنة الأكاديمية بالكلية.')}
           </p>
