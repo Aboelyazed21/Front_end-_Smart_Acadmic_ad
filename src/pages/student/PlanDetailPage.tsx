@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Download, FileText, Send, ShieldCheck } from 'lucide-react';
+import { Download, FileText, Send, ShieldCheck } from 'lucide-react';
 import { api, apiBlob, errorMessage } from '../../lib/api';
 import type { StudyPlanDetail } from '../../lib/types';
 import { PLAN_STATUS_LABELS } from '../../lib/constants';
@@ -69,8 +69,8 @@ export function PlanDetailPage() {
 
   return (
     <div>
-      <Link to="/student/plans" className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline">
-        <ArrowRight className="h-4 w-4" /> {t('كل الخطط')}
+      <Link to="/student/plans" className="mb-4 inline-flex items-center text-sm font-medium text-brand-700 underline-offset-4 hover:underline">
+        {t('كل الخطط')}
       </Link>
       <PageHeader
         eyebrow={t('خطة استشارية')}
@@ -177,7 +177,7 @@ export function PlanDetailPage() {
                     <Tr key={item.id}>
                       <Td className="text-xs text-ink-400">{item.position + 1}</Td>
                       <Td>
-                        <p className="font-mono text-xs font-bold text-brand-700">{item.course_code}</p>
+                        <p className="font-mono text-xs font-semibold text-brand-700">{item.course_code}</p>
                         <p className="text-sm font-semibold text-ink-900">{item.name_ar}</p>
                         <p className="text-xs text-ink-500">{item.name_en}</p>
                       </Td>
@@ -219,7 +219,7 @@ export function PlanDetailPage() {
               {excluded.map((item, index) => (
                 <div key={`${item.course_code ?? index}`} className="rounded-xl border border-ink-100 p-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold text-ink-700">{item.course_code}</span>
+                    <span className="font-mono text-xs font-semibold text-ink-700">{item.course_code}</span>
                     <Badge tone={item.status === 'NOT_ELIGIBLE' ? 'danger' : 'warning'}>{item.status}</Badge>
                   </div>
                   <p className="mt-1 text-xs leading-5 text-ink-600">{item.reason_ar}</p>

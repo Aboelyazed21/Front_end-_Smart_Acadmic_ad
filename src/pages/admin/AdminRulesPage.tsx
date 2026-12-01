@@ -113,7 +113,7 @@ export function AdminRulesPage() {
                 <TBody>
                   {rows.map((rule) => (
                     <Tr key={rule.rule_code}>
-                      <Td className="font-mono text-xs font-bold text-brand-700">{rule.rule_code}</Td>
+                      <Td className="font-mono text-xs font-semibold text-brand-700">{rule.rule_code}</Td>
                       <Td>
                         <p className="text-sm font-semibold text-ink-900">{rule.title_ar}</p>
                         {rule.title_en && (

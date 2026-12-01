@@ -145,7 +145,7 @@ export function AdvisorOfficeHoursPage() {
                     className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ink-100 px-3 py-2.5"
                   >
                     <div>
-                      <p className="text-sm font-bold text-ink-900">
+                      <p className="text-sm font-semibold text-ink-900">
                         {t(WEEKDAYS[slot.weekday])} · {formatTime(slot.start_time)} — {formatTime(slot.end_time)}
                       </p>
                       <p className="text-xs text-ink-500">{slot.location ?? t('المكتب')}</p>

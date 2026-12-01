@@ -2,17 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import {
-  ArrowLeft,
-  Bell,
-  BookOpen,
-  CalendarDays,
-  GraduationCap,
-  ShieldAlert,
-  Target,
-  TriangleAlert,
-  UserRound,
-} from 'lucide-react';
+import { Bell, BookOpen, CalendarDays, GraduationCap, ShieldAlert, Target, TriangleAlert } from 'lucide-react';
 import { api, errorMessage, qs } from '../../lib/api';
 import { PLAN_STATUS_LABELS } from '../../lib/constants';
 import { formatInt, formatNumber, formatTerm } from '../../lib/format';
@@ -105,7 +95,7 @@ export function StudentDashboardPage() {
           <CardHeader>
             <CardTitle
               action={
-                <Link to="/student/plans" className="text-xs font-bold text-brand-700 hover:underline">
+                <Link to="/student/plans" className="text-xs font-semibold text-brand-700 hover:underline">
                   {t('كل الخطط')}
                 </Link>
               }
@@ -136,11 +126,8 @@ export function StudentDashboardPage() {
                       className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink-100 p-3 transition hover:border-brand-300 hover:bg-brand-50/30"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
-                          <CalendarDays className="h-5 w-5" />
-                        </div>
                         <div>
-                          <p className="text-sm font-bold text-ink-900">{formatTerm(plan.term)}</p>
+                          <p className="text-sm font-semibold text-ink-900">{formatTerm(plan.term)}</p>
                           <p className="text-xs text-ink-500">
                             {t('{{n}} ساعة · {{term}}', { n: formatInt(plan.total_credits), term: formatTerm(plan.term) })}
                           </p>
@@ -150,7 +137,6 @@ export function StudentDashboardPage() {
                         <Badge tone={(status?.tone as never) ?? 'neutral'}>
                           {status ? t(status.ar) : plan.status}
                         </Badge>
-                        <ArrowLeft className="h-4 w-4 text-ink-400" />
                       </div>
                     </Link>
                   );
@@ -173,15 +159,15 @@ export function StudentDashboardPage() {
             <dl className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <dt className="text-ink-500">{t('المطلوب')}</dt>
-                <dd className="font-bold">{t('{{n}} ساعة', { n: formatInt(graduation.requiredCredits) })}</dd>
+                <dd className="font-semibold">{t('{{n}} ساعة', { n: formatInt(graduation.requiredCredits) })}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-ink-500">{t('المجتاز')}</dt>
-                <dd className="font-bold">{t('{{n}} ساعة', { n: formatInt(graduation.passedCredits) })}</dd>
+                <dd className="font-semibold">{t('{{n}} ساعة', { n: formatInt(graduation.passedCredits) })}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-ink-500">{t('المتبقي')}</dt>
-                <dd className="font-bold text-gold-700">{t('{{n}} ساعة', { n: formatInt(graduation.remainingCredits) })}</dd>
+                <dd className="font-semibold text-gold-700">{t('{{n}} ساعة', { n: formatInt(graduation.remainingCredits) })}</dd>
               </div>
             </dl>
             <Link to="/student/graduation">
@@ -203,7 +189,7 @@ export function StudentDashboardPage() {
               <div className="grid gap-2 sm:grid-cols-2">
                 {data.currentCourses.map((course) => (
                   <div key={course.id} className="rounded-xl border border-ink-100 p-3">
-                    <p className="text-xs font-mono font-bold text-brand-700">{course.course_code}</p>
+                    <p className="text-xs font-mono font-semibold text-brand-700">{course.course_code}</p>
                     <p className="mt-0.5 text-sm font-semibold text-ink-900">{course.name_ar}</p>
                     <p className="text-xs text-ink-500">
                       {course.name_en} · {t('{{n}} ساعة', { n: formatInt(course.credits) })}
@@ -223,11 +209,8 @@ export function StudentDashboardPage() {
             {profile.advisor ? (
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gold-100 text-gold-700">
-                    <UserRound className="h-5 w-5" />
-                  </div>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-bold text-ink-900">{profile.advisor.full_name}</p>
+                    <p className="truncate text-sm font-semibold text-ink-900">{profile.advisor.full_name}</p>
                     <p className="truncate text-xs text-ink-500">{profile.advisor.email}</p>
                   </div>
                 </div>
@@ -259,15 +242,15 @@ export function StudentDashboardPage() {
 
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         <Link to="/student/eligibility" className="rounded-xl border border-ink-100 bg-surface p-4 shadow-card transition hover:border-brand-300">
-          <p className="text-sm font-bold text-ink-900">{t('تحقق من أهلية مقرر')}</p>
+          <p className="text-sm font-semibold text-ink-900">{t('تحقق من أهلية مقرر')}</p>
           <p className="mt-1 text-xs text-ink-500">{t('قرار فوري مع المادة والصفحة ورقم القاعدة.')}</p>
         </Link>
         <Link to="/student/chat" className="rounded-xl border border-ink-100 bg-surface p-4 shadow-card transition hover:border-brand-300">
-          <p className="text-sm font-bold text-ink-900">{t('اسأل عن اللائحة')}</p>
+          <p className="text-sm font-semibold text-ink-900">{t('اسأل عن اللائحة')}</p>
           <p className="mt-1 text-xs text-ink-500">{t('إجابات مستخرجة من النص الرسمي مع الاستشهاد.')}</p>
         </Link>
         <Link to="/student/what-if" className="rounded-xl border border-ink-100 bg-surface p-4 shadow-card transition hover:border-brand-300">
-          <p className="text-sm font-bold text-ink-900">{t('محاكاة تغيير التخصص')}</p>
+          <p className="text-sm font-semibold text-ink-900">{t('محاكاة تغيير التخصص')}</p>
           <p className="mt-1 text-xs text-ink-500">{t('المقررات المتكافئة والمتبقية قبل القرار.')}</p>
         </Link>
       </div>

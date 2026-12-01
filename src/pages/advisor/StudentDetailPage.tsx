@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, MessageSquarePlus, ShieldCheck } from 'lucide-react';
+import { MessageSquarePlus, ShieldCheck } from 'lucide-react';
 import { api, errorMessage, qs } from '../../lib/api';
 import type {
   AdvisorStudentDetail,
@@ -63,9 +63,9 @@ export function AdvisorStudentDetailPage() {
     <div>
       <Link
         to="/advisor/students"
-        className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline"
+        className="mb-4 inline-flex items-center text-sm font-medium text-brand-700 underline-offset-4 hover:underline"
       >
-        <ArrowRight className="h-4 w-4" /> {t('كل الطلاب')}
+        {t('كل الطلاب')}
       </Link>
 
       <PageHeader
@@ -89,7 +89,7 @@ export function AdvisorStudentDetailPage() {
       <div className="mb-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <Card className="p-4">
           <p className="text-xs text-ink-500">{t('المعدل التراكمي')}</p>
-          <p className={cn('mt-1 font-display text-2xl font-extrabold', student.cgpa < 2 ? 'text-danger' : 'text-ink-950')}>
+          <p className={cn('mt-1 font-display text-2xl font-semibold', student.cgpa < 2 ? 'text-danger' : 'text-ink-950')}>
             {formatNumber(student.cgpa, 2)}
           </p>
           <p className="mt-0.5 text-[11px] text-ink-500">
@@ -98,14 +98,14 @@ export function AdvisorStudentDetailPage() {
         </Card>
         <Card className="p-4">
           <p className="text-xs text-ink-500">{t('الساعات المجتازة')}</p>
-          <p className="mt-1 font-display text-2xl font-extrabold text-ink-950">{formatInt(student.passedCredits)}</p>
+          <p className="mt-1 font-display text-2xl font-semibold text-ink-950">{formatInt(student.passedCredits)}</p>
           <p className="mt-0.5 text-[11px] text-ink-500">
             {t('منها {{n}} محوّلة', { n: formatInt(student.transferCredits) })}
           </p>
         </Card>
         <Card className="p-4">
           <p className="text-xs text-ink-500">{t('الفصول النظامية')}</p>
-          <p className="mt-1 font-display text-2xl font-extrabold text-ink-950">
+          <p className="mt-1 font-display text-2xl font-semibold text-ink-950">
             {formatInt(student.regularSemestersCompleted)}
           </p>
           <p className="mt-0.5 text-[11px] text-ink-500">{t('من 16 كحد أقصى')}</p>
@@ -114,7 +114,7 @@ export function AdvisorStudentDetailPage() {
           <p className="text-xs text-ink-500">{t('الإنذارات')}</p>
           <p
             className={cn(
-              'mt-1 font-display text-2xl font-extrabold',
+              'mt-1 font-display text-2xl font-semibold',
               (latestStanding?.total_warnings ?? 0) > 0 ? 'text-danger' : 'text-emerald-700',
             )}
           >
@@ -235,7 +235,7 @@ function OverviewTab({
                     className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-ink-100 p-3"
                   >
                     <div>
-                      <p className="text-sm font-bold text-ink-900">{formatTerm(plan.term)}</p>
+                      <p className="text-sm font-semibold text-ink-900">{formatTerm(plan.term)}</p>
                       <p className="text-xs text-ink-500">
                         {formatInt(plan.total_credits)} {t('ساعة')} · {formatDate(plan.created_at)}
                       </p>
@@ -276,12 +276,12 @@ function OverviewTab({
                   enrollments.map((row) => (
                     <Tr key={row.id}>
                       <Td>
-                        <p className="font-mono text-xs font-bold text-brand-700">{row.courseCode}</p>
+                        <p className="font-mono text-xs font-semibold text-brand-700">{row.courseCode}</p>
                         <p className="text-sm font-semibold text-ink-900">{row.nameAr}</p>
                       </Td>
                       <Td className="text-xs">{formatTerm(row.term)}</Td>
                       <Td>{formatInt(row.credits)}</Td>
-                      <Td className="font-mono font-bold">{row.gradeLetter ?? '—'}</Td>
+                      <Td className="font-mono font-semibold">{row.gradeLetter ?? '—'}</Td>
                       <Td className="tabular-nums">
                         {row.percentage === null ? '—' : formatNumber(row.percentage, 1)}
                       </Td>
@@ -380,19 +380,19 @@ function StandingTab({ studentId, term }: { studentId: string; term: string }) {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card className="p-4">
           <p className="text-xs text-ink-500">CGPA</p>
-          <p className="mt-1 font-display text-2xl font-extrabold">{formatNumber(data.cgpa, 2)}</p>
+          <p className="mt-1 font-display text-2xl font-semibold">{formatNumber(data.cgpa, 2)}</p>
         </Card>
         <Card className="p-4">
           <p className="text-xs text-ink-500">SGPA</p>
-          <p className="mt-1 font-display text-2xl font-extrabold">{formatNumber(data.sgpa, 2)}</p>
+          <p className="mt-1 font-display text-2xl font-semibold">{formatNumber(data.sgpa, 2)}</p>
         </Card>
         <Card className="p-4">
           <p className="text-xs text-ink-500">{t('المستوى')}</p>
-          <p className="mt-1 font-display text-2xl font-extrabold">{formatInt(data.level)}</p>
+          <p className="mt-1 font-display text-2xl font-semibold">{formatInt(data.level)}</p>
         </Card>
         <Card className="p-4">
           <p className="text-xs text-ink-500">{t('النتيجة')}</p>
-          <p className="mt-1 text-sm font-bold text-ink-900">{data.classification}</p>
+          <p className="mt-1 text-sm font-semibold text-ink-900">{data.classification}</p>
         </Card>
       </div>
 
@@ -449,7 +449,7 @@ function WarningTab({ studentId, term }: { studentId: string; term: string }) {
         <CardContent className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-xs text-ink-500">{t('مستوى الخطر')}</p>
-            <p className="font-display text-2xl font-extrabold">{data.risk_level}</p>
+            <p className="font-display text-2xl font-semibold">{data.risk_level}</p>
             <p className="text-xs text-ink-500">{t('درجة {{n}} / 100', { n: formatInt(data.risk_score) })}</p>
           </div>
           <ProgressBar value={data.risk_score} max={100} tone={data.risk_level === 'HIGH' ? 'danger' : 'gold'} />
@@ -644,7 +644,7 @@ function NotesTab({ studentId }: { studentId: string }) {
               {query.data?.data.map((item) => (
                 <div key={item.id} className="rounded-xl border border-ink-100 p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs font-bold text-ink-700">{item.advisor_name}</p>
+                    <p className="text-xs font-semibold text-ink-700">{item.advisor_name}</p>
                     <div className="flex items-center gap-1.5">
                       <Badge tone={item.visibility === 'student' ? 'info' : 'neutral'}>
                         {item.visibility === 'student' ? t('مرئية للطالب') : t('داخلية')}

@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, FileWarning } from 'lucide-react';
+import { FileWarning } from 'lucide-react';
 import { api, errorMessage } from '../../lib/api';
 import type { ImportJob, ImportRowError } from '../../lib/types';
 import { formatDate, formatInt } from '../../lib/format';
@@ -39,15 +39,15 @@ export function AdminImportDetailPage() {
     <div>
       <Link
         to="/admin/imports"
-        className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline"
+        className="mb-4 inline-flex items-center text-sm font-medium text-brand-700 underline-offset-4 hover:underline"
       >
-        <ArrowRight className="h-4 w-4" /> {t('كل عمليات الاستيراد')}
+        {t('كل عمليات الاستيراد')}
       </Link>
 
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="mb-1 text-xs font-bold uppercase tracking-widest text-brand-700">{t('تقرير الاستيراد')}</p>
-          <h1 className="truncate font-display text-2xl font-extrabold leading-tight text-ink-950 sm:text-3xl" dir="ltr">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-brand-700">{t('تقرير الاستيراد')}</p>
+          <h1 className="truncate font-display text-2xl font-semibold leading-tight text-ink-950 sm:text-3xl" dir="ltr">
             {data.filename}
           </h1>
           <p className="mt-1 text-sm text-ink-500">
@@ -85,15 +85,15 @@ export function AdminImportDetailPage() {
             />
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="rounded-xl bg-ink-50 p-3">
-                <p className="font-display text-2xl font-extrabold">{formatInt(data.total_rows)}</p>
+                <p className="font-display text-2xl font-semibold">{formatInt(data.total_rows)}</p>
                 <p className="text-[11px] text-ink-500">{t('إجمالي الصفوف')}</p>
               </div>
               <div className="rounded-xl bg-emerald-50 p-3">
-                <p className="font-display text-2xl font-extrabold text-emerald-700">{formatInt(data.success_rows)}</p>
+                <p className="font-display text-2xl font-semibold text-emerald-700">{formatInt(data.success_rows)}</p>
                 <p className="text-[11px] text-emerald-700">{t('نجحت')}</p>
               </div>
               <div className="rounded-xl bg-red-50 p-3">
-                <p className="font-display text-2xl font-extrabold text-danger">{formatInt(data.error_rows)}</p>
+                <p className="font-display text-2xl font-semibold text-danger">{formatInt(data.error_rows)}</p>
                 <p className="text-[11px] text-red-700">{t('فشلت')}</p>
               </div>
             </div>
@@ -155,7 +155,7 @@ export function AdminImportDetailPage() {
                   <TBody>
                     {errorRows.map((row) => (
                       <Tr key={row.id}>
-                        <Td className="font-mono text-xs font-bold">{formatInt(row.row_no)}</Td>
+                        <Td className="font-mono text-xs font-semibold">{formatInt(row.row_no)}</Td>
                         <Td className="font-mono text-xs">{row.code ?? '—'}</Td>
                         <Td className="text-sm text-ink-800" dir="ltr">
                           {row.message}

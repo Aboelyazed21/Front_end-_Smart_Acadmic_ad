@@ -178,7 +178,7 @@ export function EligibilityPage() {
             <CardHeader>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <h2 className="font-display text-base font-bold text-ink-900 sm:text-lg">
+                  <h2 className="font-display text-base font-semibold text-ink-900 sm:text-lg">
                     {t('تفصيل القرارات')}
                   </h2>
                   <p className="mt-0.5 text-xs text-ink-500">

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeftRight, Info } from 'lucide-react';
+import { Info } from 'lucide-react';
 import { api, errorMessage } from '../../lib/api';
 import type { Program, WhatIfResult } from '../../lib/types';
 import { PROGRAM_LABELS } from '../../lib/constants';
@@ -55,7 +55,6 @@ export function WhatIfPage() {
             <Button
               onClick={() => mutation.mutate()}
               loading={mutation.isPending}
-              icon={<ArrowLeftRight className="h-4 w-4" />}
             >
               {t('تشغيل المحاكاة')}
             </Button>
@@ -72,7 +71,6 @@ export function WhatIfPage() {
         <EmptyState
           title={t('لم تُشغّل المحاكاة بعد')}
           description={t('اختر التخصص المستهدف لعرض المقررات المتكافئة والمتبقية.')}
-          icon={<ArrowLeftRight className="h-6 w-6" />}
         />
       ) : (
         <div className="space-y-4">

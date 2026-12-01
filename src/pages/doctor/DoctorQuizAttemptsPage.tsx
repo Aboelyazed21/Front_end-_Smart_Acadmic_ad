@@ -25,7 +25,7 @@ export function DoctorQuizAttemptsPage() {
 
   return (
     <div className="space-y-5">
-      <h1 className="font-display text-2xl font-bold">{t('المحاولات')}</h1>
+      <h1 className="font-display text-2xl font-semibold">{t('المحاولات')}</h1>
 
       {s && (
         <div className="grid gap-3 sm:grid-cols-5">
@@ -37,7 +37,7 @@ export function DoctorQuizAttemptsPage() {
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-2xl border border-ink-100 bg-surface shadow-card">
+      <div className="overflow-x-auto rounded-xl border border-ink-100 bg-surface shadow-card">
         <table className="w-full text-sm">
           <thead className="bg-ink-50 text-xs text-ink-500">
             <tr>
@@ -72,9 +72,9 @@ export function DoctorQuizAttemptsPage() {
 
 function Stat({ label, value, hint }: { label: string; value: number | string; hint?: string }) {
   return (
-    <div className="rounded-2xl border border-ink-100 bg-surface p-4 shadow-card">
+    <div className="rounded-xl border border-ink-100 bg-surface p-4 shadow-card">
       <p className="text-xs text-ink-500">{label}</p>
-      <p className="mt-1 text-2xl font-bold">{value}</p>
+      <p className="mt-1 text-2xl font-semibold">{value}</p>
       {hint && <p className="text-[10px] text-ink-400">{hint}</p>}
     </div>
   );

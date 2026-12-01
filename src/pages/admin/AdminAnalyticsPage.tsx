@@ -30,7 +30,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/Ca
 import { PageHeader, ProgressBar, StatCard } from '../../components/ui/Page';
 import { Table, TableWrap, TBody, Td, Th, THead, Tr } from '../../components/ui/Table';
 
-const COLORS = ['#003a75', '#c9a227', '#0284c7', '#dc2626', '#7c3aed', '#64748b', '#059669', '#d97706'];
+const COLORS = ['#152844', '#c9a24b', '#5b7a9d', '#b0443a', '#8a8f7a', '#9a948a', '#3f7a5c', '#b07a2a'];
 
 function num(value: string | number | null | undefined): number {
   return Number(value ?? 0);
@@ -154,21 +154,21 @@ export function AdminAnalyticsPage() {
               tone="danger"
             />
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-xl bg-ink-50 p-3">
-                <p className="font-display text-xl font-extrabold">{formatInt(data.anomalies.total)}</p>
+              <div className="rounded-lg border border-ink-100 p-3">
+                <p className="font-display text-xl font-semibold">{formatInt(data.anomalies.total)}</p>
                 <p className="text-[11px] text-ink-500">{t('إجمالي')}</p>
               </div>
-              <div className="rounded-xl bg-amber-50 p-3">
-                <p className="font-display text-xl font-extrabold text-amber-800">{formatInt(data.anomalies.open)}</p>
+              <div className="rounded-lg border border-amber-200 p-3">
+                <p className="font-display text-xl font-semibold text-amber-800">{formatInt(data.anomalies.open)}</p>
                 <p className="text-[11px] text-amber-700">{t('مفتوح')}</p>
               </div>
-              <div className="rounded-xl bg-red-50 p-3">
-                <p className="font-display text-xl font-extrabold text-danger">{formatInt(data.anomalies.blocking)}</p>
+              <div className="rounded-lg border border-red-200 p-3">
+                <p className="font-display text-xl font-semibold text-danger">{formatInt(data.anomalies.blocking)}</p>
                 <p className="text-[11px] text-red-700">{t('مانع')}</p>
               </div>
             </div>
             <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-5 text-amber-950">
-              <p className="flex items-center gap-1.5 font-bold">
+              <p className="flex items-center gap-1.5 font-semibold">
                 <AlertTriangle className="h-3.5 w-3.5" /> {t('أثر تشغيلي')}
               </p>
               {t(
@@ -223,7 +223,7 @@ export function AdminAnalyticsPage() {
                 <div className="mb-4 h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={bottleneckRows} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#e5e2da" />
                       <XAxis dataKey="code" tick={{ fontSize: 10 }} interval={0} angle={-35} textAnchor="end" height={60} />
                       <YAxis tick={{ fontSize: 11 }} />
                       <Tooltip
@@ -232,8 +232,8 @@ export function AdminAnalyticsPage() {
                           key === 'failure_count' ? t('رسوب') : t('محاولات'),
                         ]}
                       />
-                      <Bar dataKey="failure_count" name={t('رسوب')} fill="#dc2626" radius={[4, 4, 0, 0]} />
-                      <Bar dataKey="attempts" name={t('محاولات')} fill="#94a3b8" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="failure_count" name={t('رسوب')} fill="#b0443a" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="attempts" name={t('محاولات')} fill="#cfcbc0" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -252,7 +252,7 @@ export function AdminAnalyticsPage() {
                       {bottleneckRows.map((row) => (
                         <Tr key={row.code}>
                           <Td>
-                            <p className="font-mono text-xs font-bold text-brand-700">{row.code}</p>
+                            <p className="font-mono text-xs font-semibold text-brand-700">{row.code}</p>
                             <p className="text-sm font-semibold text-ink-900">{row.name_ar}</p>
                           </Td>
                           <Td>{formatInt(row.attempts)}</Td>
@@ -288,13 +288,13 @@ export function AdminAnalyticsPage() {
               <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={enrollmentByProgram} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e2da" />
                     <XAxis dataKey="name" tick={{ fontSize: 10 }} />
                     <YAxis tick={{ fontSize: 11 }} />
                     <Tooltip formatter={(value) => formatInt(Number(value))} />
                     <Legend />
-                    <Bar dataKey="students" name={t('طلاب')} fill="#003a75" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="failures" name={t('رسوب')} fill="#dc2626" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="students" name={t('طلاب')} fill="#152844" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="failures" name={t('رسوب')} fill="#b0443a" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -313,11 +313,11 @@ export function AdminAnalyticsPage() {
               <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={escalationByType} layout="vertical" margin={{ top: 8, right: 16, left: 8, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e2da" />
                     <XAxis type="number" tick={{ fontSize: 11 }} />
                     <YAxis type="category" dataKey="name" tick={{ fontSize: 10 }} width={90} />
                     <Tooltip formatter={(value) => formatInt(Number(value))} />
-                    <Bar dataKey="value" name={t('حالات')} fill="#c9a227" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="value" name={t('حالات')} fill="#c9a24b" radius={[0, 4, 4, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -387,26 +387,26 @@ export function AdminAnalyticsPage() {
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <div className="rounded-xl border border-ink-100 p-3">
                 <p className="text-xs text-ink-500">{t('مستخدمون نشطون')}</p>
-                <p className="font-display text-xl font-extrabold">{formatInt(data.users.active)}</p>
+                <p className="font-display text-xl font-semibold">{formatInt(data.users.active)}</p>
                 <p className="text-[11px] text-ink-500">
                   {t('من {{n}} حساب', { n: formatInt(data.users.total) })}
                 </p>
               </div>
               <div className="rounded-xl border border-ink-100 p-3">
                 <p className="text-xs text-ink-500">{t('خطط مسودة')}</p>
-                <p className="font-display text-xl font-extrabold">{formatInt(data.plans.draft)}</p>
+                <p className="font-display text-xl font-semibold">{formatInt(data.plans.draft)}</p>
                 <p className="text-[11px] text-ink-500">{t('لا تُعد تسجيلًا')}</p>
               </div>
               <div className="rounded-xl border border-ink-100 p-3">
                 <p className="text-xs text-ink-500">{t('عمليات استيراد')}</p>
-                <p className="font-display text-xl font-extrabold">{formatInt(data.imports.total)}</p>
+                <p className="font-display text-xl font-semibold">{formatInt(data.imports.total)}</p>
                 <p className="text-[11px] text-red-700">
                   {t('{{n}} فاشلة', { n: formatInt(data.imports.failed) })}
                 </p>
               </div>
               <div className="rounded-xl border border-ink-100 p-3">
                 <p className="text-xs text-ink-500">{t('المقررات')}</p>
-                <p className="font-display text-xl font-extrabold">{formatInt(data.courses)}</p>
+                <p className="font-display text-xl font-semibold">{formatInt(data.courses)}</p>
                 <p className="flex items-center gap-1 text-[11px] text-ink-500">
                   <BookOpen className="h-3 w-3" /> {t('نشطة في الكتالوج')}
                 </p>

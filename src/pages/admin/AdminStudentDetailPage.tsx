@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Pencil } from 'lucide-react';
+import { Pencil } from 'lucide-react';
 import { api, errorMessage } from '../../lib/api';
 import type { AdminStudentDetail, AdvisorAdminRow, Department, Program } from '../../lib/types';
 import { PLAN_STATUS_LABELS, PROGRAM_LABELS } from '../../lib/constants';
@@ -111,9 +111,9 @@ export function AdminStudentDetailPage() {
     <div>
       <Link
         to="/admin/students"
-        className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline"
+        className="mb-4 inline-flex items-center text-sm font-medium text-brand-700 underline-offset-4 hover:underline"
       >
-        <ArrowRight className="h-4 w-4" /> {t('كل الطلاب')}
+        {t('كل الطلاب')}
       </Link>
 
       <PageHeader
@@ -219,7 +219,7 @@ export function AdminStudentDetailPage() {
                     data.enrollments.map((row) => (
                       <Tr key={row.id}>
                         <Td>
-                          <p className="font-mono text-xs font-bold text-brand-700">{row.course_code}</p>
+                          <p className="font-mono text-xs font-semibold text-brand-700">{row.course_code}</p>
                           <p className="text-xs text-ink-600">{row.name_en}</p>
                         </Td>
                         <Td className="text-xs">{formatTerm(row.term)}</Td>
@@ -290,7 +290,7 @@ export function AdminStudentDetailPage() {
                   {data.escalations.map((item) => (
                     <div key={item.id} className="rounded-xl border border-ink-100 px-3 py-2">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-bold text-brand-700">{item.ticket_no}</span>
+                        <span className="font-mono text-xs font-semibold text-brand-700">{item.ticket_no}</span>
                         <Badge tone={item.status === 'resolved' || item.status === 'closed' ? 'success' : 'warning'}>
                           {item.status}
                         </Badge>

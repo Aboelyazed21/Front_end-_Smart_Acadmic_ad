@@ -83,7 +83,7 @@ export function AdvisorDashboardPage() {
           <CardHeader>
             <CardTitle
               action={
-                <Link to="/advisor/plans" className="text-xs font-bold text-brand-700 hover:underline">
+                <Link to="/advisor/plans" className="text-xs font-semibold text-brand-700 hover:underline">
                   {t('مراجعة الخطط')}
                 </Link>
               }
@@ -115,7 +115,7 @@ export function AdvisorDashboardPage() {
                 {data.officeHours.slice(0, 6).map((slot) => (
                   <div key={slot.id} className="flex items-center justify-between rounded-xl border border-ink-100 px-3 py-2">
                     <div>
-                      <p className="text-sm font-bold text-ink-900">{t(WEEKDAYS[slot.weekday])}</p>
+                      <p className="text-sm font-semibold text-ink-900">{t(WEEKDAYS[slot.weekday])}</p>
                       <p className="text-xs text-ink-500">
                         {formatTime(slot.start_time)} — {formatTime(slot.end_time)} · {slot.location ?? t('المكتب')}
                       </p>
@@ -141,7 +141,7 @@ function QuickLink({ to, label, value }: { to: string; label: string; value: num
       className="flex items-center justify-between rounded-xl border border-ink-100 px-3 py-2.5 transition hover:border-brand-300 hover:bg-brand-50/30"
     >
       <span className="text-sm font-medium text-ink-700">{label}</span>
-      <span className="flex h-7 min-w-7 items-center justify-center rounded-full bg-primary px-2 text-xs font-bold text-on-primary">
+      <span className="flex h-7 min-w-7 items-center justify-center rounded-full bg-primary px-2 text-xs font-semibold text-on-primary">
         {value}
       </span>
     </Link>

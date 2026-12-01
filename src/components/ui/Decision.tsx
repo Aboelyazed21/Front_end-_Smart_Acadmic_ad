@@ -63,17 +63,17 @@ export function DecisionCard({
   const titleIsCode = Boolean(title && COURSE_CODE.test(title.trim()));
   const hasBadges = (decision.flags?.length ?? 0) + (decision.anomaly_ids?.length ?? 0) > 0;
   return (
-    <div className="relative overflow-hidden rounded-xl border border-ink-100 bg-surface dark:border-white/[0.07]">
+    <div className="relative overflow-hidden rounded-lg border border-ink-100 bg-surface">
       <span
         aria-hidden="true"
-        className={cn('absolute inset-y-0 start-0 w-1', STATUS_STRIPE[decision.status] ?? STATUS_STRIPE.UNKNOWN)}
+        className={cn('absolute inset-y-0 start-0 w-0.5', STATUS_STRIPE[decision.status] ?? STATUS_STRIPE.UNKNOWN)}
       />
       <div className="px-4 py-3">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
           {title && (
             <span
               className={cn(
-                'font-bold text-ink-900',
+                'font-semibold text-ink-900',
                 titleIsCode ? 'font-mono text-[13px] tracking-wide' : 'font-display text-sm',
               )}
             >
@@ -112,7 +112,7 @@ export function DecisionCard({
               {open ? t('إخفاء تفاصيل القرار') : t('عرض تفاصيل القرار')}
             </button>
             {open && (
-              <div className="mt-2 space-y-2 rounded-lg border border-ink-100 bg-ink-50/60 p-3 dark:border-white/[0.07] dark:bg-white/[0.03]">
+              <div className="mt-2 space-y-2 rounded-md border border-ink-100 bg-ink-50 p-3">
                 {children}
                 {hasDetails && (
                   <pre

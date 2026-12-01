@@ -21,7 +21,7 @@ export function BuaLogo({
   className,
   globeClassName = 'h-11 w-11',
   wordmarkClassName = 'h-10 w-auto',
-  spinning = true,
+  spinning = false,
 }: {
   variant?: LogoVariant;
   className?: string;

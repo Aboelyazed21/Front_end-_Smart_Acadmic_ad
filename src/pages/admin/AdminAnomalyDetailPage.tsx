@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, RotateCcw, ShieldCheck, TriangleAlert } from 'lucide-react';
+import { RotateCcw, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { api, errorMessage } from '../../lib/api';
 import type { DataAnomaly } from '../../lib/types';
 import { SEVERITY_LABELS } from '../../lib/constants';
@@ -97,15 +97,15 @@ export function AdminAnomalyDetailPage() {
     <div>
       <Link
         to="/admin/anomalies"
-        className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline"
+        className="mb-4 inline-flex items-center text-sm font-medium text-brand-700 underline-offset-4 hover:underline"
       >
-        <ArrowRight className="h-4 w-4" /> {t('كل التعارضات')}
+        {t('كل التعارضات')}
       </Link>
 
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="mb-1 font-mono text-xs font-bold uppercase tracking-widest text-brand-700">{anomaly.id}</p>
-          <h1 className="font-display text-2xl font-extrabold leading-tight text-ink-950 sm:text-3xl">
+          <p className="mb-1 font-mono text-xs font-semibold uppercase tracking-wider text-brand-700">{anomaly.id}</p>
+          <h1 className="font-display text-2xl font-semibold leading-tight text-ink-950 sm:text-3xl">
             {anomaly.title_ar}
           </h1>
           {anomaly.title_en && (
@@ -219,19 +219,19 @@ export function AdminAnomalyDetailPage() {
           </CardHeader>
           <CardContent className="space-y-3">
             <div>
-              <p className="text-xs font-bold text-ink-500">{t('القيمة العاملة')}</p>
+              <p className="text-xs font-semibold text-ink-500">{t('القيمة العاملة')}</p>
               <p className="mt-1 whitespace-pre-wrap rounded-lg bg-ink-50 p-2.5 text-sm text-ink-800">
                 {anomaly.working_value ?? '—'}
               </p>
             </div>
             <div>
-              <p className="text-xs font-bold text-ink-500">{t('القيمة المحلولة')}</p>
+              <p className="text-xs font-semibold text-ink-500">{t('القيمة المحلولة')}</p>
               <p className="mt-1 whitespace-pre-wrap rounded-lg bg-emerald-50 p-2.5 text-sm text-emerald-900">
                 {anomaly.resolved_value ?? '—'}
               </p>
             </div>
             <div>
-              <p className="text-xs font-bold text-ink-500">{t('سلوك المحرك')}</p>
+              <p className="text-xs font-semibold text-ink-500">{t('سلوك المحرك')}</p>
               <p className="mt-1 whitespace-pre-wrap text-sm leading-6 text-ink-700">
                 {anomaly.engine_behavior ?? '—'}
               </p>
@@ -245,7 +245,7 @@ export function AdminAnomalyDetailPage() {
           </CardHeader>
           <CardContent className="space-y-3">
             <div>
-              <p className="mb-1 text-xs font-bold text-ink-500">{t('المقررات')}</p>
+              <p className="mb-1 text-xs font-semibold text-ink-500">{t('المقررات')}</p>
               {anomaly.affected_courses.length === 0 ? (
                 <p className="text-sm text-ink-400">—</p>
               ) : (
@@ -259,7 +259,7 @@ export function AdminAnomalyDetailPage() {
               )}
             </div>
             <div>
-              <p className="mb-1 text-xs font-bold text-ink-500">{t('القواعد')}</p>
+              <p className="mb-1 text-xs font-semibold text-ink-500">{t('القواعد')}</p>
               {anomaly.affected_rules.length === 0 ? (
                 <p className="text-sm text-ink-400">—</p>
               ) : (

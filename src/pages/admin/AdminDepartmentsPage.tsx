@@ -111,7 +111,7 @@ export function AdminDepartmentsPage() {
                   ) : (
                     rows.map((item) => (
                       <Tr key={item.id}>
-                        <Td className="font-mono text-xs font-bold text-brand-700">{item.code}</Td>
+                        <Td className="font-mono text-xs font-semibold text-brand-700">{item.code}</Td>
                         <Td className="text-sm font-semibold text-ink-900">{item.name_ar}</Td>
                         <Td className="text-xs text-ink-600">{item.name_en}</Td>
                         <Td>{formatInt(item.student_count ?? 0)}</Td>

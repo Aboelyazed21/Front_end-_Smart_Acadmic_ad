@@ -109,7 +109,7 @@ export function AdvisorStudentsPage() {
                     query.data?.data.map((student) => (
                       <Tr key={student.id}>
                         <Td>
-                          <p className="text-sm font-bold text-ink-900">{student.full_name}</p>
+                          <p className="text-sm font-semibold text-ink-900">{student.full_name}</p>
                           <p className="text-xs text-ink-500" dir="ltr">
                             {student.student_code} · {student.email}
                           </p>
@@ -122,8 +122,8 @@ export function AdvisorStudentsPage() {
                           <span
                             className={
                               Number(student.current_cgpa) < 2
-                                ? 'font-bold text-danger'
-                                : 'font-bold text-emerald-700'
+                                ? 'font-semibold text-danger'
+                                : 'font-semibold text-emerald-700'
                             }
                           >
                             {formatNumber(student.current_cgpa, 2)}

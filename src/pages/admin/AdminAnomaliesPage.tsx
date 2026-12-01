@@ -188,7 +188,7 @@ export function AdminAnomaliesPage() {
                     const severityMeta = SEVERITY_LABELS[row.severity];
                     return (
                       <Tr key={row.id}>
-                        <Td className="font-mono text-xs font-bold text-brand-700">{row.id}</Td>
+                        <Td className="font-mono text-xs font-semibold text-brand-700">{row.id}</Td>
                         <Td>
                           <p className="max-w-sm text-sm font-semibold text-ink-900">{row.title_ar}</p>
                           {row.title_en && (

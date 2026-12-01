@@ -2,19 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
-import {
-  AlertTriangle,
-  History,
-  KeyRound,
-  Loader2,
-  Pencil,
-  Plus,
-  RotateCcw,
-  Search,
-  Trash2,
-  UserPlus,
-  Users,
-} from 'lucide-react';
+import { AlertTriangle, History, KeyRound, Loader2, Pencil, Plus, RotateCcw, Search, Trash2, UserPlus } from 'lucide-react';
 import { useAuth } from '../../auth/AuthProvider';
 import { api, errorMessage, qs } from '../../lib/api';
 import type { AdvisorAdminRow, Department, Paginated, Program, User } from '../../lib/types';
@@ -378,11 +366,8 @@ export function AdminUsersPage() {
         <Card className="overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-100 px-5 py-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
-                <Users className="h-4 w-4" />
-              </span>
               <div>
-                <h2 className="font-display text-sm font-bold text-ink-900">{t('الحسابات')}</h2>
+                <h2 className="font-display text-sm font-semibold text-ink-900">{t('الحسابات')}</h2>
                 <p className="text-xs text-ink-500">
                   {t('{{n}} حسابات', { n: formatInt(total) })}
                   {hasFilters && ` · ${t('نتائج مفلترة')}`}
@@ -426,14 +411,14 @@ export function AdminUsersPage() {
                           <span
                             aria-hidden="true"
                             className={cn(
-                              'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-bold uppercase ring-1 ring-inset',
+                              'flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold uppercase ring-1 ring-inset',
                               AVATAR_TONES[user.role],
                             )}
                           >
                             {initials(user.fullName)}
                           </span>
                           <div className="min-w-0">
-                            <p className="flex items-center gap-1.5 text-sm font-bold text-ink-900">
+                            <p className="flex items-center gap-1.5 text-sm font-semibold text-ink-900">
                               <span className="truncate">{user.fullName}</span>
                               {isSelf && (
                                 <span className="rounded-full bg-ink-100 px-1.5 py-0.5 text-[10px] font-semibold text-ink-600">
@@ -572,7 +557,7 @@ export function AdminUsersPage() {
                 )}
               </span>
               <div className="min-w-0">
-                <p className="truncate text-sm font-bold text-ink-900">{confirm.user.fullName}</p>
+                <p className="truncate text-sm font-semibold text-ink-900">{confirm.user.fullName}</p>
                 <p className="truncate text-xs text-ink-500" dir="ltr">
                   {confirm.user.email}
                 </p>
@@ -670,7 +655,7 @@ export function AdminUsersPage() {
 
           {form.role === 'student' && (
             <div className="rounded-xl border border-ink-100 p-4">
-              <p className="mb-3 text-sm font-bold text-ink-900">{t('بيانات الطالب')}</p>
+              <p className="mb-3 text-sm font-semibold text-ink-900">{t('بيانات الطالب')}</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <Input
                   label={t('رقم الطالب')}
@@ -734,7 +719,7 @@ export function AdminUsersPage() {
 
           {form.role === 'advisor' && (
             <div className="rounded-xl border border-ink-100 p-4">
-              <p className="mb-3 text-sm font-bold text-ink-900">{t('بيانات المرشد')}</p>
+              <p className="mb-3 text-sm font-semibold text-ink-900">{t('بيانات المرشد')}</p>
               <div className="grid gap-3 sm:grid-cols-2">
                 <Input
                   label={t('المكتب')}

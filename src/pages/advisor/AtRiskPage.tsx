@@ -64,13 +64,13 @@ export function AtRiskPage() {
                     query.data?.data.map((row) => (
                       <Tr key={row.id}>
                         <Td>
-                          <p className="text-sm font-bold text-ink-900">{row.full_name}</p>
+                          <p className="text-sm font-semibold text-ink-900">{row.full_name}</p>
                           <p className="font-mono text-xs text-ink-500">{row.student_code}</p>
                         </Td>
                         <Td>
                           <Badge tone="brand">{PROGRAM_LABELS[row.program].short}</Badge>
                         </Td>
-                        <Td className="font-bold text-danger">{formatNumber(row.current_cgpa, 2)}</Td>
+                        <Td className="font-semibold text-danger">{formatNumber(row.current_cgpa, 2)}</Td>
                         <Td className="text-xs">
                           {formatInt(row.warning_no ?? 0)} / {t('متتالية')} {formatInt(row.consecutive_warnings ?? 0)} /{' '}
                           {t('إجمالية')} {formatInt(row.total_warnings ?? 0)}

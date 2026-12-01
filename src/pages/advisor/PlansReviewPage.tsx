@@ -118,7 +118,7 @@ export function AdvisorPlansPage() {
                   {rows.map((plan) => (
                     <Tr key={plan.id}>
                       <Td>
-                        <p className="text-sm font-bold text-ink-900">{plan.full_name ?? '—'}</p>
+                        <p className="text-sm font-semibold text-ink-900">{plan.full_name ?? '—'}</p>
                         <p className="font-mono text-xs text-ink-500">{plan.student_code}</p>
                       </Td>
                       <Td>
@@ -207,7 +207,7 @@ export function AdvisorPlansPage() {
                     active ? 'border-brand-500 bg-brand-50 ring-1 ring-brand-300' : 'border-ink-200 hover:border-brand-300'
                   }`}
                 >
-                  <span className="flex items-center gap-1.5 text-sm font-bold text-ink-900">
+                  <span className="flex items-center gap-1.5 text-sm font-semibold text-ink-900">
                     {key === 'APPROVED' ? (
                       <CheckCircle2 className="h-4 w-4 text-emerald-600" />
                     ) : key === 'REJECTED' ? (

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -52,12 +52,9 @@ export function InstallPrompt() {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-[60] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:bottom-4 sm:end-4 sm:max-w-sm" dir="auto">
-      <div className="flex items-start gap-3 rounded-2xl border border-gold-500/40 bg-surface/95 p-4 shadow-float backdrop-blur">
-        <div className="mt-0.5 rounded-xl bg-brand-600/15 p-2 text-brand-700">
-          <Download className="h-5 w-5" />
-        </div>
+      <div className="flex items-start gap-3 rounded-xl border border-ink-200 bg-surface p-4 shadow-float">
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-bold text-ink-900">{t('ثبّت التطبيق على جهازك')}</p>
+          <p className="text-sm font-semibold text-ink-900">{t('ثبّت التطبيق على جهازك')}</p>
           <p className="mt-1 text-xs leading-5 text-ink-500">
             {isIos && !deferred
               ? t('من Safari اضغط مشاركة ثم "إضافة إلى الشاشة الرئيسية".')
@@ -65,7 +62,7 @@ export function InstallPrompt() {
           </p>
           <div className="mt-3 flex gap-2">
             {deferred ? (
-              <button type="button" onClick={install} className="rounded-lg bg-brand-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-brand-700">
+              <button type="button" onClick={install} className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-on-primary hover:bg-brand-700">
                 {t('تثبيت')}
               </button>
             ) : null}

@@ -84,8 +84,8 @@ export default {
           100: v('gold-100'),
           200: v('gold-200'),
           300: v('gold-300'),
-          400: '#e5ae32',
-          500: '#cf8f1e',
+          400: '#c9a24b',
+          500: '#b08a35',
           600: v('gold-600'),
           700: v('gold-700'),
           800: v('gold-800'),
@@ -110,12 +110,12 @@ export default {
         sky: scale('sky', SKY),
       },
       fontFamily: {
-        sans: ['Inter', 'Tajawal', 'Cairo', 'Segoe UI', 'Tahoma', 'sans-serif'],
-        display: ['Inter', 'Cairo', 'Tajawal', 'Segoe UI', 'Tahoma', 'sans-serif'],
+        sans: ['IBM Plex Sans', 'IBM Plex Sans Arabic', 'Segoe UI', 'Tahoma', 'sans-serif'],
+        display: ['Source Serif 4', 'IBM Plex Sans Arabic', 'Georgia', 'Tahoma', 'serif'],
       },
       boxShadow: {
-        card: '0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px -12px rgba(16, 24, 40, 0.18)',
-        float: '0 18px 40px -18px rgba(16, 24, 40, 0.35)',
+        card: 'none',
+        float: '0 12px 32px -12px rgba(18, 18, 17, 0.22)',
       },
       keyframes: {
         shimmer: {
