@@ -272,6 +272,7 @@ export function AdminAdvisorsPage() {
             label={t('البريد الإلكتروني')}
             type="email"
             dir="ltr"
+            autoComplete="off"
             value={newEmail}
             onChange={(event) => setNewEmail(event.target.value)}
             placeholder="advisor@bua.edu.eg"

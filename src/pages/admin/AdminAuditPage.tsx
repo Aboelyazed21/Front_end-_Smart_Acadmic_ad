@@ -89,7 +89,7 @@ export function AdminAuditPage() {
       <Card className="mb-4">
         <CardContent>
           <form
-            className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6"
+            className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[repeat(5,minmax(0,1fr))_auto]"
             onSubmit={(event) => {
               event.preventDefault();
               setPage(1);
@@ -143,10 +143,16 @@ export function AdminAuditPage() {
               }}
             />
             <div className="flex items-end gap-2">
-              <Button type="submit" variant="outline" className="flex-1">
+              <Button type="submit" variant="outline" className="whitespace-nowrap">
                 {t('تطبيق')}
               </Button>
-              <Button type="button" variant="secondary" onClick={() => void exportCsv()} icon={<Download className="h-4 w-4" />}>
+              <Button
+                type="button"
+                variant="secondary"
+                className="whitespace-nowrap"
+                onClick={() => void exportCsv()}
+                icon={<Download className="h-4 w-4" />}
+              >
                 {t('تنزيل CSV')}
               </Button>
             </div>

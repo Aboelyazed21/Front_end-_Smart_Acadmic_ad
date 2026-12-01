@@ -9,7 +9,6 @@ export function Field({
   htmlFor,
   hint,
   error,
-  required,
   children,
   className,
 }: {
@@ -17,6 +16,7 @@ export function Field({
   htmlFor?: string;
   hint?: string;
   error?: string;
+  /** Kept for API compatibility; the required marker is no longer rendered. */
   required?: boolean;
   children: React.ReactNode;
   className?: string;
@@ -26,7 +26,6 @@ export function Field({
       {label && (
         <label htmlFor={htmlFor} className="block text-sm font-medium text-ink-800">
           {label}
-          {required && <span className="text-danger"> *</span>}
         </label>
       )}
       {children}

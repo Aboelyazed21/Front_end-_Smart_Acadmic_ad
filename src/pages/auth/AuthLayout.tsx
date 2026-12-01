@@ -85,7 +85,7 @@ export function AuthLayout({
 
         <div className="relative mx-auto w-full max-w-[1440px] flex-1 px-4 pb-4 pt-10 sm:px-6 lg:px-10 lg:pt-14">
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
-            <section id="about" className="max-w-xl scroll-mt-24 text-start">
+            <section id="about" className="order-2 max-w-xl scroll-mt-24 text-start lg:order-1">
               <span className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-xs font-bold text-brand-700 shadow-sm backdrop-blur dark:border-brand-400/30 dark:bg-brand-500/15 dark:text-brand-700">
                 <GraduationCap className="h-4 w-4" />
                 {t('كلية تكنولوجيا المعلومات وعلوم البيانات')}
@@ -114,7 +114,7 @@ export function AuthLayout({
               </div>
             </section>
 
-            <section className="relative mx-auto mt-10 w-full max-w-[460px] lg:mt-0">
+            <section className="relative order-1 mx-auto mt-10 w-full max-w-[460px] lg:order-2 lg:mt-0">
               <div className="relative">
                 <div className="absolute left-1/2 top-0 z-10 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-[#2f7ad0] to-[#124a8f] text-white shadow-lg shadow-[#0b2e5c]/30 ring-4 ring-[#f7faff] dark:ring-[#141b26]">
                   <GraduationCap className="h-7 w-7" />

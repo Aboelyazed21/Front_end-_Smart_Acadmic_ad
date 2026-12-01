@@ -57,6 +57,7 @@ import { DoctorDashboardPage } from './pages/doctor/DoctorDashboardPage';
 import { DoctorQuizzesPage } from './pages/doctor/DoctorQuizzesPage';
 import { DoctorQuizEditorPage } from './pages/doctor/DoctorQuizEditorPage';
 import { DoctorQuizAttemptsPage } from './pages/doctor/DoctorQuizAttemptsPage';
+import { DoctorCourseStudentsPage } from './pages/doctor/DoctorCourseStudentsPage';
 import { DoctorProfilePage } from './pages/doctor/DoctorProfilePage';
 import { AdminDoctorsPage } from './pages/admin/AdminDoctorsPage';
 import { StudentQuizzesPage } from './pages/student/StudentQuizzesPage';
@@ -132,6 +133,7 @@ export default function App() {
                     <Route element={<RequireRole roles={['doctor']} />}>
             <Route path="/doctor" element={<DoctorDashboardPage />} />
             <Route path="/doctor/quizzes" element={<DoctorQuizzesPage />} />
+            <Route path="/doctor/courses/:courseId/students" element={<DoctorCourseStudentsPage />} />
             <Route path="/doctor/quizzes/new" element={<DoctorQuizEditorPage />} />
             <Route path="/doctor/quizzes/:id/edit" element={<DoctorQuizEditorPage />} />
             <Route path="/doctor/quizzes/:id/attempts" element={<DoctorQuizAttemptsPage />} />

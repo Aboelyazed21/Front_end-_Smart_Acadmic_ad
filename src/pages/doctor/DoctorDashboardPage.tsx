@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Users } from 'lucide-react';
 import { api } from '../../lib/api';
 
 type Course = { id: string; code: string; name_ar: string; name_en: string };
@@ -42,10 +43,18 @@ export function DoctorDashboardPage() {
         ) : (
           <div className="grid gap-2 sm:grid-cols-2">
             {(courses.data?.data ?? []).map((c) => (
-              <div key={c.id} className="rounded-xl border border-ink-100 bg-surface p-3 shadow-card">
+              <Link
+                key={c.id}
+                to={`/doctor/courses/${c.id}/students`}
+                className="group rounded-xl border border-ink-100 bg-surface p-3 shadow-card transition hover:border-brand-200 hover:shadow-md"
+              >
                 <p className="text-sm font-semibold">{c.code}</p>
                 <p className="text-xs text-ink-500">{c.name_ar}</p>
-              </div>
+                <p className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-brand-700 group-hover:text-brand-900">
+                  <Users className="h-3.5 w-3.5" />
+                  {t('الطلاب')}
+                </p>
+              </Link>
             ))}
           </div>
         )}

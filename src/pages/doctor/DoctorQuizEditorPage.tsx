@@ -106,7 +106,7 @@ export function DoctorQuizEditorPage() {
       {save.isError && <Alert tone="danger">{errorMessage(save.error)}</Alert>}
 
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label={t('المادة')}>
+        <Field label={t('المقرر')}>
           <select className={input} value={courseId} onChange={(e) => setCourseId(e.target.value)}>
             <option value="">{t('اختر مادة')}</option>
             {(courses.data?.data ?? []).map((c) => <option key={c.id} value={c.id}>{c.code} · {c.name_ar}</option>)}

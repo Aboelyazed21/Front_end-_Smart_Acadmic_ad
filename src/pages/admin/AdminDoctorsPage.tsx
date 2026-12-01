@@ -23,6 +23,7 @@ export function AdminDoctorsPage() {
   const [profilePictureUrl, setProfilePictureUrl] = useState('');
   const [selected, setSelected] = useState<string[]>([]);
   const [editing, setEditing] = useState<Doctor | null>(null);
+  const [addChoice, setAddChoice] = useState<Record<string, string>>({});
 
   const refresh = () => qc.invalidateQueries({ queryKey: ['admin-doctors'] });
 
@@ -52,13 +53,13 @@ export function AdminDoctorsPage() {
       {err && <Alert tone="danger">{errorMessage(err as Error)}</Alert>}
 
       <div className="rounded-xl border border-ink-100 bg-surface p-4 shadow-card">
-        <h2 className="mb-3 text-sm font-semibold">{editing ? t('تعديل طبيب') : t('إنشاء طبيب')}</h2>
+        <h2 className="mb-3 text-sm font-semibold">{editing ? t('تعديل محاضر') : t('إنشاء محاضر')}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
-          <input className={input} placeholder={t('الاسم الكامل')} value={fullName} onChange={(e) => setFullName(e.target.value)} />
-          <input className={input} type="email" placeholder={t('البريد الإلكتروني')} value={email} onChange={(e) => setEmail(e.target.value)} />
-          <input className={input} type="password" placeholder={editing ? t('كلمة مرور جديدة (اختياري)') : t('كلمة المرور (12+)')} value={password} onChange={(e) => setPassword(e.target.value)} />
-          <input className={input} placeholder={t('المسمى الأكاديمي')} value={title} onChange={(e) => setTitle(e.target.value)} />
-          <input className={input} placeholder={t('رابط الصورة')} value={profilePictureUrl} onChange={(e) => setProfilePictureUrl(e.target.value)} />
+          <input className={input} name="lecturer-full-name" autoComplete="off" placeholder={t('الاسم الكامل')} value={fullName} onChange={(e) => setFullName(e.target.value)} />
+          <input className={input} type="email" name="lecturer-email" autoComplete="off" placeholder={t('البريد الإلكتروني')} value={email} onChange={(e) => setEmail(e.target.value)} />
+          <input className={input} type="password" name="lecturer-password" autoComplete="new-password" placeholder={editing ? t('كلمة مرور جديدة (اختياري)') : t('كلمة المرور (12+)')} value={password} onChange={(e) => setPassword(e.target.value)} />
+          <input className={input} name="lecturer-title" autoComplete="off" placeholder={t('المسمى الأكاديمي')} value={title} onChange={(e) => setTitle(e.target.value)} />
+          <input className={input} name="lecturer-picture" autoComplete="off" placeholder={t('رابط الصورة')} value={profilePictureUrl} onChange={(e) => setProfilePictureUrl(e.target.value)} />
         </div>
 
         <p className="mt-3 text-xs font-medium text-ink-600">{t('المواد المسندة')}</p>
@@ -85,6 +86,34 @@ export function AdminDoctorsPage() {
                 <p className="font-semibold">{d.full_name}{d.title ? ` · ${d.title}` : ''}</p>
                 <p className="text-xs text-ink-500">{d.email} · {d.status} · {new Date(d.created_at).toLocaleDateString()}</p>
                 <p className="mt-1 text-xs text-ink-500">{t('المواد')}: {d.courses.map((c) => c.code).join('، ') || '—'}</p>
+                {allCourses.some((c) => !d.courses.some((x) => x.id === c.id)) && (
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <select
+                      className={`${input} w-auto min-w-0 flex-1 sm:flex-none`}
+                      value={addChoice[d.id] ?? ''}
+                      onChange={(e) => setAddChoice((prev) => ({ ...prev, [d.id]: e.target.value }))}
+                    >
+                      <option value="">{t('اختر مادة')}</option>
+                      {allCourses.filter((c) => !d.courses.some((x) => x.id === c.id)).map((c) => (
+                        <option key={c.id} value={c.id}>{c.code} · {c.name_ar}</option>
+                      ))}
+                    </select>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      disabled={!addChoice[d.id]}
+                      loading={assign.isPending && assign.variables?.id === d.id}
+                      onClick={() => {
+                        const courseId = addChoice[d.id];
+                        if (!courseId) return;
+                        assign.mutate({ id: d.id, courseIds: [...d.courses.map((x) => x.id), courseId] });
+                        setAddChoice((prev) => ({ ...prev, [d.id]: '' }));
+                      }}
+                    >
+                      {t('إضافة المقرر')}
+                    </Button>
+                  </div>
+                )}
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button size="sm" variant="outline" onClick={() => startEdit(d)}>{t('تعديل')}</Button>

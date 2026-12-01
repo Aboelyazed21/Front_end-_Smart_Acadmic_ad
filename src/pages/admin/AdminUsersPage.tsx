@@ -616,6 +616,7 @@ export function AdminUsersPage() {
               label={t('البريد الإلكتروني')}
               type="email"
               dir="ltr"
+              autoComplete="off"
               value={form.email}
               onChange={(event) => setForm({ ...form, email: event.target.value })}
               required
@@ -640,6 +641,7 @@ export function AdminUsersPage() {
               label={t('كلمة مرور مبدئية (اختياري)')}
               type="text"
               dir="ltr"
+              autoComplete="new-password"
               value={form.password}
               onChange={(event) => setForm({ ...form, password: event.target.value })}
               hint={t('إن تركتها فارغة يُرسل النظام كلمة مؤقتة بالبريد.')}

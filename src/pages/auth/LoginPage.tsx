@@ -19,7 +19,6 @@ export function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [registerHint, setRegisterHint] = useState(false);
 
   const mutation = useMutation({
     mutationFn: () => login(email.trim(), password),
@@ -35,29 +34,7 @@ export function LoginPage() {
   };
 
   return (
-    <AuthLayout
-      title={t('تسجيل الدخول')}
-      subtitle={t('استخدم البريد الجامعي وكلمة المرور للوصول إلى لوحة الإرشاد الأكاديمي.')}
-      footer={
-        <div className="space-y-2">
-          <span>
-            {t('لا تملك حسابًا؟')}{' '}
-            <button
-              type="button"
-              onClick={() => setRegisterHint((value) => !value)}
-              className="font-bold text-brand-700 hover:text-brand-900"
-            >
-              {t('سجّل هنا')}
-            </button>
-          </span>
-          {registerHint && (
-            <Alert tone="info" className="text-start text-xs">
-              {t('تُنشأ الحسابات من قِبل إدارة الكلية. تواصل مع الدعم لطلب الوصول.')}
-            </Alert>
-          )}
-        </div>
-      }
-    >
+    <AuthLayout title={t('تسجيل الدخول')} subtitle={t('استخدم البريد الجامعي وكلمة المرور للوصول إلى لوحة الإرشاد الأكاديمي.')}>
       <form onSubmit={submit} className="space-y-4" noValidate>
         {mutation.isError && (
           <Alert tone="danger" icon={<AlertCircle className="h-5 w-5" />} className="items-center text-xs">
@@ -89,7 +66,7 @@ export function LoginPage() {
             <label htmlFor="login-password" className="text-sm font-semibold text-ink-800">
               <span className="inline-flex items-center gap-2">
                 <KeyRound className="h-4 w-4 text-[#52739a]" />
-                {t('كلمة المرور')} <span className="text-danger">*</span>
+                {t('كلمة المرور')}
               </span>
             </label>
             <Link to="/forgot-password" className="shrink-0 text-xs font-semibold text-brand-700 hover:text-brand-900">

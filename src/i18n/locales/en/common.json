@@ -109,8 +109,8 @@
   "حالة الحساب": "Account status",
   "كلمة المرور (12+)": "Password (12+)",
   "كلمة مرور جديدة (اختياري)": "New password (optional)",
-  "إنشاء طبيب": "Create lecturer",
-  "تعديل طبيب": "Edit lecturer",
+  "إنشاء محاضر": "Create lecturer",
+  "تعديل محاضر": "Edit lecturer",
   "تعديل المواد": "Edit subjects",
   "تُدير معلومات الحساب والمواد من قِبل المشرف.": "Account and subject details are managed by the administrator.",
   "الكويزات": "Quizzes",
@@ -212,5 +212,8 @@
   "متاح هذا الفصل": "Offered this term",
   "ساعات": "hrs",
   "مستوى": "Level",
-  "المعدل التراكمي": "CGPA"
+  "المعدل التراكمي": "CGPA",
+  "طلاب المادة": "Course students",
+  "ابحث بالاسم أو رقم الطالب": "Search by name or student ID",
+  "لا يوجد طلاب مسجلون في هذه المادة بعد.": "No students enrolled in this course yet."
 }

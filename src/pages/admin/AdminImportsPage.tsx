@@ -155,14 +155,14 @@ export function AdminImportsPage() {
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <h2 className="font-display text-lg font-semibold text-ink-900">{t('عمليات الاستيراد')}</h2>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex w-full flex-wrap gap-2 sm:w-auto">
           <Select
             value={type}
             onChange={(event) => {
               setType(event.target.value);
               setPage(1);
             }}
-            className="w-40"
+            className="w-full sm:w-40"
             options={[
               { value: '', label: t('كل الأنواع') },
               { value: 'students', label: t('طلاب') },
@@ -175,7 +175,7 @@ export function AdminImportsPage() {
               setStatus(event.target.value);
               setPage(1);
             }}
-            className="w-40"
+            className="w-full sm:w-40"
             options={[
               { value: '', label: t('كل الحالات') },
               { value: 'pending', label: t('بانتظار') },
