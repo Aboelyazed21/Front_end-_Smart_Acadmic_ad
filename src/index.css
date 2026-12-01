@@ -294,6 +294,25 @@
     @apply sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white;
   }
 
+  /* Grid/flex children default to min-width:auto, so one long string or wide
+     table stretches the whole track past the viewport. Let them shrink. */
+  .app-main {
+    overflow-wrap: anywhere;
+  }
+  .app-main .grid > *,
+  .app-main .flex:has(> .min-w-0),
+  .app-main .flex > .min-w-0 {
+    min-width: 0;
+  }
+  .app-main table {
+    overflow-wrap: normal;
+  }
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
   /* ------------------------------------------------------------------------
      Segmented control (language / interface theme in the header and auth
      screens). A single indicator slides to the active option, so the control

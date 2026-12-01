@@ -146,6 +146,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-canvas">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-[80] focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-ink-900 focus:shadow-float"
+      >
+        {t('تخطي إلى المحتوى')}
+      </a>
       {mobileOpen && (
         <div
           className="fixed inset-0 z-30 bg-black/50 backdrop-blur-sm lg:hidden"
@@ -157,7 +163,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       <aside
         data-open={mobileOpen}
         className={cn(
-          'app-sidebar fixed inset-y-0 start-0 z-40 flex w-72 flex-col bg-gradient-to-b from-[#0a2545] via-[#123a63] to-[#071a2e] lg:shadow-none',
+          'app-sidebar fixed inset-y-0 start-0 z-40 flex w-72 max-w-[88vw] flex-col bg-gradient-to-b from-[#0a2545] via-[#123a63] to-[#071a2e] lg:shadow-none',
           mobileOpen ? 'shadow-2xl' : '',
         )}
       >
@@ -246,9 +252,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      <div className="lg:ms-72">
+      <div className="min-w-0 lg:ms-72">
         <header className="sticky top-0 z-20 border-b border-ink-200/40 glass-strong shadow-[0_1px_0_rgba(16,24,40,0.04),0_8px_24px_-20px_rgba(16,24,40,0.18)] dark:border-white/10 dark:shadow-[0_1px_0_rgba(255,255,255,0.06)]">
-          <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-6">
+          <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-6 2xl:max-w-[88rem]">
             <IconButton label={t('فتح القائمة')} className="lg:hidden" onClick={() => setMobileOpen(true)}>
               <Menu className="h-5 w-5" />
             </IconButton>
@@ -319,12 +325,22 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                   })}
                 </div>
 
-                <span className="mx-0.5 h-6 w-px bg-ink-200/80 dark:bg-white/10" aria-hidden />
+                <span className="mx-0.5 hidden h-6 w-px bg-ink-200/80 sm:block dark:bg-white/10" aria-hidden />
+
+                <button
+                  type="button"
+                  onClick={() => setTheme(theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light')}
+                  aria-label={t('مظهر الواجهة')}
+                  title={t('مظهر الواجهة')}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-600 transition hover:bg-surface hover:text-brand-700 sm:hidden"
+                >
+                  {theme === 'light' ? <Sun className="h-[18px] w-[18px]" aria-hidden /> : theme === 'dark' ? <Moon className="h-[18px] w-[18px]" aria-hidden /> : <Monitor className="h-[18px] w-[18px]" aria-hidden />}
+                </button>
 
                 <div
                   role="group"
                   aria-label={t('مظهر الواجهة')}
-                  className="segmented relative inline-flex h-9 items-center rounded-full p-[var(--seg-pad)]"
+                  className="segmented relative hidden h-9 items-center rounded-full p-[var(--seg-pad)] sm:inline-flex"
                 >
                   <span
                     aria-hidden
@@ -436,7 +452,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           )}
         </header>
 
-        <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:py-8">{children}</main>
+        <main id="main-content" className="app-main mx-auto w-full min-w-0 max-w-7xl px-4 py-5 sm:px-6 sm:py-6 lg:py-8 2xl:max-w-[88rem]">{children}</main>
 
         <footer className="mx-auto w-full max-w-7xl px-4 pb-8 text-center text-[11px] leading-5 text-ink-400 sm:px-6">
           {t('كل الخطط والمخرجات استشارية (DRAFT) ولا تُعد تسجيلًا رسميًا. القرار النهائي للجنة الأكاديمية بالكلية.')}
