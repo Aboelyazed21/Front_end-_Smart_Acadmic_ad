@@ -36,7 +36,7 @@ export function StudentQuizzesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-2xl font-bold text-ink-900">{t('الكويزات')}</h1>
+        <h1 className="font-display text-2xl font-semibold text-ink-900">{t('الكويزات')}</h1>
         <p className="mt-1 text-sm text-ink-500">{t('كويزات موادك المسجّلة فقط.')}</p>
       </div>
 
@@ -48,7 +48,7 @@ export function StudentQuizzesPage() {
 
       <div className="grid gap-4">
         {(quizzes.data?.data ?? []).map((quiz) => (
-          <div key={quiz.id} className="rounded-2xl border border-ink-100 bg-surface p-4 shadow-card">
+          <div key={quiz.id} className="rounded-xl border border-ink-100 bg-surface p-4 shadow-card">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-semibold text-ink-900">{quiz.title}</p>

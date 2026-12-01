@@ -213,13 +213,13 @@ export function AdminAuditPage() {
                               </summary>
                               <div className="mt-2 space-y-2">
                                 <div>
-                                  <p className="text-[10px] font-bold uppercase text-ink-400">before</p>
+                                  <p className="text-[10px] font-semibold uppercase text-ink-400">before</p>
                                   <pre className="max-h-40 overflow-auto rounded-lg bg-code p-2 text-[10px] leading-4 text-code-fg" dir="ltr">
                                     {JSON.stringify(row.before ?? null, null, 2)}
                                   </pre>
                                 </div>
                                 <div>
-                                  <p className="text-[10px] font-bold uppercase text-ink-400">after</p>
+                                  <p className="text-[10px] font-semibold uppercase text-ink-400">after</p>
                                   <pre className="max-h-40 overflow-auto rounded-lg bg-emerald-950 p-2 text-[10px] leading-4 text-emerald-100" dir="ltr">
                                     {JSON.stringify(row.after ?? null, null, 2)}
                                   </pre>

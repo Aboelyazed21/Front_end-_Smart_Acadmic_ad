@@ -102,7 +102,7 @@ export function NotificationsPage() {
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <p className="text-sm font-bold text-ink-900">{item.title}</p>
+                    <p className="text-sm font-semibold text-ink-900">{item.title}</p>
                     <Badge tone={item.read_at ? 'neutral' : 'brand'}>
                       {item.read_at ? t('مقروء') : t('جديد')}
                     </Badge>

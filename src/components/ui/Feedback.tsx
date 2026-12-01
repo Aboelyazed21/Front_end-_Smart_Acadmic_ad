@@ -22,7 +22,7 @@ export function Skeleton({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        'animate-pulse rounded-lg bg-gradient-to-r from-ink-100 via-ink-50 to-ink-100 bg-[length:800px_100%]',
+        'animate-pulse rounded-lg bg-ink-100',
         className,
       )}
     />
@@ -57,11 +57,11 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn('flex flex-col items-center justify-center rounded-2xl border border-dashed border-ink-200 bg-ink-50/40 px-6 py-12 text-center', className)}>
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-surface text-ink-400 shadow-sm">
-        {icon ?? <Inbox className="h-6 w-6" />}
+    <div className={cn('flex flex-col items-center justify-center rounded-xl border border-dashed border-ink-200 px-6 py-12 text-center', className)}>
+      <div className="mb-3 text-ink-400">
+        {icon ?? <Inbox className="h-5 w-5" />}
       </div>
-      <h3 className="font-display text-base font-bold text-ink-800">{title}</h3>
+      <h3 className="font-display text-base font-semibold text-ink-800">{title}</h3>
       {description && <p className="mt-1 max-w-md text-sm leading-6 text-ink-500">{description}</p>}
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -79,8 +79,8 @@ export function ErrorState({
 }) {
   const { t } = useTranslation();
   return (
-    <div className={cn('flex flex-col items-center justify-center rounded-2xl border border-red-100 bg-red-50/60 px-6 py-10 text-center', className)}>
-      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-surface text-danger shadow-sm">
+    <div className={cn('flex flex-col items-center justify-center rounded-xl border border-red-200 bg-red-50 px-6 py-10 text-center', className)}>
+      <div className="mb-3 text-danger">
         <AlertCircle className="h-5 w-5" />
       </div>
       <p className="max-w-lg text-sm leading-6 text-red-800">{message}</p>
@@ -115,10 +115,10 @@ export function Alert({
   className?: string;
 }) {
   return (
-    <div className={cn('flex gap-3 rounded-xl border px-4 py-3 text-sm leading-6', ALERT_TONES[tone], className)}>
+    <div className={cn('flex gap-3 rounded-lg border px-4 py-3 text-sm leading-6', ALERT_TONES[tone], className)}>
       {icon && <div className="mt-0.5 shrink-0">{icon}</div>}
       <div>
-        {title && <p className="font-bold">{title}</p>}
+        {title && <p className="font-semibold">{title}</p>}
         {children && <div className={cn(title && 'mt-0.5')}>{children}</div>}
       </div>
     </div>

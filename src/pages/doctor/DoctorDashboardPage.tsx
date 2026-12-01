@@ -19,12 +19,12 @@ export function DoctorDashboardPage() {
         {me.data?.data.profile_picture_url ? (
           <img src={me.data.data.profile_picture_url} alt="" className="h-14 w-14 rounded-full object-cover" />
         ) : (
-          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-lg font-bold text-brand-700">
+          <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-lg font-semibold text-brand-700">
             {(me.data?.data.full_name ?? 'ط').trim().charAt(0)}
           </div>
         )}
         <div>
-          <h1 className="font-display text-2xl font-bold text-ink-900">{t('لوحة المحاضر')}</h1>
+          <h1 className="font-display text-2xl font-semibold text-ink-900">{t('لوحة المحاضر')}</h1>
           <p className="text-sm text-ink-500">{me.data?.data.full_name}{me.data?.data.title ? ` · ${me.data.data.title}` : ''}</p>
         </div>
       </div>
@@ -60,9 +60,9 @@ export function DoctorDashboardPage() {
 
 function Stat({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-2xl border border-ink-100 bg-surface p-4 shadow-card">
+    <div className="rounded-xl border border-ink-100 bg-surface p-4 shadow-card">
       <p className="text-xs text-ink-500">{label}</p>
-      <p className="mt-1 text-2xl font-bold text-ink-900">{value}</p>
+      <p className="mt-1 text-2xl font-semibold text-ink-900">{value}</p>
     </div>
   );
 }

@@ -33,7 +33,7 @@ export function PaginationBar({
             onClick={() => onPage(pagination.page - 1)}
             className="disabled:opacity-40"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
           </IconButton>
           <span className="px-2 text-xs font-semibold text-ink-700">
             {formatInt(pagination.page)} / {formatInt(Math.max(1, pagination.pages))}
@@ -44,7 +44,7 @@ export function PaginationBar({
             onClick={() => onPage(pagination.page + 1)}
             className="disabled:opacity-40"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronRight className="h-5 w-5 rtl:rotate-180" />
           </IconButton>
         </div>
       </div>

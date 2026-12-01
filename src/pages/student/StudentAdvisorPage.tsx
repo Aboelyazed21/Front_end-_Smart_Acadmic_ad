@@ -107,11 +107,8 @@ export function StudentAdvisorPage() {
               </CardHeader>
               <CardContent>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-50 text-brand-700">
-                    <UserRound className="h-7 w-7" />
-                  </div>
                   <div className="min-w-0">
-                    <p className="truncate font-display text-base font-bold text-ink-900">{advisor.full_name}</p>
+                    <p className="truncate font-display text-base font-semibold text-ink-900">{advisor.full_name}</p>
                     <p className="truncate text-xs text-ink-500">{advisor.department ?? '—'}</p>
                   </div>
                 </div>
@@ -141,7 +138,7 @@ export function StudentAdvisorPage() {
                   <div className="space-y-3">
                     {Object.entries(grouped).map(([weekday, slots]) => (
                       <div key={weekday}>
-                        <p className="mb-1.5 text-xs font-bold text-ink-500">{t(WEEKDAYS[Number(weekday)])}</p>
+                        <p className="mb-1.5 text-xs font-semibold text-ink-500">{t(WEEKDAYS[Number(weekday)])}</p>
                         <div className="flex flex-wrap gap-2">
                           {slots.map((slot) => (
                             <button
@@ -150,7 +147,7 @@ export function StudentAdvisorPage() {
                               onClick={() => setSelected(slot)}
                               className="rounded-xl border border-ink-200 bg-surface px-3 py-2 text-start transition hover:border-brand-400 hover:bg-brand-50/40"
                             >
-                              <span className="flex items-center gap-1.5 text-sm font-bold text-ink-900">
+                              <span className="flex items-center gap-1.5 text-sm font-semibold text-ink-900">
                                 <Clock className="h-4 w-4 text-brand-600" />
                                 {formatTime(slot.start_time)} — {formatTime(slot.end_time)}
                               </span>

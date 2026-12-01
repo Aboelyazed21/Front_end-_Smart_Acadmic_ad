@@ -5,8 +5,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        'min-w-0 max-w-full rounded-2xl border border-ink-100 bg-surface shadow-card transition-shadow',
-        'dark:border-white/[0.07] dark:shadow-[0_1px_0_rgba(255,255,255,0.04),0_28px_48px_-32px_rgba(0,0,0,0.9)]',
+        'min-w-0 max-w-full rounded-xl border border-ink-100 bg-surface',
         className,
       )}
       {...props}
@@ -15,7 +14,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
 }
 
 export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('border-b border-ink-50 px-5 py-4 sm:px-6', className)} {...props} />;
+  return <div className={cn('border-b border-ink-100 px-5 py-4 sm:px-6', className)} {...props} />;
 }
 
 export function CardTitle({
@@ -29,7 +28,7 @@ export function CardTitle({
 }) {
   return (
     <div className={cn('flex flex-wrap items-center justify-between gap-2', className)}>
-      <h2 className="font-display text-base font-bold text-ink-900 sm:text-lg">{children}</h2>
+      <h2 className="font-display text-base font-semibold text-ink-900 sm:text-[17px]">{children}</h2>
       {action}
     </div>
   );
@@ -46,7 +45,7 @@ export function CardContent({ className, ...props }: HTMLAttributes<HTMLDivEleme
 export function CardFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('flex flex-wrap items-center justify-end gap-2 border-t border-ink-50 px-5 py-3 sm:px-6', className)}
+      className={cn('flex flex-wrap items-center justify-end gap-2 border-t border-ink-100 px-5 py-3 sm:px-6', className)}
       {...props}
     />
   );

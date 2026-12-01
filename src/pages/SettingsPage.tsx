@@ -161,7 +161,7 @@ export function SettingsPage() {
 
             {me?.student && (
               <div className="mt-3 rounded-xl bg-brand-50 p-3 text-xs leading-6 text-brand-900">
-                <p className="font-bold">{t('بيانات الطالب')}</p>
+                <p className="font-semibold">{t('بيانات الطالب')}</p>
                 <p>
                   {me.student.student_code} · {t(PROGRAM_LABELS[me.student.program].ar)} · {t('المستوى')}{' '}
                   {formatInt(me.student.level)}
@@ -174,7 +174,7 @@ export function SettingsPage() {
             )}
             {me?.advisor && (
               <div className="mt-3 rounded-xl bg-brand-50 p-3 text-xs leading-6 text-brand-900">
-                <p className="font-bold">{t('بيانات المرشد')}</p>
+                <p className="font-semibold">{t('بيانات المرشد')}</p>
                 <p>
                   {t('المكتب')}: {me.advisor.office_location ?? '—'}
                 </p>

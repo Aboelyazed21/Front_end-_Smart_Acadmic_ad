@@ -48,10 +48,10 @@ export function AdminDoctorsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-2xl font-bold">{t('المحاضرون')}</h1>
+      <h1 className="font-display text-2xl font-semibold">{t('المحاضرون')}</h1>
       {err && <Alert tone="danger">{errorMessage(err as Error)}</Alert>}
 
-      <div className="rounded-2xl border border-ink-100 bg-surface p-4 shadow-card">
+      <div className="rounded-xl border border-ink-100 bg-surface p-4 shadow-card">
         <h2 className="mb-3 text-sm font-semibold">{editing ? t('تعديل طبيب') : t('إنشاء طبيب')}</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <input className={input} placeholder={t('الاسم الكامل')} value={fullName} onChange={(e) => setFullName(e.target.value)} />
@@ -79,7 +79,7 @@ export function AdminDoctorsPage() {
 
       <div className="grid gap-3">
         {(doctors.data?.data ?? []).map((d) => (
-          <div key={d.id} className="rounded-2xl border border-ink-100 bg-surface p-4 shadow-card">
+          <div key={d.id} className="rounded-xl border border-ink-100 bg-surface p-4 shadow-card">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-semibold">{d.full_name}{d.title ? ` · ${d.title}` : ''}</p>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { Activity, AlertTriangle, ArrowUpRight, BookX, CheckCircle2 } from 'lucide-react';
+import { Activity, AlertTriangle, BookX, CheckCircle2 } from 'lucide-react';
 import { api, errorMessage, qs } from '../../lib/api';
 import type { EarlyWarningResult } from '../../lib/types';
 import { formatInt, formatNumber, currentTermValue } from '../../lib/format';
@@ -61,7 +61,7 @@ function WarningContent({ data }: { data: EarlyWarningResult }) {
           icon={<Activity className="h-5 w-5" />}
           tone={data.risk_level === 'HIGH' ? 'danger' : data.risk_level === 'MEDIUM' ? 'gold' : 'success'}
         />
-        <StatCard label={t('المعدل التراكمي')} value={formatNumber(data.cgpa, 2)} icon={<ArrowUpRight className="h-5 w-5" />} />
+        <StatCard label={t('المعدل التراكمي')} value={formatNumber(data.cgpa, 2)} />
         <StatCard
           label={t('العبء الحالي')}
           value={`${formatInt(data.current_load)} / ${formatInt(data.max_load)}`}

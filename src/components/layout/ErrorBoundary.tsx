@@ -30,8 +30,8 @@ export class ErrorBoundary extends Component<Props, State> {
 
     return (
       <div className="flex min-h-screen items-center justify-center bg-ink-50 p-6" dir="rtl">
-        <div className="w-full max-w-lg rounded-2xl border border-ink-200 bg-surface p-6 shadow-sm">
-          <h1 className="font-display text-lg font-bold text-ink-900">
+        <div className="w-full max-w-lg rounded-xl border border-ink-200 bg-surface p-6 shadow-sm">
+          <h1 className="font-display text-lg font-semibold text-ink-900">
             {i18n.t('حدث خطأ غير متوقع في الواجهة')}
           </h1>
           <p className="mt-2 text-sm leading-6 text-ink-600">

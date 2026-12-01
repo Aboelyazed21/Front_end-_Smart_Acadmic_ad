@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, CalendarDays, Plus, Trash2 } from 'lucide-react';
+import { CalendarDays, Plus, Trash2 } from 'lucide-react';
 import { api, errorMessage } from '../../lib/api';
 import type { CourseDetail, Season } from '../../lib/types';
 import { COURSE_ROLES, PROGRAM_LABELS, SEASONS } from '../../lib/constants';
@@ -135,15 +135,15 @@ export function AdminCourseDetailPage() {
     <div>
       <Link
         to="/admin/courses"
-        className="mb-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:underline"
+        className="mb-4 inline-flex items-center text-sm font-medium text-brand-700 underline-offset-4 hover:underline"
       >
-        <ArrowRight className="h-4 w-4" /> {t('كتالوج المقررات')}
+        {t('كتالوج المقررات')}
       </Link>
 
       <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="mb-1 font-mono text-xs font-bold uppercase tracking-widest text-brand-700">{course.code}</p>
-          <h1 className="font-display text-2xl font-extrabold leading-tight text-ink-950 sm:text-3xl">
+          <p className="mb-1 font-mono text-xs font-semibold uppercase tracking-wider text-brand-700">{course.code}</p>
+          <h1 className="font-display text-2xl font-semibold leading-tight text-ink-950 sm:text-3xl">
             {course.name_ar}
           </h1>
           <p className="mt-1 text-sm text-ink-500" dir="ltr">

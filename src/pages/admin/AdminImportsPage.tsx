@@ -154,7 +154,7 @@ export function AdminImportsPage() {
       </div>
 
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display text-lg font-bold text-ink-900">{t('عمليات الاستيراد')}</h2>
+        <h2 className="font-display text-lg font-semibold text-ink-900">{t('عمليات الاستيراد')}</h2>
         <div className="flex flex-wrap gap-2">
           <Select
             value={type}

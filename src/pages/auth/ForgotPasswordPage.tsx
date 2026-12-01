@@ -22,7 +22,7 @@ export function ForgotPasswordPage() {
       title={t('استعادة كلمة المرور')}
       subtitle={t('أدخل بريدك الجامعي وسنرسل رابطًا لإعادة التعيين إن كان الحساب موجودًا.')}
       footer={
-        <Link to="/login" className="font-bold text-brand-700 hover:text-brand-900">
+        <Link to="/login" className="font-semibold text-brand-700 hover:text-brand-900">
           {t('رجوع إلى تسجيل الدخول')}
         </Link>
       }

@@ -69,7 +69,7 @@ export function StudentQuizTakePage() {
   if (result) {
     return (
       <div className="space-y-4">
-        <h1 className="font-display text-2xl font-bold">{t('نتيجتك')}</h1>
+        <h1 className="font-display text-2xl font-semibold">{t('نتيجتك')}</h1>
         <Alert tone={result.passed ? 'success' : 'danger'}>
           {t('النتيجة')}: {result.score}/{result.total} — {result.percentage}% — {result.passed ? t('ناجح') : t('راسب')}
         </Alert>
@@ -84,12 +84,12 @@ export function StudentQuizTakePage() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="font-display text-xl font-bold">{t('أجب عن الأسئلة')}</h1>
+        <h1 className="font-display text-xl font-semibold">{t('أجب عن الأسئلة')}</h1>
         <span className="rounded-full bg-danger/10 px-3 py-1 text-sm font-semibold text-danger">⏱ {mm}:{ss}</span>
       </div>
 
       {attempt!.questions.map((q, index) => (
-        <div key={q.id} className="rounded-2xl border border-ink-100 bg-surface p-4 shadow-card">
+        <div key={q.id} className="rounded-xl border border-ink-100 bg-surface p-4 shadow-card">
           <p className="font-semibold text-ink-900">
             {index + 1}. {q.body} <span className="text-xs text-ink-500">({q.marks} {t('درجة')})</span>
           </p>

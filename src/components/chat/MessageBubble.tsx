@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { BookMarked, Bot, ShieldAlert, User } from 'lucide-react';
+import { ShieldAlert } from 'lucide-react';
 import type { ChatMessage } from '../../lib/types';
 import { cn, formatNumber } from '../../lib/format';
 import { Badge } from '../ui/Badge';
@@ -18,15 +18,10 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
 
   return (
     <div className={cn('flex gap-2.5', isUser ? 'justify-end' : 'justify-start')}>
-      {!isUser && (
-        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-on-primary">
-          <Bot className="h-4 w-4" />
-        </div>
-      )}
       <div className={cn('max-w-[88%] space-y-2', isUser && 'order-first')}>
         <div
           className={cn(
-            'rounded-2xl px-4 py-3 text-sm leading-7',
+            'rounded-xl px-4 py-3 text-sm leading-7',
             isUser ? 'bg-primary text-on-primary' : 'border border-ink-100 bg-ink-50/70 text-ink-800',
           )}
         >
@@ -54,8 +49,8 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
             )}
             {citations.length > 0 && (
               <div className="space-y-1.5">
-                <p className="flex items-center gap-1 px-1 text-[10px] font-bold text-ink-500">
-                  <BookMarked className="h-3 w-3" /> {t('المصادر من اللائحة')}
+                <p className="px-1 text-[10px] font-semibold uppercase tracking-wider text-ink-500">
+                  {t('المصادر من اللائحة')}
                 </p>
                 {citations.map((citation, index) => (
                   <div
@@ -63,7 +58,7 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
                     className="rounded-lg border border-ink-200 bg-surface px-3 py-2 text-[11px] text-ink-600"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-1">
-                      <span className="font-bold text-ink-800">
+                      <span className="font-semibold text-ink-800">
                         {t('مادة {{n}}', { n: citation.article })}
                         {citation.clause ? ` · ${t('بند {{n}}', { n: citation.clause })}` : ''}
                       </span>
@@ -85,11 +80,6 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
           </>
         )}
       </div>
-      {isUser && (
-        <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-ink-200 text-ink-700">
-          <User className="h-4 w-4" />
-        </div>
-      )}
     </div>
   );
 }

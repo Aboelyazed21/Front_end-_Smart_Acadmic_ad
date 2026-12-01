@@ -1,16 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import {
-  AlertTriangle,
-  BookOpen,
-  ClipboardList,
-  GraduationCap,
-  Inbox,
-  TriangleAlert,
-  Upload,
-  Users,
-} from 'lucide-react';
+import { ClipboardList, GraduationCap, Inbox, TriangleAlert, Upload, Users } from 'lucide-react';
 import { api, errorMessage } from '../../lib/api';
 import type { AnalyticsOverview, BottleneckRow } from '../../lib/types';
 import { formatInt, formatNumber } from '../../lib/format';
@@ -132,7 +123,7 @@ export function AdminOverviewPage() {
           <CardHeader>
             <CardTitle
               action={
-                <Link to="/admin/analytics" className="text-xs font-bold text-brand-700 hover:underline">
+                <Link to="/admin/analytics" className="text-xs font-semibold text-brand-700 hover:underline">
                   {t('التحليلات الكاملة')}
                 </Link>
               }
@@ -163,7 +154,7 @@ export function AdminOverviewPage() {
                       bottlenecks.data?.data.map((row) => (
                         <Tr key={row.code}>
                           <Td>
-                            <p className="font-mono text-xs font-bold text-brand-700">{row.code}</p>
+                            <p className="font-mono text-xs font-semibold text-brand-700">{row.code}</p>
                             <p className="text-sm font-semibold text-ink-900">{row.name_ar}</p>
                           </Td>
                           <Td>
@@ -190,35 +181,35 @@ export function AdminOverviewPage() {
             <CardTitle>{t('ملخص سريع')}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">
-            <div className="flex items-center justify-between rounded-xl bg-ink-50 p-3">
+            <div className="flex items-center justify-between border-b border-ink-100 py-3">
               <span className="text-ink-600">{t('خطط معتمدة')}</span>
-              <span className="font-bold text-emerald-700">{formatInt(plans.approved)}</span>
+              <span className="font-semibold text-emerald-700">{formatInt(plans.approved)}</span>
             </div>
-            <div className="flex items-center justify-between rounded-xl bg-ink-50 p-3">
+            <div className="flex items-center justify-between border-b border-ink-100 py-3">
               <span className="text-ink-600">{t('خطط بانتظار المراجعة')}</span>
-              <span className="font-bold text-warning">{formatInt(plans.submitted)}</span>
+              <span className="font-semibold text-warning">{formatInt(plans.submitted)}</span>
             </div>
-            <div className="flex items-center justify-between rounded-xl bg-ink-50 p-3">
+            <div className="flex items-center justify-between border-b border-ink-100 py-3">
               <span className="text-ink-600">{t('كل التعارضات')}</span>
-              <span className="font-bold">{formatInt(anomalies.total)}</span>
+              <span className="font-semibold">{formatInt(anomalies.total)}</span>
             </div>
-            <div className="flex items-center justify-between rounded-xl bg-ink-50 p-3">
+            <div className="flex items-center justify-between border-b border-ink-100 py-3">
               <span className="text-ink-600">{t('المقررات')}</span>
-              <span className="font-bold">{formatInt(data.courses)}</span>
+              <span className="font-semibold">{formatInt(data.courses)}</span>
             </div>
             <Link
               to="/admin/courses"
-              className="flex items-center justify-between rounded-xl border border-ink-200 p-3 text-sm font-semibold text-ink-700 transition hover:border-brand-300 hover:bg-brand-50/30"
+              className="mt-3 inline-flex items-center text-sm font-medium text-brand-700 underline-offset-4 hover:underline"
             >
-              {t('إدارة المقررات')} <BookOpen className="h-4 w-4 text-brand-600" />
+              {t('إدارة المقررات')}
             </Link>
           </CardContent>
         </Card>
       </div>
 
       <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-xs leading-6 text-amber-950">
-        <p className="flex items-center gap-2 font-bold">
-          <AlertTriangle className="h-4 w-4" /> {t('قاعدة التشغيل')}
+        <p className="flex items-center gap-2 font-semibold">
+          {t('قاعدة التشغيل')}
         </p>
         {t(
           'أي تعارض مانع (blocking) يوقف القرار ويحوّله للمراجعة. حل التعارض يعيد تقييم كل القرارات المتأثرة تلقائيًا ويُسجّل في سجل التدقيق.',
@@ -243,23 +234,18 @@ function QuickCard({
   icon: React.ReactNode;
   tone: 'danger' | 'warning' | 'info' | 'brand';
 }) {
-  const tones = {
-    danger: 'text-danger bg-red-50',
-    warning: 'text-amber-700 bg-amber-50',
-    info: 'text-sky-700 bg-sky-50',
-    brand: 'text-brand-700 bg-brand-50',
-  };
+  void icon;
+  const tones = { danger: 'text-danger', warning: 'text-amber-800', info: 'text-ink-950', brand: 'text-ink-950' };
   return (
     <Link
       to={to}
-      className="flex items-start justify-between gap-3 rounded-2xl border border-ink-100 bg-surface p-4 shadow-card transition hover:border-brand-300 hover:shadow-float"
+      className="block rounded-xl border border-ink-100 bg-surface p-4 transition-colors hover:border-ink-300"
     >
       <div>
         <p className="text-xs font-semibold text-ink-500">{title}</p>
-        <p className="mt-1 font-display text-xl font-extrabold text-ink-950">{value}</p>
+        <p className={`mt-1 font-display text-xl font-semibold ${tones[tone]}`}>{value}</p>
         <p className="mt-0.5 text-[11px] leading-4 text-ink-500">{hint}</p>
       </div>
-      <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tones[tone]}`}>{icon}</span>
     </Link>
   );
 }

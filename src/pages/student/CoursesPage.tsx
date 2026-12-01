@@ -84,15 +84,15 @@ function EnrollmentsTab() {
       <div className="grid gap-3 sm:grid-cols-3">
         <Card className="p-4">
           <p className="text-xs text-ink-500">{t('إجمالي المحاولات')}</p>
-          <p className="mt-1 font-display text-xl font-extrabold">{formatInt(rows.length)}</p>
+          <p className="mt-1 font-display text-xl font-semibold">{formatInt(rows.length)}</p>
         </Card>
         <Card className="p-4">
           <p className="text-xs text-ink-500">{t('مقررات ناجحة')}</p>
-          <p className="mt-1 font-display text-xl font-extrabold text-emerald-700">{formatInt(passed.length)}</p>
+          <p className="mt-1 font-display text-xl font-semibold text-emerald-700">{formatInt(passed.length)}</p>
         </Card>
         <Card className="p-4">
           <p className="text-xs text-ink-500">{t('محاولات راسبة/غياب')}</p>
-          <p className="mt-1 font-display text-xl font-extrabold text-danger">{formatInt(failed.length)}</p>
+          <p className="mt-1 font-display text-xl font-semibold text-danger">{formatInt(failed.length)}</p>
         </Card>
       </div>
 
@@ -122,13 +122,13 @@ function EnrollmentsTab() {
                   rows.map((row) => (
                     <Tr key={row.id}>
                       <Td>
-                        <p className="font-mono text-xs font-bold text-brand-700">{row.courseCode}</p>
+                        <p className="font-mono text-xs font-semibold text-brand-700">{row.courseCode}</p>
                         <p className="text-sm font-semibold text-ink-900">{row.nameAr}</p>
                         <p className="text-xs text-ink-500">{row.nameEn}</p>
                       </Td>
                       <Td className="text-xs">{formatTerm(row.term)}</Td>
                       <Td className="tabular-nums">{formatInt(row.credits)}</Td>
-                      <Td className="font-mono font-bold">{row.gradeLetter ?? '—'}</Td>
+                      <Td className="font-mono font-semibold">{row.gradeLetter ?? '—'}</Td>
                       <Td className="tabular-nums">{row.percentage === null ? '—' : formatNumber(row.percentage, 1)}</Td>
                       <Td className="tabular-nums">{row.gradePoints === null ? '—' : formatNumber(row.gradePoints, 2)}</Td>
                       <Td>
@@ -240,7 +240,7 @@ function RecommendedTab({
                           {item.kind === 'elective' ? t('اختياري') : t('إجباري')}
                         </Badge>
                       </Td>
-                      <Td className="font-mono text-xs font-bold">{item.courseCode ?? item.pool ?? '—'}</Td>
+                      <Td className="font-mono text-xs font-semibold">{item.courseCode ?? item.pool ?? '—'}</Td>
                       <Td>
                         <p className="text-sm font-semibold">{item.nameAr ?? '—'}</p>
                         <p className="text-xs text-ink-500">{item.nameEn ?? ''}</p>
@@ -287,10 +287,10 @@ function ProgramTab() {
             {info.pools.map((pool) => (
               <div key={pool.code} className="rounded-xl border border-ink-100 p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-bold text-brand-700">{pool.code}</span>
+                  <span className="font-mono text-xs font-semibold text-brand-700">{pool.code}</span>
                   <Badge tone="gold">{t('{{n}} ساعة', { n: formatInt(pool.credits_required) })}</Badge>
                 </div>
-                <p className="mt-1 text-sm font-bold text-ink-900">{pool.name_ar}</p>
+                <p className="mt-1 text-sm font-semibold text-ink-900">{pool.name_ar}</p>
                 <p className="text-xs text-ink-500">{pool.name_en}</p>
                 <p className="mt-2 text-[11px] text-ink-400">{t('المصدر: {{source}}', { source: pool.source })}</p>
               </div>

@@ -55,7 +55,7 @@ export function Modal({
 
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center p-0 sm:items-center sm:p-4" role="presentation">
-      <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} aria-hidden />
+      <div className="absolute inset-0 bg-ink-950/40" onClick={onClose} aria-hidden />
       <div
         ref={panel}
         role="dialog"
@@ -63,13 +63,13 @@ export function Modal({
         aria-label={title}
         tabIndex={-1}
         className={cn(
-          'relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-surface shadow-float focus:outline-none sm:rounded-2xl',
+          'relative z-10 max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-surface shadow-float focus:outline-none sm:rounded-xl',
           widths[size],
         )}
       >
         <div className="flex items-start justify-between gap-4 border-b border-ink-100 px-5 py-4">
           <div>
-            <h2 className="font-display text-lg font-bold text-ink-900">{title}</h2>
+            <h2 className="font-display text-lg font-semibold text-ink-900">{title}</h2>
             {description && <p className="mt-1 text-sm leading-6 text-ink-500">{description}</p>}
           </div>
           <IconButton label={t('إغلاق')} onClick={onClose}>
@@ -78,7 +78,7 @@ export function Modal({
         </div>
         <div className="px-5 py-5">{children}</div>
         {footer && (
-          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-ink-100 bg-ink-50/50 px-5 py-3">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-ink-100 px-5 py-3">
             {footer}
           </div>
         )}
