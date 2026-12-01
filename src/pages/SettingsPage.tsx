@@ -298,8 +298,8 @@ export function SettingsPage() {
                       key={session.id}
                       className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-ink-100 p-3"
                     >
-                      <div className="flex items-start gap-3">
-                        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-ink-50 text-ink-600">
+                      <div className="flex min-w-0 items-start gap-3">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink-50 text-ink-600">
                           {mobile ? <Smartphone className="h-4 w-4" /> : <Monitor className="h-4 w-4" />}
                         </span>
                         <div className="min-w-0">
