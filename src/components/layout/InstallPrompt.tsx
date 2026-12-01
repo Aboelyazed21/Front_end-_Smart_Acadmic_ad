@@ -65,13 +65,14 @@ export function InstallPrompt() {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-[60] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:bottom-4 sm:end-4 sm:max-w-sm" dir="auto">
-      <div className="flex items-start gap-3 rounded-xl border border-ink-200 bg-surface p-4 shadow-float">
+      <div className="flex items-start gap-3 rounded-2xl border border-ink-200 bg-surface p-4 shadow-float" role="dialog" aria-label={t('ثبّت التطبيق على جهازك')}>
+        <img src="/icons/icon-192.png" alt="" width={44} height={44} className="h-11 w-11 shrink-0 rounded-xl" />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-ink-900">{t('ثبّت التطبيق على جهازك')}</p>
           <p className="mt-1 text-xs leading-5 text-ink-500">
             {isIos && !deferred
               ? t('من Safari اضغط مشاركة ثم "إضافة إلى الشاشة الرئيسية".')
-              : t('للوصول السريع وتجربة أفضل، ثبّت Smart Academic Advisor على جهازك.')}
+              : t('افتحه مثل أي تطبيق مباشرة من شاشتك الرئيسية، بدون متصفح.')}
           </p>
           <div className="mt-3 flex gap-2">
             {deferred ? (
@@ -80,7 +81,7 @@ export function InstallPrompt() {
               </button>
             ) : null}
             <button type="button" onClick={dismiss} className="rounded-lg border border-ink-200 px-3 py-1.5 text-xs font-semibold text-ink-700 hover:bg-ink-50">
-              {t('لاحقًا')}
+              {t('ليس الآن')}
             </button>
           </div>
         </div>

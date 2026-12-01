@@ -84,7 +84,7 @@
   "ع": "AR",
   "EN": "EN",
   "Dark": "Dark",
-  "ثبّت التطبيق على جهازك": "Install the app on your device",
+  "ثبّت التطبيق على جهازك": "Install Smart Academic Advisor",
   "من Safari اضغط مشاركة ثم \"إضافة إلى الشاشة الرئيسية\".": "In Safari, tap Share, then \"Add to Home Screen\".",
   "للوصول السريع وتجربة أفضل، ثبّت Smart Academic Advisor على جهازك.": "For quick access and a better experience, install Smart Academic Advisor on your device.",
   "تثبيت": "Install",
@@ -215,5 +215,7 @@
   "المعدل التراكمي": "CGPA",
   "طلاب المادة": "Course students",
   "ابحث بالاسم أو رقم الطالب": "Search by name or student ID",
-  "لا يوجد طلاب مسجلون في هذه المادة بعد.": "No students enrolled in this course yet."
+  "لا يوجد طلاب مسجلون في هذه المادة بعد.": "No students enrolled in this course yet.",
+  "افتحه مثل أي تطبيق مباشرة من شاشتك الرئيسية، بدون متصفح.": "Open it like any app, straight from your home screen.",
+  "ليس الآن": "Not now"
 }
