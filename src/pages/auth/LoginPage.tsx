@@ -53,7 +53,7 @@ export function LoginPage() {
           inputMode="email"
           autoComplete="username"
           dir="ltr"
-          placeholder="student1@aidm.bua.edu.eg"
+          placeholder="name@university.edu.eg"
           value={email}
           onChange={(event) => setEmail(event.target.value)}
           leading={<Mail className="h-4 w-4" />}
