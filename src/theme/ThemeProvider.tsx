@@ -1,10 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-export type ThemePreference = 'light' | 'dark' | 'system';
+export type ThemePreference = 'light' | 'dark';
 export type ResolvedTheme = 'light' | 'dark';
 
 const STORAGE_KEY = 'theme';
-const DARK_MEDIA = '(prefers-color-scheme: dark)';
 
 interface ThemeContextValue {
   /** What the user chose (may be "system"). */
@@ -21,17 +20,11 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 function readStoredTheme(): ThemePreference {
   try {
     const value = localStorage.getItem(STORAGE_KEY);
-    if (value === 'light' || value === 'dark' || value === 'system') return value;
+    if (value === 'light' || value === 'dark') return value;
   } catch {
     /* storage unavailable (private mode) — fall back to the OS preference */
   }
-  return 'system';
-}
-
-function prefersDark(): boolean {
-  return typeof window !== 'undefined' && window.matchMedia
-    ? window.matchMedia(DARK_MEDIA).matches
-    : false;
+  return 'light';
 }
 
 function applyTheme(resolved: ResolvedTheme): void {
@@ -43,19 +36,9 @@ function applyTheme(resolved: ResolvedTheme): void {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemePreference>(readStoredTheme);
-  const [systemDark, setSystemDark] = useState(prefersDark);
 
   const resolvedTheme: ResolvedTheme =
-    theme === 'system' ? (systemDark ? 'dark' : 'light') : theme;
-
-  // Follow the OS preference while the user has not chosen explicitly.
-  useEffect(() => {
-    if (!window.matchMedia) return;
-    const query = window.matchMedia(DARK_MEDIA);
-    const onChange = (event: MediaQueryListEvent) => setSystemDark(event.matches);
-    query.addEventListener('change', onChange);
-    return () => query.removeEventListener('change', onChange);
-  }, []);
+    theme;
 
   useEffect(() => {
     applyTheme(resolvedTheme);
@@ -77,7 +60,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const cycleTheme = useCallback(() => {
-    setTheme(theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light');
+    setTheme(theme === 'light' ? 'dark' : 'light');
   }, [theme, setTheme]);
 
   const value = useMemo(

@@ -376,3 +376,17 @@
     animation: none !important;
   }
 }
+
+/* Frosted card used by the sign-in screens. */
+@layer components {
+  .glass-strong {
+    background-color: rgb(var(--surface) / 0.72);
+    border: 1px solid rgb(255 255 255 / 0.45);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+  }
+  [data-theme='dark'] .glass-strong {
+    background-color: rgb(var(--surface) / 0.6);
+    border-color: rgb(255 255 255 / 0.1);
+  }
+}

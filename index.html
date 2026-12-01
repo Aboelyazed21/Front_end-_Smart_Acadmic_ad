@@ -34,11 +34,7 @@
         var root = document.documentElement;
         try {
           var stored = localStorage.getItem('theme');
-          var dark =
-            stored === 'dark' ||
-            ((stored === 'system' || !stored) &&
-              window.matchMedia &&
-              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var dark = stored === 'dark';
           root.setAttribute('data-theme', dark ? 'dark' : 'light');
 
           var locale = localStorage.getItem('locale');

@@ -39,7 +39,7 @@ export function ResetPasswordPage() {
       title={t('تعيين كلمة مرور جديدة')}
       subtitle={t('اختر كلمة مرور قوية. سيتم إنهاء جميع الجلسات الحالية للحساب بعد التغيير.')}
       footer={
-        <Link to="/login" className="font-semibold text-brand-700 hover:text-brand-900">
+        <Link to="/login" className="font-bold text-brand-700 hover:text-brand-900">
           {t('رجوع إلى تسجيل الدخول')}
         </Link>
       }

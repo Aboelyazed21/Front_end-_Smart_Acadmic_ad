@@ -24,7 +24,6 @@ import {
   LogOut,
   Megaphone,
   Menu,
-  Monitor,
   Moon,
   PanelsTopLeft,
   Scale,
@@ -90,7 +89,7 @@ function Logo() {
 
 export function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth();
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const { lang, toggleLang } = useLanguage();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -304,12 +303,12 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
                 <button
                   type="button"
-                  onClick={() => setTheme(theme === 'light' ? 'dark' : theme === 'dark' ? 'system' : 'light')}
+                  onClick={() => setTheme(resolvedTheme === 'light' ? 'dark' : 'light')}
                   aria-label={t('مظهر الواجهة')}
                   title={t('مظهر الواجهة')}
                   className="inline-flex h-9 w-9 items-center justify-center rounded-md text-ink-600 transition-colors hover:bg-ink-100 sm:hidden"
                 >
-                  {theme === 'light' ? <Sun className="h-[18px] w-[18px]" aria-hidden /> : theme === 'dark' ? <Moon className="h-[18px] w-[18px]" aria-hidden /> : <Monitor className="h-[18px] w-[18px]" aria-hidden />}
+                  {resolvedTheme === 'light' ? <Sun className="h-[18px] w-[18px]" aria-hidden /> : <Moon className="h-[18px] w-[18px]" aria-hidden />}
                 </button>
 
                 <div
@@ -319,17 +318,16 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 >
                   <span
                     aria-hidden
-                    data-index={['light', 'dark', 'system'].indexOf(theme)}
+                    data-index={['light', 'dark'].indexOf(resolvedTheme)}
                     className="segmented-indicator pointer-events-none absolute bottom-1 top-1 rounded-md bg-primary"
                   />
                   {(
                     [
                       { key: 'light', icon: Sun, title: t('الوضع الفاتح') },
                       { key: 'dark', icon: Moon, title: t('الوضع الداكن') },
-                      { key: 'system', icon: Monitor, title: t('حسب إعداد النظام') },
                     ] as const
                   ).map((option) => {
-                    const active = theme === option.key;
+                    const active = resolvedTheme === option.key;
                     const Icon = option.icon;
                     return (
                       <button
