@@ -8,6 +8,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const DISMISS_KEY = 'aidm-install-dismissed';
+const SHOW_DELAY_MS = 30_000;
 
 export function InstallPrompt() {
   const { t } = useTranslation();
@@ -19,15 +20,26 @@ export function InstallPrompt() {
     const standalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone;
     if (standalone) return;
     // Only advertise install where it can actually work: iOS (manual steps) or a browser that fired beforeinstallprompt.
-    if (!dismissed && /iphone|ipad|ipod/i.test(navigator.userAgent)) setShow(true);
+    // Wait before asking, so the banner never covers the page on first paint, and ask once per browser session.
+    const snoozed = sessionStorage.getItem(DISMISS_KEY) === '1';
+    let timer: number | undefined;
+    const showLater = () => {
+      if (snoozed) return;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => setShow(true), SHOW_DELAY_MS);
+    };
+    if (!dismissed && /iphone|ipad|ipod/i.test(navigator.userAgent)) showLater();
 
     const onBefore = (e: Event) => {
       e.preventDefault();
       setDeferred(e as BeforeInstallPromptEvent);
-      if (localStorage.getItem(DISMISS_KEY) !== '1') setShow(true);
+      if (localStorage.getItem(DISMISS_KEY) !== '1') showLater();
     };
     window.addEventListener('beforeinstallprompt', onBefore);
-    return () => window.removeEventListener('beforeinstallprompt', onBefore);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('beforeinstallprompt', onBefore);
+    };
   }, []);
 
   if (!show) return null;
@@ -47,6 +59,7 @@ export function InstallPrompt() {
 
   const dismiss = () => {
     setShow(false);
+    sessionStorage.setItem(DISMISS_KEY, '1');
     localStorage.setItem(DISMISS_KEY, '1');
   };
 

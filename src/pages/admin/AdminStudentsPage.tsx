@@ -11,6 +11,7 @@ import { EmptyState, ErrorState, LoadingBlock } from '../../components/ui/Feedba
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card, CardContent } from '../../components/ui/Card';
+import { FilterDisclosure } from '../../components/ui/FilterDisclosure';
 import { Checkbox, Input, Select } from '../../components/ui/Input';
 import { PageHeader } from '../../components/ui/Page';
 import { PaginationBar } from '../../components/ui/PaginationBar';
@@ -52,6 +53,7 @@ export function AdminStudentsPage() {
 
       <Card className="mb-4">
         <CardContent>
+          <FilterDisclosure>
           <form
             className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
             onSubmit={(event) => {
@@ -113,6 +115,7 @@ export function AdminStudentsPage() {
               </Button>
             </div>
           </form>
+          </FilterDisclosure>
         </CardContent>
       </Card>
 

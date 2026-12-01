@@ -423,5 +423,7 @@
   "ستُرسل كلمة المرور المؤقتة إلى البريد، ويُطلب من المرشد تغييرها عند أول دخول.": "The temporary password is emailed to them and must be changed at first sign-in.",
   "لا يوجد مرشدون بعد. أنشئ أول مرشد بالبريد الإلكتروني من الزر بالأعلى.": "No advisors yet. Create the first one by email from the button above.",
   "لم تُرسل إعلانات بعد": "No announcements sent yet",
-  "مثال: يبدأ التسجيل في الفصل القادم يوم الأحد…": "Example: next-term registration opens on Sunday…"
+  "مثال: يبدأ التسجيل في الفصل القادم يوم الأحد…": "Example: next-term registration opens on Sunday…",
+  "إنشاء": "Create",
+  "الفلاتر": "Filters"
 }

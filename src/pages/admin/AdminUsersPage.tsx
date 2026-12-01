@@ -12,6 +12,7 @@ import { Alert, EmptyState, ErrorState, LoadingBlock } from '../../components/ui
 import { Badge, Dot } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card, CardContent } from '../../components/ui/Card';
+import { FilterDisclosure } from '../../components/ui/FilterDisclosure';
 import { Checkbox, Input, Select } from '../../components/ui/Input';
 import { Modal } from '../../components/ui/Modal';
 import { PageHeader } from '../../components/ui/Page';
@@ -290,6 +291,7 @@ export function AdminUsersPage() {
 
       <Card className="mb-4">
         <CardContent>
+          <FilterDisclosure>
           <form
             className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto]"
             onSubmit={(event) => {
@@ -350,6 +352,7 @@ export function AdminUsersPage() {
               )}
             </div>
           </form>
+          </FilterDisclosure>
         </CardContent>
       </Card>
 

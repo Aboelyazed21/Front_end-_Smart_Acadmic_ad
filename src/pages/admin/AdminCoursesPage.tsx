@@ -11,6 +11,7 @@ import { Alert, EmptyState, ErrorState, LoadingBlock } from '../../components/ui
 import { Badge } from '../../components/ui/Badge';
 import { Button, IconButton } from '../../components/ui/Button';
 import { Card, CardContent } from '../../components/ui/Card';
+import { FilterDisclosure } from '../../components/ui/FilterDisclosure';
 import { Checkbox, Input, Select } from '../../components/ui/Input';
 import { Modal } from '../../components/ui/Modal';
 import { PageHeader } from '../../components/ui/Page';
@@ -19,7 +20,7 @@ import { Table, TableWrap, TBody, Td, Th, THead, Tr } from '../../components/ui/
 import { useToast } from '../../components/ui/Toast';
 
 export function AdminCoursesPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const toast = useToast();
   const queryClient = useQueryClient();
   const [search, setSearch] = useState('');
@@ -162,6 +163,7 @@ export function AdminCoursesPage() {
 
       <Card className="mb-4">
         <CardContent>
+          <FilterDisclosure>
           <form
             className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5"
             onSubmit={(event) => {
@@ -226,6 +228,7 @@ export function AdminCoursesPage() {
               </Button>
             </div>
           </form>
+          </FilterDisclosure>
         </CardContent>
       </Card>
 
@@ -261,8 +264,8 @@ export function AdminCoursesPage() {
                     <Tr key={course.id}>
                       <Td className="font-mono text-xs font-semibold text-brand-700">{course.code}</Td>
                       <Td>
-                        <p className="text-sm font-semibold text-ink-900">{course.name_ar}</p>
-                        <p className="text-xs text-ink-500">{course.name_en}</p>
+                        <p className="text-sm font-semibold text-ink-900">{i18n.language.startsWith('en') ? course.name_en : course.name_ar}</p>
+                        <p className="text-xs text-ink-500">{i18n.language.startsWith('en') ? course.name_ar : course.name_en}</p>
                       </Td>
                       <Td>{formatInt(course.credits)}</Td>
                       <Td className="text-xs">{course.category}</Td>

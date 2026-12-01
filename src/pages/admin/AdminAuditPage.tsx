@@ -9,6 +9,7 @@ import { EmptyState, ErrorState, LoadingBlock } from '../../components/ui/Feedba
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card, CardContent } from '../../components/ui/Card';
+import { FilterDisclosure } from '../../components/ui/FilterDisclosure';
 import { Input } from '../../components/ui/Input';
 import { PageHeader } from '../../components/ui/Page';
 import { PaginationBar } from '../../components/ui/PaginationBar';
@@ -88,6 +89,7 @@ export function AdminAuditPage() {
 
       <Card className="mb-4">
         <CardContent>
+          <FilterDisclosure>
           <form
             className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[repeat(5,minmax(0,1fr))_auto]"
             onSubmit={(event) => {
@@ -157,6 +159,7 @@ export function AdminAuditPage() {
               </Button>
             </div>
           </form>
+          </FilterDisclosure>
         </CardContent>
       </Card>
 

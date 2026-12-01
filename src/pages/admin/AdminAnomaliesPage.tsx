@@ -34,8 +34,26 @@ const TYPES = [
   'pool_conflict',
 ];
 
+const TYPE_AR: Record<string, string> = {
+  rule_conflict: 'تعارض قواعد',
+  feasibility: 'جدوى التنفيذ',
+  typo: 'خطأ إملائي',
+  rule_overlap: 'تداخل قواعد',
+  missing_data: 'بيانات ناقصة',
+  inconsistency: 'عدم اتساق',
+  ambiguity: 'غموض',
+  wrong_code: 'رمز خاطئ',
+  wrong_prereq: 'متطلب سابق خاطئ',
+  prereq_conflict: 'تعارض متطلبات سابقة',
+  invalid_code: 'رمز غير صالح',
+  code_and_prereq_conflict: 'تعارض الرمز والمتطلب',
+  code_collision: 'تكرار رمز',
+  wrong_reference: 'مرجع خاطئ',
+  pool_conflict: 'تعارض مجموعة اختيار',
+};
+
 export function AdminAnomaliesPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [status, setStatus] = useState('');
   const [severity, setSeverity] = useState('');
   const [type, setType] = useState('');
@@ -138,7 +156,7 @@ export function AdminAnomaliesPage() {
                 setType(event.target.value);
                 setPage(1);
               }}
-              options={[{ value: '', label: t('كل الأنواع') }, ...TYPES.map((value) => ({ value, label: value }))]}
+              options={[{ value: '', label: t('كل الأنواع') }, ...TYPES.map((value) => ({ value, label: i18n.language.startsWith('ar') ? TYPE_AR[value] ?? value : value.replace(/_/g, ' ') }))]}
             />
             <Input
               label={t('كود المقرر')}

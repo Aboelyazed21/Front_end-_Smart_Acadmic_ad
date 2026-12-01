@@ -84,7 +84,7 @@ export function AdminDoctorsPage() {
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="font-semibold">{d.full_name}{d.title ? ` · ${d.title}` : ''}</p>
-                <p className="text-xs text-ink-500">{d.email} · {d.status} · {new Date(d.created_at).toLocaleDateString()}</p>
+                <p className="text-xs text-ink-500">{d.email} · {d.status === 'active' ? t('نشط') : t('غير نشط')} · {new Date(d.created_at).toLocaleDateString()}</p>
                 <p className="mt-1 text-xs text-ink-500">{t('المواد')}: {d.courses.map((c) => c.code).join('، ') || '—'}</p>
                 {allCourses.some((c) => !d.courses.some((x) => x.id === c.id)) && (
                   <div className="mt-2 flex flex-wrap items-center gap-2">
