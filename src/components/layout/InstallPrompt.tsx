@@ -18,12 +18,13 @@ export function InstallPrompt() {
     const dismissed = localStorage.getItem(DISMISS_KEY) === '1';
     const standalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone;
     if (standalone) return;
-    if (!dismissed) setShow(true);
+    // Only advertise install where it can actually work: iOS (manual steps) or a browser that fired beforeinstallprompt.
+    if (!dismissed && /iphone|ipad|ipod/i.test(navigator.userAgent)) setShow(true);
 
     const onBefore = (e: Event) => {
       e.preventDefault();
       setDeferred(e as BeforeInstallPromptEvent);
-      setShow(true);
+      if (localStorage.getItem(DISMISS_KEY) !== '1') setShow(true);
     };
     window.addEventListener('beforeinstallprompt', onBefore);
     return () => window.removeEventListener('beforeinstallprompt', onBefore);
@@ -50,7 +51,7 @@ export function InstallPrompt() {
   };
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[60] p-3 sm:inset-x-auto sm:bottom-4 sm:end-4 sm:max-w-sm" dir="auto">
+    <div className="fixed inset-x-0 bottom-0 z-[60] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:inset-x-auto sm:bottom-4 sm:end-4 sm:max-w-sm" dir="auto">
       <div className="flex items-start gap-3 rounded-2xl border border-gold-500/40 bg-surface/95 p-4 shadow-float backdrop-blur">
         <div className="mt-0.5 rounded-xl bg-brand-600/15 p-2 text-brand-700">
           <Download className="h-5 w-5" />
