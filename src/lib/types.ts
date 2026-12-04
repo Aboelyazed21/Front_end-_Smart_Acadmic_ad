@@ -504,6 +504,9 @@ export interface OfficeHourSlot {
   start_time: string;
   end_time: string;
   location: string | null;
+  mode?: 'in_person' | 'online';
+  meeting_url?: string | null;
+  taken_dates?: string[];
   active?: boolean;
   created_at?: string;
 }
@@ -522,6 +525,9 @@ export interface OfficeHourRequest {
   start_time: string;
   end_time: string;
   location: string | null;
+  mode?: 'in_person' | 'online';
+  meeting_date?: string | null;
+  meeting_url?: string | null;
 }
 
 export interface Escalation {

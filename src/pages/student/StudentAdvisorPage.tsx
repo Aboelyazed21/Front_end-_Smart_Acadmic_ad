@@ -11,7 +11,7 @@ import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/Card';
 import { Modal } from '../../components/ui/Modal';
-import { Textarea } from '../../components/ui/Input';
+import { Input, Textarea } from '../../components/ui/Input';
 import { PageHeader } from '../../components/ui/Page';
 import { Table, TableEmpty, TableWrap, TBody, Td, Th, THead, Tr } from '../../components/ui/Table';
 import { useToast } from '../../components/ui/Toast';
@@ -28,12 +28,25 @@ interface AdvisorPayload {
   officeHours: OfficeHourSlot[];
 }
 
+function nextFreeDate(slot: OfficeHourSlot): string {
+  const taken = new Set(slot.taken_dates ?? []);
+  const now = new Date();
+  for (let i = 0; i < 60; i += 1) {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+    const wd = d.getDay();
+    const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    if (wd === slot.weekday && !taken.has(iso)) return iso;
+  }
+  return '';
+}
+
 export function StudentAdvisorPage() {
   const { t } = useTranslation();
   const toast = useToast();
   const queryClient = useQueryClient();
   const [selected, setSelected] = useState<OfficeHourSlot | null>(null);
   const [reason, setReason] = useState('');
+  const [date, setDate] = useState('');
 
   const advisorQuery = useQuery({
     queryKey: ['student', 'advisor'],
@@ -48,12 +61,13 @@ export function StudentAdvisorPage() {
     mutationFn: () =>
       api('/student/office-hours/requests', {
         method: 'POST',
-        body: { slotId: selected?.id, ...(reason.trim() ? { reason: reason.trim() } : {}) },
+        body: { slotId: selected?.id, ...(date ? { date } : {}), ...(reason.trim() ? { reason: reason.trim() } : {}) },
       }),
     onSuccess: async () => {
       toast.success(t('تم إرسال طلب الساعة المكتبية'));
       setSelected(null);
       setReason('');
+      setDate('');
       await queryClient.invalidateQueries({ queryKey: ['student', 'office-hour-requests'] });
     },
     onError: (error) => toast.error(t('تعذر إرسال الطلب'), errorMessage(error)),
@@ -144,7 +158,10 @@ export function StudentAdvisorPage() {
                             <button
                               key={slot.id}
                               type="button"
-                              onClick={() => setSelected(slot)}
+                              onClick={() => {
+                                setSelected(slot);
+                                setDate(nextFreeDate(slot));
+                              }}
                               className="rounded-xl border border-ink-200 bg-surface px-3 py-2 text-start transition hover:border-brand-400 hover:bg-brand-50/40"
                             >
                               <span className="flex items-center gap-1.5 text-sm font-semibold text-ink-900">
@@ -152,7 +169,7 @@ export function StudentAdvisorPage() {
                                 {formatTime(slot.start_time)} — {formatTime(slot.end_time)}
                               </span>
                               <span className="mt-0.5 block text-[11px] text-ink-500">
-                                {slot.location ?? t('المكتب')}
+                                {slot.mode === 'online' ? t('عبر الإنترنت') : (slot.location ?? t('المكتب'))}
                               </span>
                             </button>
                           ))}
@@ -198,9 +215,27 @@ export function StudentAdvisorPage() {
                           return (
                             <Tr key={item.id}>
                               <Td className="text-xs">
-                                {t(WEEKDAYS[item.weekday])} · {formatTime(item.start_time)} — {formatTime(item.end_time)}
+                                {item.meeting_date ? `${item.meeting_date} · ` : `${t(WEEKDAYS[item.weekday])} · `}
+                                {formatTime(item.start_time)} — {formatTime(item.end_time)}
                               </Td>
-                              <Td className="text-xs">{item.location ?? '—'}</Td>
+                              <Td className="text-xs">
+                                {item.mode === 'online' ? (
+                                  item.meeting_url ? (
+                                    <a
+                                      href={item.meeting_url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="font-semibold text-brand-700 underline"
+                                    >
+                                      {t('انضم للاجتماع')}
+                                    </a>
+                                  ) : (
+                                    t('عبر الإنترنت (الرابط بعد الموافقة)')
+                                  )
+                                ) : (
+                                  (item.location ?? '—')
+                                )}
+                              </Td>
                               <Td className="max-w-xs text-xs text-ink-600">{item.reason ?? '—'}</Td>
                               <Td>
                                 <Badge tone={(status?.tone as never) ?? 'neutral'}>
@@ -261,6 +296,16 @@ export function StudentAdvisorPage() {
       >
         <div className="space-y-3">
           {request.isError && <Alert tone="danger">{errorMessage(request.error)}</Alert>}
+          <Input
+            label={t('تاريخ الموعد')}
+            type="date"
+            value={date}
+            onChange={(event) => setDate(event.target.value)}
+            required
+          />
+          {selected?.taken_dates?.includes(date) && (
+            <Alert tone="warning">{t('هذا التاريخ محجوز لطالب آخر، اختر تاريخًا آخر.')}</Alert>
+          )}
           <Textarea
             label={t('سبب الزيارة (اختياري)')}
             value={reason}

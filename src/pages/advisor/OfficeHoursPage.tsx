@@ -25,6 +25,8 @@ export function AdvisorOfficeHoursPage() {
   const [startTime, setStartTime] = useState('09:00');
   const [endTime, setEndTime] = useState('10:00');
   const [location, setLocation] = useState('');
+  const [mode, setMode] = useState<'in_person' | 'online'>('in_person');
+  const [meetingUrl, setMeetingUrl] = useState('');
 
   const slots = useQuery({
     queryKey: ['advisor', 'office-hours'],
@@ -48,6 +50,8 @@ export function AdvisorOfficeHoursPage() {
           weekday: Number(weekday),
           startTime,
           endTime,
+          mode,
+          ...(mode === 'online' ? { meetingUrl: meetingUrl.trim() } : {}),
           ...(location.trim() ? { location: location.trim() } : {}),
         },
       }),
@@ -55,6 +59,7 @@ export function AdvisorOfficeHoursPage() {
       toast.success(t('تمت إضافة الساعة المكتبية'));
       setOpen(false);
       setLocation('');
+      setMeetingUrl('');
       await invalidate();
     },
     onError: (error) => toast.error(t('تعذر إضافة الموعد'), errorMessage(error)),
@@ -148,7 +153,9 @@ export function AdvisorOfficeHoursPage() {
                       <p className="text-sm font-semibold text-ink-900">
                         {t(WEEKDAYS[slot.weekday])} · {formatTime(slot.start_time)} — {formatTime(slot.end_time)}
                       </p>
-                      <p className="text-xs text-ink-500">{slot.location ?? t('المكتب')}</p>
+                      <p className="text-xs text-ink-500">
+                        {slot.mode === 'online' ? t('عبر الإنترنت') : (slot.location ?? t('المكتب'))}
+                      </p>
                     </div>
                     <div className="flex items-center gap-1">
                       <Badge tone={slot.active === false ? 'neutral' : 'success'}>
@@ -206,7 +213,8 @@ export function AdvisorOfficeHoursPage() {
                               <p className="font-mono text-xs text-ink-500">{request.student_code}</p>
                             </Td>
                             <Td className="text-xs">
-                              {t(WEEKDAYS[request.weekday])} · {formatTime(request.start_time)}
+                              {request.meeting_date ? `${request.meeting_date} · ` : `${t(WEEKDAYS[request.weekday])} · `}
+                              {formatTime(request.start_time)}{request.mode === 'online' ? ` · ${t('عبر الإنترنت')}` : ''}
                             </Td>
                             <Td className="max-w-[12rem] text-xs text-ink-600">{request.reason ?? '—'}</Td>
                             <Td>
@@ -258,7 +266,7 @@ export function AdvisorOfficeHoursPage() {
             <Button
               onClick={() => create.mutate()}
               loading={create.isPending}
-              disabled={startTime >= endTime}
+              disabled={startTime >= endTime || (mode === 'online' && !meetingUrl.trim())}
               icon={<Plus className="h-4 w-4" />}
             >
               {t('إضافة الموعد')}
@@ -291,6 +299,26 @@ export function AdvisorOfficeHoursPage() {
               error={startTime >= endTime ? t('وقت البداية يجب أن يسبق النهاية') : undefined}
             />
           </div>
+          <Select
+            label={t('نوع الموعد')}
+            value={mode}
+            onChange={(event) => setMode(event.target.value as 'in_person' | 'online')}
+            options={[
+              { value: 'in_person', label: t('حضوري') },
+              { value: 'online', label: t('عبر الإنترنت') },
+            ]}
+          />
+          {mode === 'online' && (
+            <Input
+              label={t('رابط الاجتماع')}
+              type="url"
+              dir="ltr"
+              value={meetingUrl}
+              onChange={(event) => setMeetingUrl(event.target.value)}
+              placeholder="https://meet.google.com/..."
+              hint={t('روابط Zoom أو Google Meet أو Teams فقط (https).')}
+            />
+          )}
           <Input
             label={t('المكان (اختياري)')}
             value={location}
