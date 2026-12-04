@@ -53,7 +53,7 @@ export function ForgotPasswordPage() {
             dir="ltr"
             required
             autoComplete="email"
-            placeholder="name@aidm.bua.edu.eg"
+            placeholder="name@bua.edu.eg"
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             leading={<Mail className="h-4 w-4" />}

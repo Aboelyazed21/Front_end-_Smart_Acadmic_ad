@@ -177,13 +177,13 @@ networks:
 
 ## الحسابات التجريبية
 
-تُنشأ محليًا بكلمة المرور **`ChangeMe!2026`** (وتُمنع في الإنتاج):
+تُنشأ حسابات تجريبية (كلمة المرور يحددها صاحب المشروع):
 
 | البريد | الدور |
 | --- | --- |
 | `admin@bua.edu.eg` | إدارة |
-| `advisor1@aidm.bua.edu.eg`، `advisor2@aidm.bua.edu.eg` | مستشار أكاديمي |
-| `student1@aidm.bua.edu.eg` … `student6@aidm.bua.edu.eg` | طالب |
+| `advisor1@bua.edu.eg`، `advisor2@bua.edu.eg` | مستشار أكاديمي |
+| `student1@bua.edu.eg` … `student6@bua.edu.eg` | طالب |
 
 الطلاب يغطّون حالات مختلفة: متطلب سابق راسب، إنذار أكاديمي، وقريب من التخرج.
 
