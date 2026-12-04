@@ -425,5 +425,13 @@
   "لم تُرسل إعلانات بعد": "No announcements sent yet",
   "مثال: يبدأ التسجيل في الفصل القادم يوم الأحد…": "Example: next-term registration opens on Sunday…",
   "إنشاء": "Create",
-  "الفلاتر": "Filters"
+  "الفلاتر": "Filters",
+  "يمكن للمرشد الدخول الآن بكلمة المرور التي حددتها.": "The advisor can now sign in with the password you set.",
+  "أدخل بريد المرشد الأكاديمي وكلمة مرور لإنشاء حساب مرشد عادي.": "Enter the advisor's email and a password to create a regular advisor account.",
+  "كلمة المرور": "Password",
+  "12 حرفًا على الأقل بحروف كبيرة وصغيرة ورقم ورمز. يستطيع المرشد الدخول بها مباشرة، ويمكنك إعادة تعيينها لاحقًا. إن تركتها فارغة تُرسل كلمة مؤقتة بالبريد.": "At least 12 characters with upper, lower, a digit and a symbol. The advisor can sign in with it directly and you can reset it later. If blank, a temporary password is emailed.",
+  "تم تعيين كلمة المرور التي كتبتها.": "The password you typed was set.",
+  "كلمة مرور جديدة (اختياري)": "New password (optional)",
+  "إن كتبتها يدخل المستخدم بها مباشرة. إن تركتها فارغة تُرسل كلمة مؤقتة بالبريد.": "If typed, the user signs in with it directly. If blank, a temporary password is emailed.",
+  "إن تركتها فارغة تُرسل كلمة مؤقتة بالبريد (يلزم ضبط SMTP).": "If blank, a temporary password is emailed (SMTP required)."
 }

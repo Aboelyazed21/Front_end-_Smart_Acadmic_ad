@@ -28,6 +28,7 @@ export function AdminAdvisorsPage() {
   const [newName, setNewName] = useState('');
   const [newDepartmentId, setNewDepartmentId] = useState('');
   const [newOffice, setNewOffice] = useState('');
+  const [newPassword, setNewPassword] = useState('');
 
   const query = useQuery({
     queryKey: ['admin', 'advisors'],
@@ -65,12 +66,15 @@ export function AdminAdvisorsPage() {
           ...(newName.trim() ? { fullName: newName.trim() } : {}),
           ...(newDepartmentId ? { departmentId: newDepartmentId } : {}),
           ...(newOffice.trim() ? { officeLocation: newOffice.trim() } : {}),
+          ...(newPassword ? { password: newPassword } : {}),
         },
       }),
     onSuccess: async () => {
       toast.success(
         t('تم إنشاء حساب مرشد أكاديمي'),
-        t('تم إرسال كلمة المرور المؤقتة إلى بريد المرشد. سيُطلب منه تغييرها عند أول دخول.'),
+        newPassword
+          ? t('يمكن للمرشد الدخول الآن بكلمة المرور التي حددتها.')
+          : t('تم إرسال كلمة المرور المؤقتة إلى بريد المرشد. سيُطلب منه تغييرها عند أول دخول.'),
       );
       resetAddForm();
       await queryClient.invalidateQueries({ queryKey: ['admin', 'advisors'] });
@@ -84,6 +88,7 @@ export function AdminAdvisorsPage() {
     setNewName('');
     setNewDepartmentId('');
     setNewOffice('');
+    setNewPassword('');
   }
 
   const rows = query.data?.data ?? [];
@@ -250,7 +255,7 @@ export function AdminAdvisorsPage() {
         open={adding}
         onClose={resetAddForm}
         title={t('إضافة مرشد بالبريد')}
-        description={t('أدخل بريد المرشد الأكاديمي لإنشاء حساب مرشد عادي وإرسال كلمة المرور المؤقتة إليه.')}
+        description={t('أدخل بريد المرشد الأكاديمي وكلمة مرور لإنشاء حساب مرشد عادي.')}
         footer={
           <>
             <Button variant="ghost" onClick={resetAddForm}>
@@ -299,9 +304,15 @@ export function AdminAdvisorsPage() {
             maxLength={200}
             placeholder={t('مبنى الكلية — 204')}
           />
-          <Alert tone="info">
-            {t('ستُرسل كلمة المرور المؤقتة إلى البريد، ويُطلب من المرشد تغييرها عند أول دخول.')}
-          </Alert>
+          <Input
+            label={t('كلمة المرور')}
+            type="text"
+            dir="ltr"
+            autoComplete="new-password"
+            value={newPassword}
+            onChange={(event) => setNewPassword(event.target.value)}
+            hint={t('12 حرفًا على الأقل بحروف كبيرة وصغيرة ورقم ورمز. يستطيع المرشد الدخول بها مباشرة، ويمكنك إعادة تعيينها لاحقًا. إن تركتها فارغة تُرسل كلمة مؤقتة بالبريد.')}
+          />
         </div>
       </Modal>
     </div>

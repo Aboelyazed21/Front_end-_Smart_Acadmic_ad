@@ -130,6 +130,7 @@ export function AdminUsersPage() {
   const [editName, setEditName] = useState('');
   const [editPhone, setEditPhone] = useState('');
   const [editStatus, setEditStatus] = useState('active');
+  const [resetPw, setResetPw] = useState('');
   const [confirm, setConfirm] = useState<{ kind: 'reset' | 'disable'; user: User } | null>(null);
 
   const users = useQuery({
@@ -218,9 +219,17 @@ export function AdminUsersPage() {
   });
 
   const resetPassword = useMutation({
-    mutationFn: (id: string) => api(`/admin/users/${id}/reset-password`, { method: 'POST' }),
+    mutationFn: (id: string) =>
+      api(`/admin/users/${id}/reset-password`, {
+        method: 'POST',
+        ...(resetPw ? { body: { password: resetPw } } : {}),
+      }),
     onSuccess: async () => {
-      toast.success(t('تمت إعادة تعيين كلمة المرور'), t('أُرسلت كلمة مرور مؤقتة للبريد.'));
+      toast.success(
+        t('تمت إعادة تعيين كلمة المرور'),
+        resetPw ? t('تم تعيين كلمة المرور التي كتبتها.') : t('أُرسلت كلمة مرور مؤقتة للبريد.'),
+      );
+      setResetPw('');
       setConfirm(null);
       await invalidate();
     },
@@ -518,7 +527,11 @@ export function AdminUsersPage() {
         size="sm"
         footer={
           <>
-            <Button variant="ghost" onClick={() => setConfirm(null)}>
+            <Button variant="ghost" onClick={() => {
+                setConfirm(null);
+                setResetPw('');
+              }}
+            >
               {t('إلغاء')}
             </Button>
             {confirm?.kind === 'reset' ? (
@@ -575,6 +588,17 @@ export function AdminUsersPage() {
                     'سيفقد المستخدم القدرة على تسجيل الدخول فورًا. لا يُحذف الحساب، ويمكن إعادة تفعيله من «تعديل». تُسجّل العملية في سجل التدقيق.',
                   )}
             </p>
+            {confirm.kind === 'reset' && (
+              <Input
+                label={t('كلمة مرور جديدة (اختياري)')}
+                type="text"
+                dir="ltr"
+                autoComplete="new-password"
+                value={resetPw}
+                onChange={(event) => setResetPw(event.target.value)}
+                hint={t('إن كتبتها يدخل المستخدم بها مباشرة. إن تركتها فارغة تُرسل كلمة مؤقتة بالبريد.')}
+              />
+            )}
             <p className="rounded-xl bg-ink-50 px-3 py-2 text-xs leading-5 text-ink-500">
               {confirm.kind === 'reset'
                 ? t('يُطلب من المستخدم تغيير كلمة المرور عند أول تسجيل دخول.')
@@ -647,7 +671,7 @@ export function AdminUsersPage() {
               autoComplete="new-password"
               value={form.password}
               onChange={(event) => setForm({ ...form, password: event.target.value })}
-              hint={t('إن تركتها فارغة يُرسل النظام كلمة مؤقتة بالبريد.')}
+              hint={t('إن تركتها فارغة تُرسل كلمة مؤقتة بالبريد (يلزم ضبط SMTP).')}
             />
             <div className="flex items-end">
               <Checkbox
