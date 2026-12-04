@@ -89,7 +89,7 @@
   "الحد الأدنى": "Minimum",
   "الحد الأدنى للساعات المجتازة": "Minimum completed hours",
   "الحد الأقصى": "Maximum",
-  "الحسابات المستوردة تُنشأ بكلمة مرور غير معلنة ويجب على الطالب استخدام «نسيت كلمة المرور» قبل الدخول.": "Imported accounts are created with an undisclosed password; students must use “Forgot password” before signing in.",
+  "عمود password اختياري (12 حرفًا على الأقل بحروف كبيرة وصغيرة ورقم ورمز). الطالب يدخل به مباشرة، وإذا تُرك فارغًا يستخدم «نسيت كلمة المرور». يمكن للأدمن إعادة تعيينه لاحقًا. لا تحتفظ بملف CSV بعد الرفع.": "The password column is optional (at least 12 characters with upper, lower, a digit and a symbol). Students sign in with it directly; if blank they use “Forgot password”. The admin can reset it later. Do not keep the CSV after uploading.",
   "الحل أو الإغلاق يتطلب 3 أحرف على الأقل": "Resolving or closing requires at least 3 characters",
   "الحل يُسجّل في سجل التدقيق ويحتفظ بالقيمة العاملة الأصلية والمصادر. لا يمكن التراجع دون إعادة فتح موثّقة.": "The resolution is recorded in the audit log and preserves the original working value and sources. It cannot be undone without a documented reopening.",
   "الحل:": "Resolution:",

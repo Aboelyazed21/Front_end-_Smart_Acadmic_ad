@@ -89,7 +89,7 @@ export function AdminImportsPage() {
                 email, full_name, student_code, program, level, cgpa, passed_credits
               </code>
               {t('. اختياري:')}{' '}
-              <code className="rounded bg-ink-50 px-1 font-mono" dir="ltr">transfer_credits, advisor_email</code>.
+              <code className="rounded bg-ink-50 px-1 font-mono" dir="ltr">password, transfer_credits, advisor_email</code>.
             </p>
             <input
               ref={studentsInput}
@@ -109,7 +109,7 @@ export function AdminImportsPage() {
             </Button>
             <Alert tone="warning">
               {t(
-                'الحسابات المستوردة تُنشأ بكلمة مرور غير معلنة ويجب على الطالب استخدام «نسيت كلمة المرور» قبل الدخول.',
+                'عمود password اختياري (12 حرفًا على الأقل بحروف كبيرة وصغيرة ورقم ورمز). الطالب يدخل به مباشرة، وإذا تُرك فارغًا يستخدم «نسيت كلمة المرور». يمكن للأدمن إعادة تعيينه لاحقًا. لا تحتفظ بملف CSV بعد الرفع.',
               )}
             </Alert>
           </CardContent>
