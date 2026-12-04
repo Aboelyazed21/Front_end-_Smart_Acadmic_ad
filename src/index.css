@@ -419,3 +419,28 @@
 @media (prefers-reduced-motion: reduce) {
   .aidm-wave, .aidm-ring { animation: none !important; }
 }
+
+/* Soft muted-gold gradient edge for stat cards and the pagination bar. */
+@layer components {
+  .gold-edge {
+    position: relative;
+    border-color: transparent;
+  }
+  .gold-edge::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      rgb(var(--gold-300) / 0.55),
+      rgb(var(--gold-600) / 0.12) 55%,
+      rgb(var(--gold-300) / 0.4)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+  }
+}

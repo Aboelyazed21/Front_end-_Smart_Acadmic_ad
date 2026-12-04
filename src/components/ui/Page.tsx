@@ -65,7 +65,7 @@ export function StatCard({
   void icon;
   const valueTone = tone === 'danger' ? 'text-danger' : 'text-ink-950';
   return (
-    <Card className="p-5">
+    <Card className="gold-edge p-5">
       <p className="text-sm text-ink-500">{label}</p>
       <p
         className={cn(
