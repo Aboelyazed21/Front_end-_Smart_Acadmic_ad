@@ -1,14 +1,14 @@
 import { useTranslation } from 'react-i18next';
 import { cn } from '../../lib/format';
 import buaGlobe from '../../assets/bua-globe.png';
-import buaWordmark from '../../assets/bua-wordmark.png';
 import buaGlobeWhite from '../../assets/bua-globe-white.png';
 import buaWordmarkWhite from '../../assets/bua-wordmark-white.png';
+import buaWordmarkNavy from '../../assets/bua-wordmark-navy.png';
 
 type LogoVariant = 'navy' | 'white';
 
 const ART: Record<LogoVariant, { globe: string; wordmark: string }> = {
-  navy: { globe: buaGlobe, wordmark: buaWordmark },
+  navy: { globe: buaGlobe, wordmark: buaWordmarkNavy },
   white: { globe: buaGlobeWhite, wordmark: buaWordmarkWhite },
 };
 
