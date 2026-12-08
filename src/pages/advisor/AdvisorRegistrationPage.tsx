@@ -24,7 +24,7 @@ export function AdvisorRegistrationPage() {
   const studentsQuery = useQuery({
     queryKey: ['advisor', 'students-lookup'],
     queryFn: () =>
-      api<{ data: StudentLite[] }>(`/advisor/students${qs({ page: 1, limit: 200 })}`).then((r) => r.data),
+      api<{ data: StudentLite[] }>(`/advisor/students${qs({ page: 1, limit: 100 })}`).then((r) => r.data),
   });
   const coursesQuery = useQuery({
     queryKey: ['registration', 'catalog'],
