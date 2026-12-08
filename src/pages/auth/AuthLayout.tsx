@@ -138,7 +138,7 @@ export function AuthLayout({
 
         <div id="contact" className="relative mt-auto scroll-mt-24 pt-6">
           <svg
-            className="block h-9 w-full text-brand-900 dark:text-ink-950"
+            className="block h-9 w-full text-[#0e3873] dark:text-[#0a1b33]"
             viewBox="0 0 1440 60"
             preserveAspectRatio="none"
             aria-hidden
@@ -148,7 +148,7 @@ export function AuthLayout({
               d="M0,34 C180,4 360,58 540,42 C720,26 900,54 1080,40 C1260,26 1350,34 1440,18 L1440,60 L0,60 Z"
             />
           </svg>
-          <div className="bg-brand-900 px-5 pb-6 pt-2 text-white dark:bg-ink-950 sm:px-10">
+          <div className="bg-[#0e3873] px-5 pb-6 pt-2 text-white dark:bg-[#0a1b33] sm:px-10">
             <div className="mx-auto flex max-w-[1440px] items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20">
                 <ShieldCheck className="h-6 w-6" />
