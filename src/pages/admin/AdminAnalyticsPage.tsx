@@ -30,7 +30,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/Ca
 import { PageHeader, ProgressBar, StatCard } from '../../components/ui/Page';
 import { Table, TableWrap, TBody, Td, Th, THead, Tr } from '../../components/ui/Table';
 
-const COLORS = ['#152844', '#c9a24b', '#5b7a9d', '#b0443a', '#8a8f7a', '#9a948a', '#3f7a5c', '#b07a2a'];
+const COLORS = ['rgb(var(--brand-900))', 'rgb(var(--gold-400))', 'rgb(var(--brand-500))', 'rgb(var(--danger))', 'rgb(var(--ink-400))', 'rgb(var(--ink-500))', 'rgb(var(--success))', 'rgb(var(--gold-600))'];
 
 function num(value: string | number | null | undefined): number {
   return Number(value ?? 0);
@@ -223,7 +223,7 @@ export function AdminAnalyticsPage() {
                 <div className="mb-4 h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={bottleneckRows} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#e5e2da" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--ink-200))" />
                       <XAxis dataKey="code" tick={{ fontSize: 10 }} interval={0} angle={-35} textAnchor="end" height={60} />
                       <YAxis tick={{ fontSize: 11 }} />
                       <Tooltip
@@ -232,8 +232,8 @@ export function AdminAnalyticsPage() {
                           key === 'failure_count' ? t('رسوب') : t('محاولات'),
                         ]}
                       />
-                      <Bar dataKey="failure_count" name={t('رسوب')} fill="#b0443a" radius={[4, 4, 0, 0]} />
-                      <Bar dataKey="attempts" name={t('محاولات')} fill="#cfcbc0" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="failure_count" name={t('رسوب')} fill="rgb(var(--danger))" radius={[4, 4, 0, 0]} />
+                      <Bar dataKey="attempts" name={t('محاولات')} fill="rgb(var(--ink-300))" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -288,13 +288,13 @@ export function AdminAnalyticsPage() {
               <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={enrollmentByProgram} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e2da" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--ink-200))" />
                     <XAxis dataKey="name" tick={{ fontSize: 10 }} />
                     <YAxis tick={{ fontSize: 11 }} />
                     <Tooltip formatter={(value) => formatInt(Number(value))} />
                     <Legend />
-                    <Bar dataKey="students" name={t('طلاب')} fill="#152844" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="failures" name={t('رسوب')} fill="#b0443a" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="students" name={t('طلاب')} fill="rgb(var(--brand-900))" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="failures" name={t('رسوب')} fill="rgb(var(--danger))" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -313,11 +313,11 @@ export function AdminAnalyticsPage() {
               <div className="h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={escalationByType} layout="vertical" margin={{ top: 8, right: 16, left: 8, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#e5e2da" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--ink-200))" />
                     <XAxis type="number" tick={{ fontSize: 11 }} />
                     <YAxis type="category" dataKey="name" tick={{ fontSize: 10 }} width={90} />
                     <Tooltip formatter={(value) => formatInt(Number(value))} />
-                    <Bar dataKey="value" name={t('حالات')} fill="#c9a24b" radius={[0, 4, 4, 0]} />
+                    <Bar dataKey="value" name={t('حالات')} fill="rgb(var(--gold-400))" radius={[0, 4, 4, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

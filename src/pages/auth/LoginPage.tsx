@@ -45,7 +45,7 @@ export function LoginPage() {
         <Input
           label={
             <span className="inline-flex items-center gap-2">
-              <Mail className="h-4 w-4 text-[#52739a]" />
+              <Mail className="h-4 w-4 text-ink-500" />
               {t('البريد الإلكتروني')}
             </span>
           }
@@ -65,7 +65,7 @@ export function LoginPage() {
           <div className="flex items-end justify-between gap-2">
             <label htmlFor="login-password" className="text-sm font-semibold text-ink-800">
               <span className="inline-flex items-center gap-2">
-                <KeyRound className="h-4 w-4 text-[#52739a]" />
+                <KeyRound className="h-4 w-4 text-ink-500" />
                 {t('كلمة المرور')}
               </span>
             </label>
@@ -102,7 +102,7 @@ export function LoginPage() {
         <Button
           type="submit"
           size="lg"
-          className="h-11 w-full bg-gradient-to-r from-[#2470c8] to-[#1958ac] text-white shadow-lg shadow-[#0b2e5c]/20 hover:from-[#1f64b5] hover:to-[#144a92]"
+          className="h-11 w-full bg-gradient-to-r from-brand-600 to-brand-700 text-white shadow-lg shadow-brand-900/20 hover:from-brand-700 hover:to-brand-800"
           loading={mutation.isPending}
           icon={<LogIn className="h-4 w-4" />}
         >

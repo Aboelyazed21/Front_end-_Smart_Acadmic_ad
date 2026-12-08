@@ -41,7 +41,7 @@ export function AuthLayout({
           <div
             role="group"
             aria-label={t('مظهر الواجهة')}
-            className="inline-flex items-center gap-1 rounded-full bg-[#1d5fb4] p-1 shadow-sm ring-1 ring-white/20 dark:bg-brand-500/15 dark:ring-brand-400/30"
+            className="inline-flex items-center gap-1 rounded-full bg-brand-600 p-1 shadow-sm ring-1 ring-white/20 dark:bg-brand-500/15 dark:ring-brand-400/30"
           >
             {(
               [
@@ -90,10 +90,10 @@ export function AuthLayout({
                 <GraduationCap className="h-4 w-4" />
                 {t('كلية تكنولوجيا المعلومات وعلوم البيانات')}
               </span>
-              <h1 className="mt-5 max-w-[38rem] text-balance font-display text-[1.75rem] font-black leading-[1.2] tracking-tight text-[#0b2e5c] dark:text-white sm:text-[2.15rem] xl:text-[2.35rem]">
+              <h1 className="mt-5 max-w-[38rem] text-balance font-display text-[1.75rem] font-black leading-[1.2] tracking-tight text-ink-900 dark:text-white sm:text-[2.15rem] xl:text-[2.35rem]">
                 {t('قرارات أكاديمية واضحة،')} {t('لكل طالب وفي كل فصل.')}
               </h1>
-              <p className="mt-4 max-w-lg text-pretty text-sm leading-7 text-[#294a70] dark:text-ink-600 sm:text-[15px]">
+              <p className="mt-4 max-w-lg text-pretty text-sm leading-7 text-ink-600 dark:text-ink-600 sm:text-[15px]">
                 {t(
                   'المرشد الأكاديمي الذكي يقرأ لائحة الكلية، ويتحقق من كل متطلب، ويشرح كل قرار بالمادة والصفحة — دون أن يسجّل أي مقرر نيابة عن الطالب.',
                 )}
@@ -104,11 +104,11 @@ export function AuthLayout({
                     key={featureTitle}
                     className="rounded-2xl border border-white/70 bg-white/85 px-3 py-4 text-center shadow-[0_10px_30px_-18px_rgba(0,58,117,0.45)] backdrop-blur dark:border-white/10 dark:bg-white/5"
                   >
-                    <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#eaf1fe] text-brand-700 dark:bg-brand-500/15 dark:text-brand-700">
+                    <span className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-700">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <p className="mt-2 text-sm font-bold text-[#0b2e5c] dark:text-white">{t(featureTitle)}</p>
-                    <p className="mt-0.5 text-[11px] leading-5 text-[#52739a] dark:text-ink-500">{t(text)}</p>
+                    <p className="mt-2 text-sm font-bold text-ink-900 dark:text-white">{t(featureTitle)}</p>
+                    <p className="mt-0.5 text-[11px] leading-5 text-ink-500 dark:text-ink-500">{t(text)}</p>
                   </div>
                 ))}
               </div>
@@ -116,17 +116,17 @@ export function AuthLayout({
 
             <section className="relative order-1 mx-auto mt-10 w-full max-w-[460px] lg:order-2 lg:mt-0">
               <div className="relative">
-                <div className="absolute left-1/2 top-0 z-10 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-[#2f7ad0] to-[#124a8f] text-white shadow-lg shadow-[#0b2e5c]/30 ring-4 ring-[#f7faff] dark:ring-[#141b26]">
+                <div className="absolute left-1/2 top-0 z-10 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-900/30 ring-4 ring-white dark:ring-ink-950">
                   <GraduationCap className="h-7 w-7" />
                 </div>
                 <div className="glass-strong rounded-[26px] border-white/60 px-5 pb-5 pt-12 shadow-[0_30px_80px_-30px_rgba(0,58,117,0.55)] dark:border-white/10 sm:px-7 sm:pb-6">
-                  <h2 className="text-center font-display text-[26px] font-extrabold text-[#0b2e5c] dark:text-white">{title}</h2>
-                  <p className="mx-auto mt-2 max-w-sm text-center text-[13px] leading-6 text-[#52739a] dark:text-ink-500">
+                  <h2 className="text-center font-display text-[26px] font-extrabold text-ink-900 dark:text-white">{title}</h2>
+                  <p className="mx-auto mt-2 max-w-sm text-center text-[13px] leading-6 text-ink-500 dark:text-ink-500">
                     {subtitle}
                   </p>
                   <div className="mt-5">{children}</div>
-                  {footer && <div className="mt-4 text-center text-[13px] text-[#52739a] dark:text-ink-500">{footer}</div>}
-                  <div className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-[#dbe8fb] bg-[#edf4fe] px-3 py-2.5 text-center text-[11px] font-medium text-[#52739a] dark:border-white/10 dark:bg-white/5 dark:text-ink-500">
+                  {footer && <div className="mt-4 text-center text-[13px] text-ink-500 dark:text-ink-500">{footer}</div>}
+                  <div className="mt-5 flex items-center justify-center gap-2 rounded-xl border border-brand-100 bg-brand-50 px-3 py-2.5 text-center text-[11px] font-medium text-ink-500 dark:border-white/10 dark:bg-white/5 dark:text-ink-500">
                     <ShieldCheck className="h-4 w-4 shrink-0 text-brand-700 dark:text-brand-700" />
                     {t('الوصول محمي · الجلسات تُجدَّد تلقائيًا')}
                   </div>
@@ -138,7 +138,7 @@ export function AuthLayout({
 
         <div id="contact" className="relative mt-auto scroll-mt-24 pt-6">
           <svg
-            className="block h-9 w-full text-[#0e3873] dark:text-[#0a1b33]"
+            className="block h-9 w-full text-brand-900 dark:text-ink-950"
             viewBox="0 0 1440 60"
             preserveAspectRatio="none"
             aria-hidden
@@ -148,7 +148,7 @@ export function AuthLayout({
               d="M0,34 C180,4 360,58 540,42 C720,26 900,54 1080,40 C1260,26 1350,34 1440,18 L1440,60 L0,60 Z"
             />
           </svg>
-          <div className="bg-[#0e3873] px-5 pb-6 pt-2 text-white dark:bg-[#0a1b33] sm:px-10">
+          <div className="bg-brand-900 px-5 pb-6 pt-2 text-white dark:bg-ink-950 sm:px-10">
             <div className="mx-auto flex max-w-[1440px] items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20">
                 <ShieldCheck className="h-6 w-6" />

@@ -116,13 +116,13 @@ export function FloatingAssistant() {
           className="aidm-pop flex h-[min(36rem,calc(100vh-8.5rem))] w-[min(24rem,calc(100vw-2.5rem))] flex-col overflow-hidden rounded-2xl border border-ink-200 bg-surface shadow-float"
         >
           {/* Header */}
-          <header className="flex items-center gap-2.5 bg-gradient-to-r from-[#0a2545] via-[#123a63] to-[#0d2f52] px-4 py-3 text-white">
+          <header className="flex items-center gap-2.5 bg-gradient-to-r from-brand-900 via-brand-800 to-brand-900 px-4 py-3 text-white">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/10">
               <RobotMark className="h-7 w-7" gradientId="aidm-robot-header" />
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-bold">{t('مساعد اللائحة')}</p>
-              <p className="truncate text-[11px] text-[#a8c6e8]/80">
+              <p className="truncate text-[11px] text-brand-200/80">
                 {t('مستخرج من BUA-AIDM.pdf · لا يخترع إجابات')}
               </p>
             </div>
@@ -132,7 +132,7 @@ export function FloatingAssistant() {
               disabled={chat.createSession.isPending}
               aria-label={t('محادثة جديدة')}
               title={t('محادثة جديدة')}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#dbe9f9] transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:opacity-50"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-brand-100 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 disabled:opacity-50"
             >
               <MessageSquarePlus className="h-4 w-4" />
             </button>
@@ -141,7 +141,7 @@ export function FloatingAssistant() {
               onClick={() => setOpen(false)}
               aria-label={t('إغلاق المساعد')}
               title={t('إغلاق المساعد')}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-[#dbe9f9] transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-brand-100 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
             >
               <X className="h-5 w-5" />
             </button>
@@ -255,11 +255,11 @@ export function FloatingAssistant() {
         )}
         <span
           aria-hidden
-          className="aidm-ring pointer-events-none absolute inset-0 rounded-full border-2 border-[#79ade8]/70"
+          className="aidm-ring pointer-events-none absolute inset-0 rounded-full border-2 border-brand-400/70"
         />
         <span
           aria-hidden
-          className="aidm-ring pointer-events-none absolute inset-0 rounded-full border-2 border-[#79ade8]/50"
+          className="aidm-ring pointer-events-none absolute inset-0 rounded-full border-2 border-brand-400/50"
           style={{ animationDelay: '1.3s' }}
         />
         <button
@@ -270,7 +270,7 @@ export function FloatingAssistant() {
           aria-controls="aidm-assistant-panel"
           aria-label={open ? t('إغلاق المساعد') : t('فتح المساعد الذكي')}
           title={open ? t('إغلاق المساعد') : t('فتح المساعد الذكي')}
-          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#a3c7ef] via-[#5899e2] to-[#2c4d71] text-white shadow-lg shadow-brand-600/30 ring-1 ring-white/40 transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-400/40 active:scale-95 motion-reduce:hover:scale-100 motion-reduce:transition-none"
+          className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-brand-300 via-brand-500 to-brand-800 text-white shadow-lg shadow-brand-600/30 ring-1 ring-white/40 transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-400/40 active:scale-95 motion-reduce:hover:scale-100 motion-reduce:transition-none"
         >
           <RobotMark className="h-9 w-9 drop-shadow-sm" />
         </button>
