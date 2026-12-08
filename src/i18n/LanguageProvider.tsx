@@ -2,6 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import i18n, { DIR, readStoredLang, type Lang } from './index';
 
 const TITLE_KEY = 'Smart Academic Advisor | Badr University in Assiut';
+const DESCRIPTION_KEY =
+  'Regulation-based study plans, eligibility checks and GPA planning for students and advisors at Badr University in Assiut, Faculty of IT and Data Science.';
 
 interface LanguageContextValue {
   lang: Lang;
@@ -23,6 +25,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     root.setAttribute('lang', lang);
     root.setAttribute('dir', DIR[lang]);
     document.title = i18n.t(TITLE_KEY);
+    const description = i18n.t(DESCRIPTION_KEY);
+    for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+      document.querySelector(selector)?.setAttribute('content', description);
+    }
     try {
       localStorage.setItem('locale', lang);
     } catch {
