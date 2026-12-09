@@ -4,12 +4,48 @@ import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { AlertCircle, Eye, EyeOff, KeyRound, LogIn, Mail } from 'lucide-react';
 import { useAuth } from '../../auth/AuthProvider';
-import { errorMessage } from '../../lib/api';
+import { ApiError } from '../../lib/api';
 import { HOME_BY_ROLE } from '../../lib/constants';
 import { Alert } from '../../components/ui/Feedback';
 import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { AuthLayout } from './AuthLayout';
+
+function waitText(seconds: number): string {
+  const minutes = Math.max(1, Math.ceil(seconds / 60));
+  if (minutes === 1) return 'دقيقة واحدة';
+  if (minutes === 2) return 'دقيقتين';
+  if (minutes <= 10) return `${minutes} دقائق`;
+  return `${minutes} دقيقة`;
+}
+
+function loginErrorText(error: unknown, t: (key: string, opts?: Record<string, unknown>) => string): string {
+  if (error instanceof ApiError) {
+    const details = (error.details ?? {}) as { attemptsRemaining?: unknown; retryAfterSeconds?: unknown };
+    if (error.status === 423 || error.code === 'ACCOUNT_LOCKED') {
+      const seconds = typeof details.retryAfterSeconds === 'number' ? details.retryAfterSeconds : 15 * 60;
+      return t('تم إيقاف تسجيل الدخول مؤقتًا بسبب محاولات خاطئة كثيرة. حاول بعد {{wait}}.', {
+        wait: waitText(seconds),
+      });
+    }
+    if (error.status === 429 || error.code === 'RATE_LIMITED') {
+      const seconds = error.retryAfter ?? 60;
+      return t('محاولات كثيرة من هذا الجهاز. حاول بعد {{wait}}.', { wait: waitText(seconds) });
+    }
+    if (error.status === 401) {
+      const left = details.attemptsRemaining;
+      if (typeof left === 'number' && left > 0 && left <= 4) {
+        return t('البريد الإلكتروني أو كلمة المرور غير صحيحة. بقي لك {{count}} من المحاولات قبل إيقاف الدخول مؤقتًا.', {
+          count: left,
+        });
+      }
+      return t('البريد الإلكتروني أو كلمة المرور غير صحيحة.');
+    }
+    if (error.status === 400) return t('تحقق من البريد الإلكتروني وكلمة المرور ثم حاول مرة أخرى.');
+    if (error.status >= 500) return t('تعذر الاتصال بالخادم. حاول مرة أخرى بعد قليل.');
+  }
+  return t('تعذر تسجيل الدخول. حاول مرة أخرى.');
+}
 
 export function LoginPage() {
   const { login } = useAuth();
@@ -20,25 +56,41 @@ export function LoginPage() {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
 
+  const [localError, setLocalError] = useState<string | null>(null);
+
   const mutation = useMutation({
-    mutationFn: () => login(email.trim(), password),
+    mutationFn: (credentials: { email: string; password: string }) =>
+      login(credentials.email, credentials.password),
     onSuccess: (user) => {
       const from = (location.state as { from?: string } | null)?.from;
       navigate(from && from !== '/login' ? from : HOME_BY_ROLE[user.role], { replace: true });
     },
   });
 
-  const submit = (event: React.FormEvent) => {
+  // Password managers and browser autofill can fill the field without firing a
+  // change event, so React state stays empty. Read what is actually in the form.
+  const submit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!mutation.isPending) mutation.mutate();
+    if (mutation.isPending) return;
+    const form = event.currentTarget;
+    const emailValue = (form.querySelector('input[type="email"]') as HTMLInputElement | null)?.value ?? email;
+    const passwordValue = (form.querySelector('#login-password') as HTMLInputElement | null)?.value ?? password;
+    if (!emailValue.trim() || !passwordValue) {
+      setLocalError(t('أدخل البريد الإلكتروني وكلمة المرور.'));
+      return;
+    }
+    setLocalError(null);
+    mutation.mutate({ email: emailValue.trim(), password: passwordValue });
   };
+
+  const shownError = localError ?? (mutation.isError ? loginErrorText(mutation.error, t) : null);
 
   return (
     <AuthLayout title={t('تسجيل الدخول')} subtitle={t('استخدم البريد الجامعي وكلمة المرور للوصول إلى لوحة الإرشاد الأكاديمي.')}>
       <form onSubmit={submit} className="space-y-4" noValidate>
-        {mutation.isError && (
+        {shownError && (
           <Alert tone="danger" icon={<AlertCircle className="h-5 w-5" />} className="items-center text-xs">
-            {errorMessage(mutation.error)}
+            {shownError}
           </Alert>
         )}
 
@@ -85,6 +137,7 @@ export function LoginPage() {
               placeholder="••••••••••••"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
+              onInput={(event) => setPassword((event.target as HTMLInputElement).value)}
               required
               className="h-11 w-full rounded-xl border border-ink-200 bg-surface px-3.5 ps-10 text-sm text-ink-900 placeholder:text-ink-400 shadow-sm transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/10"
             />
