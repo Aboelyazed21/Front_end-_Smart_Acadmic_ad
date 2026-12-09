@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { Eye, EyeOff, KeyRound, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff, Hash, KeyRound, Mail, ShieldCheck } from 'lucide-react';
 import { api, errorMessage } from '../../lib/api';
 import { Alert } from '../../components/ui/Feedback';
 import { Button } from '../../components/ui/Button';
@@ -14,7 +14,8 @@ export function ResetPasswordPage() {
   const { t } = useTranslation();
   const [params] = useSearchParams();
   const navigate = useNavigate();
-  const token = params.get('token') ?? '';
+  const [email, setEmail] = useState(params.get('email') ?? '');
+  const [code, setCode] = useState('');
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
   const [show, setShow] = useState(false);
@@ -23,7 +24,7 @@ export function ResetPasswordPage() {
     mutationFn: () =>
       api('/auth/reset-password', {
         method: 'POST',
-        body: { token, newPassword: password },
+        body: { email: email.trim(), code: code.trim(), newPassword: password },
         skipRefresh: true,
       }),
     onSuccess: () => {
@@ -33,22 +34,20 @@ export function ResetPasswordPage() {
 
   const checks = passwordChecks(password);
   const mismatch = confirm.length > 0 && confirm !== password;
+  const codeReady = /^\d{6}$/.test(code.trim());
+  const emailReady = /.+@.+\..+/.test(email.trim());
 
   return (
     <AuthLayout
       title={t('تعيين كلمة مرور جديدة')}
-      subtitle={t('اختر كلمة مرور قوية. سيتم إنهاء جميع الجلسات الحالية للحساب بعد التغيير.')}
+      subtitle={t('أدخل الكود المكوّن من 6 أرقام الذي وصل إلى بريدك، ثم اختر كلمة مرور قوية. سيتم إنهاء جميع الجلسات الحالية للحساب بعد التغيير.')}
       footer={
         <Link to="/login" className="font-bold text-brand-700 hover:text-brand-900">
           {t('رجوع إلى تسجيل الدخول')}
         </Link>
       }
     >
-      {!token ? (
-        <Alert tone="danger" title={t('رابط غير صالح')}>
-          {t('رابط إعادة التعيين غير مكتمل. اطلب رابطًا جديدًا من صفحة نسيت كلمة المرور.')}
-        </Alert>
-      ) : mutation.isSuccess ? (
+      {mutation.isSuccess ? (
         <Alert tone="success" title={t('تم تغيير كلمة المرور')}>
           {t('يمكنك الآن تسجيل الدخول بكلمة المرور الجديدة. سيتم تحويلك تلقائيًا…')}
         </Alert>
@@ -56,12 +55,38 @@ export function ResetPasswordPage() {
         <form
           onSubmit={(event) => {
             event.preventDefault();
-            if (!mismatch && checks.every((check) => check.ok)) mutation.mutate();
+            if (emailReady && codeReady && !mismatch && checks.every((check) => check.ok)) {
+              mutation.mutate();
+            }
           }}
           className="space-y-4"
           noValidate
         >
           {mutation.isError && <Alert tone="danger">{errorMessage(mutation.error)}</Alert>}
+
+          <Input
+            label={t('البريد الجامعي')}
+            type="email"
+            dir="ltr"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            leading={<Mail className="h-4 w-4" />}
+          />
+
+          <Input
+            label={t('الكود المكوّن من 6 أرقام')}
+            inputMode="numeric"
+            dir="ltr"
+            autoComplete="one-time-code"
+            maxLength={6}
+            required
+            value={code}
+            onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
+            hint={t('صلاحية الكود 10 دقائق، ويُستخدم مرة واحدة فقط.')}
+            leading={<Hash className="h-4 w-4" />}
+          />
 
           <div className="relative">
             <Input
@@ -109,7 +134,7 @@ export function ResetPasswordPage() {
             className="w-full"
             size="lg"
             loading={mutation.isPending}
-            disabled={!checks.every((check) => check.ok) || mismatch}
+            disabled={!emailReady || !codeReady || !checks.every((check) => check.ok) || mismatch}
           >
             {t('تعيين كلمة المرور')}
           </Button>
