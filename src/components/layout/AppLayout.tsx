@@ -206,7 +206,9 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="border-t border-ink-100 p-3">
+        <div className="border-t border-ink-100">
+          <div aria-hidden className="h-2 border-b border-ink-100 bg-ink-50" />
+          <div className="p-3">
           <NavLink
             to="/settings"
             onClick={closeMobile}
@@ -226,6 +228,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           <p className="mt-2 px-3 text-[11px] leading-5 text-ink-400">
             {t('نظام استشاري فقط — لا يتم تسجيل أي مقررات تلقائيًا.')}
           </p>
+          </div>
         </div>
       </aside>
 
@@ -425,15 +428,20 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
         <main id="main-content" className="app-main mx-auto w-full min-w-0 max-w-[1800px] px-4 py-6 sm:px-8 lg:px-10 sm:py-8 lg:py-10">{children}</main>
 
-        <footer className="mx-auto mt-6 w-full max-w-[1800px] border-t border-ink-100 px-4 py-6 text-xs leading-5 text-ink-400 sm:px-8 lg:px-10">
-          <p>
+        <footer className="mx-auto mt-6 w-full max-w-[1800px] border-t border-ink-100 px-4 py-6 text-center text-xs leading-5 text-ink-400 sm:px-8 lg:px-10">
+          <p className="mx-auto max-w-3xl text-balance">
             {t('كل الخطط والمخرجات استشارية (DRAFT) ولا تُعد تسجيلًا رسميًا. القرار النهائي للجنة الأكاديمية بالكلية.')}
           </p>
-          <p className="mt-1">
-            {t('Smart Academic Advisor · Badr University in Assiut · {{year}}', {
-              year: new Date().getFullYear(),
-            })}{' '}
-            · © {new Date().getFullYear()} Aboelyazed Hatem Aboelyazed · {t('جميع الحقوق محفوظة')}
+          <p className="mx-auto mt-1.5 flex max-w-3xl flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
+            <span className="whitespace-nowrap" dir="ltr">
+              {t('Smart Academic Advisor · Badr University in Assiut')}
+            </span>
+            <span aria-hidden>·</span>
+            <span className="whitespace-nowrap" dir="ltr">
+              © {new Date().getFullYear()} Aboelyazed Hatem Aboelyazed
+            </span>
+            <span aria-hidden>·</span>
+            <span className="whitespace-nowrap">{t('جميع الحقوق محفوظة')}</span>
           </p>
         </footer>
       </div>
