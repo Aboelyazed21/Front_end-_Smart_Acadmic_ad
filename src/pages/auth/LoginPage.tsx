@@ -11,26 +11,29 @@ import { Button } from '../../components/ui/Button';
 import { Input } from '../../components/ui/Input';
 import { AuthLayout } from './AuthLayout';
 
-function waitText(seconds: number): string {
+type Translate = (key: string, options?: Record<string, unknown>) => string;
+
+/** Wait time in words, in the active language. */
+function waitText(seconds: number, t: Translate): string {
   const minutes = Math.max(1, Math.ceil(seconds / 60));
-  if (minutes === 1) return 'دقيقة واحدة';
-  if (minutes === 2) return 'دقيقتين';
-  if (minutes <= 10) return `${minutes} دقائق`;
-  return `${minutes} دقيقة`;
+  if (minutes === 1) return t('دقيقة واحدة');
+  if (minutes === 2) return t('دقيقتين');
+  if (minutes <= 10) return t('{{count}} دقائق', { count: minutes });
+  return t('{{count}} دقيقة', { count: minutes });
 }
 
-function loginErrorText(error: unknown, t: (key: string, opts?: Record<string, unknown>) => string): string {
+function loginErrorText(error: unknown, t: Translate): string {
   if (error instanceof ApiError) {
     const details = (error.details ?? {}) as { attemptsRemaining?: unknown; retryAfterSeconds?: unknown };
     if (error.status === 423 || error.code === 'ACCOUNT_LOCKED') {
       const seconds = typeof details.retryAfterSeconds === 'number' ? details.retryAfterSeconds : 15 * 60;
       return t('تم إيقاف تسجيل الدخول مؤقتًا بسبب محاولات خاطئة كثيرة. حاول بعد {{wait}}.', {
-        wait: waitText(seconds),
+        wait: waitText(seconds, t),
       });
     }
     if (error.status === 429 || error.code === 'RATE_LIMITED') {
       const seconds = error.retryAfter ?? 60;
-      return t('محاولات كثيرة من هذا الجهاز. حاول بعد {{wait}}.', { wait: waitText(seconds) });
+      return t('محاولات كثيرة من هذا الجهاز. حاول بعد {{wait}}.', { wait: waitText(seconds, t) });
     }
     if (error.status === 401) {
       const left = details.attemptsRemaining;

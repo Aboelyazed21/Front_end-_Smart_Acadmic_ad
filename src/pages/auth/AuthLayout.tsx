@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CalendarDays, ChartNoAxesColumn, GraduationCap, MessageCircle, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { BuaLogo } from '../../components/brand/BuaLogo';
+import { LanguageToggle } from '../../components/ui/LanguageToggle';
 import { useTheme } from '../../theme/ThemeProvider';
 import buaCampus from '../../assets/bua-campus.jpg';
 
@@ -38,36 +39,39 @@ export function AuthLayout({
       <header id="home" className="sticky top-0 z-30 border-b border-ink-200/70 bg-surface/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
           <BuaLogo globeClassName="h-10 w-10" wordmarkClassName="h-9 w-auto" />
-          <div
-            role="group"
-            aria-label={t('مظهر الواجهة')}
-            className="inline-flex items-center gap-1 rounded-full bg-brand-600 p-1 shadow-sm ring-1 ring-white/20 dark:bg-brand-500/15 dark:ring-brand-400/30"
-          >
-            {(
-              [
-                { key: 'light', icon: Sun, title: t('الوضع الفاتح') },
-                { key: 'dark', icon: Moon, title: t('الوضع الداكن') },
-              ] as const
-            ).map((option) => {
-              const active = resolvedTheme === option.key;
-              const Icon = option.icon;
-              return (
-                <button
-                  key={option.key}
-                  type="button"
-                  onClick={() => setTheme(option.key)}
-                  aria-pressed={active}
-                  aria-label={option.title}
-                  title={option.title}
-                  className={[
-                    'inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors',
-                    active ? 'bg-white/20 text-white' : 'text-white/65 hover:text-white',
-                  ].join(' ')}
-                >
-                  <Icon className="h-4 w-4" strokeWidth={2} aria-hidden />
-                </button>
-              );
-            })}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <LanguageToggle />
+            <div
+              role="group"
+              aria-label={t('مظهر الواجهة')}
+              className="inline-flex items-center gap-1 rounded-full bg-brand-600 p-1 shadow-sm ring-1 ring-white/20 dark:bg-brand-500/15 dark:ring-brand-400/30"
+            >
+              {(
+                [
+                  { key: 'light', icon: Sun, title: t('الوضع الفاتح') },
+                  { key: 'dark', icon: Moon, title: t('الوضع الداكن') },
+                ] as const
+              ).map((option) => {
+                const active = resolvedTheme === option.key;
+                const Icon = option.icon;
+                return (
+                  <button
+                    key={option.key}
+                    type="button"
+                    onClick={() => setTheme(option.key)}
+                    aria-pressed={active}
+                    aria-label={option.title}
+                    title={option.title}
+                    className={[
+                      'inline-flex h-8 w-8 items-center justify-center rounded-full transition-colors',
+                      active ? 'bg-white/20 text-white' : 'text-white/65 hover:text-white',
+                    ].join(' ')}
+                  >
+                    <Icon className="h-4 w-4" strokeWidth={2} aria-hidden />
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </header>
